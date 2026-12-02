@@ -109,10 +109,18 @@ class DualLegSimulator:
                 filled_notional[leg.venue] = filled_notional.get(leg.venue, 0.0) + f.size * f.price * f.side.signed
             latencies.append(self.latency_ms.get(leg.venue, 0) / 1000.0)
 
-            # If first leg filled and second would leave skew, size-match second leg.
+            # Size-match second leg by USD notional (required for SPY↔xyz:SP500 scale mismatch).
             if i == 0 and fills and len(legs) > 1:
-                filled_base = sum(f.size for f in fills)
-                legs[1].size = min(legs[1].size, filled_base)
+                filled_usd = sum(f.size * f.price for f in fills)
+                # Estimate second-leg mid from its adapter book.
+                try:
+                    book2 = self.adapters[legs[1].venue].get_top_of_book(legs[1].canonical)
+                    px2 = book2.mid
+                except Exception:
+                    px2 = fills[0].price
+                if px2 > 0:
+                    matched = filled_usd / px2
+                    legs[1].size = min(legs[1].size, matched)
 
         result.hedged = len(filled_notional) >= 2 and all(abs(v) > 0 for v in filled_notional.values())
 

@@ -1,4 +1,8 @@
-"""Hyperliquid VenueAdapter — public info reads + paper fills (no signing)."""
+"""Hyperliquid VenueAdapter — public info reads + paper fills (no signing).
+
+Supports core perps and HIP-3 dexes (`xyz:`, `io:`, …) via qualified coin names
+and `metaAndAssetCtxs` with `"dex"` (Phase 0 §1.6 / §3).
+"""
 
 from __future__ import annotations
 
@@ -15,6 +19,13 @@ from funding_arb.types import (
     SymbolMeta,
     TopOfBook,
 )
+
+
+def hl_dex_for_coin(coin: str) -> Optional[str]:
+    """Return HIP-3 dex name for qualified coins (`xyz:NVDA` → `xyz`); None = core."""
+    if ":" in coin:
+        return coin.split(":", 1)[0]
+    return None
 
 
 class HyperliquidAdapter(PaperTradingMixin, VenueAdapter):
@@ -35,10 +46,11 @@ class HyperliquidAdapter(PaperTradingMixin, VenueAdapter):
         snapshot_override: Optional[dict[str, MarketSnapshot]] = None,
     ) -> None:
         self.info_url = info_url
-        self._symbol_map = symbol_map  # canonical -> HL coin
+        self._symbol_map = symbol_map  # canonical -> HL coin (may be xyz:NVDA)
         self._fees = FeeSchedule(maker_bps=maker_bps, taker_bps=taker_bps)
         self._meta_cache: dict[str, SymbolMeta] = {}
-        self._asset_index: dict[str, int] = {}
+        self._ctx_by_canonical: dict[str, dict[str, Any]] = {}
+        self._dex_meta_loaded: set[Optional[str]] = set()
         self._snapshot_override = snapshot_override or {}
         self._init_paper(
             equity_usd=equity_usd,
@@ -54,14 +66,17 @@ class HyperliquidAdapter(PaperTradingMixin, VenueAdapter):
     def _post(self, body: dict[str, Any]) -> Any:
         return http_json(self.info_url, method="POST", body=body)
 
-    def _ensure_meta(self) -> None:
-        if self._meta_cache:
+    def _ensure_meta_for_coin(self, coin: str) -> None:
+        dex = hl_dex_for_coin(coin)
+        if dex in self._dex_meta_loaded:
             return
-        data = self._post({"type": "meta"})
-        universe = data["universe"]
+        body: dict[str, Any] = {"type": "metaAndAssetCtxs"}
+        if dex is not None:
+            body["dex"] = dex
+        data = self._post(body)
+        universe, ctxs = data[0]["universe"], data[1]
         for i, asset in enumerate(universe):
             name = asset["name"]
-            # reverse-map HL name -> canonical if present
             canonical = None
             for c, v in self._symbol_map.items():
                 if v == name:
@@ -69,7 +84,6 @@ class HyperliquidAdapter(PaperTradingMixin, VenueAdapter):
                     break
             if canonical is None:
                 continue
-            self._asset_index[canonical] = i
             self._meta_cache[canonical] = SymbolMeta(
                 canonical=canonical,
                 venue_symbol=name,
@@ -78,22 +92,31 @@ class HyperliquidAdapter(PaperTradingMixin, VenueAdapter):
                 min_size=10 ** (-int(asset.get("szDecimals", 4))),
                 max_leverage=float(asset.get("maxLeverage", 10)),
             )
+            self._ctx_by_canonical[canonical] = ctxs[i]
+        self._dex_meta_loaded.add(dex)
+
+    def _ensure_meta(self) -> None:
+        for coin in self._symbol_map.values():
+            self._ensure_meta_for_coin(coin)
 
     def list_symbols(self) -> list[SymbolMeta]:
         self._ensure_meta()
         return list(self._meta_cache.values())
 
     def get_symbol_meta(self, canonical: str) -> SymbolMeta:
-        self._ensure_meta()
+        coin = self._symbol_map[canonical]
+        try:
+            self._ensure_meta_for_coin(coin)
+        except Exception:
+            pass
         if canonical not in self._meta_cache:
-            # Offline / override path: synthesize from map
             return SymbolMeta(
                 canonical=canonical,
-                venue_symbol=self._symbol_map[canonical],
-                tick_size=0.1 if canonical == "BTC" else 0.01,
-                lot_size=1e-5 if canonical == "BTC" else 1e-4,
-                min_size=1e-5 if canonical == "BTC" else 1e-4,
-                max_leverage=40.0 if canonical == "BTC" else 25.0,
+                venue_symbol=coin,
+                tick_size=0.01,
+                lot_size=0.001,
+                min_size=0.001,
+                max_leverage=20.0,
             )
         return self._meta_cache[canonical]
 
@@ -107,24 +130,31 @@ class HyperliquidAdapter(PaperTradingMixin, VenueAdapter):
         book = self._post({"type": "l2Book", "coin": coin})
         levels = book["levels"]
         bids, asks = levels[0], levels[1]
-        bid = float(bids[0]["px"])
-        ask = float(asks[0]["px"])
         return TopOfBook(
-            bid=bid,
-            ask=ask,
+            bid=float(bids[0]["px"]),
+            ask=float(asks[0]["px"]),
             bid_size=float(bids[0]["sz"]),
             ask_size=float(asks[0]["sz"]),
             ts_ms=int(book.get("time") or time.time() * 1000),
         )
 
-    def get_funding(self, canonical: str) -> FundingSnapshot:
-        if canonical in self._snapshot_override:
-            return self._snapshot_override[canonical].funding
+    def _fresh_ctx(self, canonical: str) -> dict[str, Any]:
         coin = self._symbol_map[canonical]
-        data = self._post({"type": "metaAndAssetCtxs"})
+        dex = hl_dex_for_coin(coin)
+        body: dict[str, Any] = {"type": "metaAndAssetCtxs"}
+        if dex is not None:
+            body["dex"] = dex
+        data = self._post(body)
         universe, ctxs = data[0]["universe"], data[1]
         idx = next(i for i, a in enumerate(universe) if a["name"] == coin)
         ctx = ctxs[idx]
+        self._ctx_by_canonical[canonical] = ctx
+        return ctx
+
+    def get_funding(self, canonical: str) -> FundingSnapshot:
+        if canonical in self._snapshot_override:
+            return self._snapshot_override[canonical].funding
+        ctx = self._fresh_ctx(canonical)
         rate = float(ctx["funding"])
         return FundingSnapshot(
             rate_hourly=rate,
@@ -136,14 +166,10 @@ class HyperliquidAdapter(PaperTradingMixin, VenueAdapter):
     def get_market_snapshot(self, canonical: str) -> MarketSnapshot:
         if canonical in self._snapshot_override:
             return self._snapshot_override[canonical]
-        coin = self._symbol_map[canonical]
-        data = self._post({"type": "metaAndAssetCtxs"})
-        universe, ctxs = data[0]["universe"], data[1]
-        idx = next(i for i, a in enumerate(universe) if a["name"] == coin)
-        ctx = ctxs[idx]
+        ctx = self._fresh_ctx(canonical)
         book = self.get_top_of_book(canonical)
         mark = float(ctx["markPx"])
-        index = float(ctx["oraclePx"])
+        index = float(ctx.get("oraclePx") or mark)
         mid = float(ctx.get("midPx") or book.mid)
         funding = FundingSnapshot(
             rate_hourly=float(ctx["funding"]),

@@ -34,6 +34,7 @@ class StrategyState:
     open: dict[str, OpenPosition] = field(default_factory=dict)
     rejected_for_points: int = 0  # counts of would-be point farms blocked by gate
     rejected_gate: int = 0
+    rejected_by_sym: dict[str, int] = field(default_factory=dict)
 
 
 class FundingArbStrategy:
@@ -89,7 +90,14 @@ class FundingArbStrategy:
         # --- already open: hold / close ---
         if open_pos is not None:
             open_pos.hours_held += step_hours
-            risk = self.risk.check_hold(canonical, snaps, adapters)
+            risk = self.risk.check_hold(
+                canonical,
+                snaps,
+                adapters,
+                mean_diff_rx_minus_hl=mean_diff_rx_minus_hl,
+                hours_held=open_pos.hours_held,
+                min_hold_hours=self.min_hold_hours,
+            )
             if risk.flatten:
                 intent = self.risk.flatten_intent(canonical, adapters, self.prefer_maker)
                 return intent
@@ -112,6 +120,7 @@ class FundingArbStrategy:
             self.state.rejected_gate += 1
             # Explicitly refuse "open for points" even if volume/OI would look good.
             self.state.rejected_for_points += 1
+            self.state.rejected_by_sym[canonical] = self.state.rejected_by_sym.get(canonical, 0) + 1
             return StrategyIntent(
                 kind=IntentKind.HOLD,
                 canonical=canonical,
@@ -128,22 +137,23 @@ class FundingArbStrategy:
         if not risk.allow:
             return StrategyIntent(kind=IntentKind.HOLD, canonical=canonical, reason=f"risk veto: {risk.reason}")
 
-        mid = (hl.mid + rx.mid) / 2.0
-        size = self.target_notional / max(mid, 1e-9)
+        # Per-venue base size from USD notional — handles SPY↔xyz:SP500 ~10× mark scale.
+        hl_size = self.target_notional / max(hl.mid, 1e-9)
+        rx_size = self.target_notional / max(rx.mid, 1e-9)
         sides = sides_for_edge(edge)
         legs = [
             TargetLeg(
                 venue="hyperliquid",
                 canonical=canonical,
                 side=sides["hyperliquid"],
-                size=size,
+                size=hl_size,
                 prefer_maker=False if self.prefer_maker else False,  # HL hedge taker under prefer_maker
             ),
             TargetLeg(
                 venue="risex",
                 canonical=canonical,
                 side=sides["risex"],
-                size=size,
+                size=rx_size,
                 prefer_maker=self.prefer_maker,
             ),
         ]

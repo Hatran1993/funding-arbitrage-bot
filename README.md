@@ -15,19 +15,22 @@ pip install -e ".[dev]"
 # Optional: refresh public funding history into data/replay/
 python -m funding_arb.cli fetch-history --days 7
 
-# Multi-day paper sim on live public funding history
+# BTC/ETH baseline
 python -m funding_arb.cli sim --scenario live --days 7
 
-# Exit-criteria demo: persistent synthetic edge above Phase 0 min_mr floors
-python -m funding_arb.cli sim --scenario persistent --days 7
+# Wide universe: alts + HIP-3 stocks/commodities (QQQ excluded)
+python -m funding_arb.cli --config config/wide_universe.yaml fetch-history --days 7
+python -m funding_arb.cli --config config/wide_universe.yaml sim --scenario live --days 7
+python -m funding_arb.cli --config config/wide_universe.yaml sim --scenario persistent --days 7
 
 # Read-only live mids/funding (no orders)
 python -m funding_arb.cli snapshot --symbol BTC
+python -m funding_arb.cli --config config/wide_universe.yaml snapshot --symbol NVDA
 ```
 
-Config defaults (rotate **OFF**, universe **BTC+ETH**, maker-prefer, ε from Phase 0 min-edge + 1 bps buffer): see [`config/README.md`](config/README.md) and [`config/default.yaml`](config/default.yaml).
+Config: rotate **OFF**, maker-prefer, ε from Phase 0 min-edge + buffer — [`config/README.md`](config/README.md), [`config/default.yaml`](config/default.yaml), [`config/wide_universe.yaml`](config/wide_universe.yaml).
 
-Sim metrics: `data/sim_out/sim_metrics_live.json`, `data/sim_out/sim_metrics_persistent.json`. Phase 1 write-up: [`docs/phase-1-notes.md`](docs/phase-1-notes.md).
+Metrics: `data/sim_out*/sim_metrics_*.json`. Notes: [`docs/phase-1-notes.md`](docs/phase-1-notes.md).
 
 ## Architecture
 

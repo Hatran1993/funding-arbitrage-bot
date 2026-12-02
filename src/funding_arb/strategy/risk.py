@@ -66,21 +66,28 @@ class RiskGuard:
         canonical: str,
         snaps: dict[str, MarketSnapshot],
         adapters: dict[str, VenueAdapter],
+        *,
+        mean_diff_rx_minus_hl: float | None = None,
+        hours_held: float = 0.0,
+        min_hold_hours: float = 0.0,
     ) -> RiskDecision:
         for vid, adapter in adapters.items():
             if self.kill_switch_on_venue_down and not adapter.health().get("ok", True):
                 return RiskDecision(False, flatten=True, reason=f"venue down flatten: {vid}")
 
-        if self.flatten_on_funding_flip and canonical in self._entry_short_venue:
-            hl, rx = snaps["hyperliquid"], snaps["risex"]
-            f_hl = hl.funding.rate_hourly
-            f_rx = rx.funding.rate_hourly
+        # Funding-flip flatten uses trailing mean (not a single noisy hour) and only after min hold.
+        if (
+            self.flatten_on_funding_flip
+            and canonical in self._entry_short_venue
+            and hours_held >= min_hold_hours
+            and mean_diff_rx_minus_hl is not None
+        ):
             short = self._entry_short_venue[canonical]
-            # Flip if the short venue is no longer the higher-rate venue.
-            if short == "risex" and f_rx < f_hl:
-                return RiskDecision(False, flatten=True, reason="funding flip vs entry")
-            if short == "hyperliquid" and f_hl < f_rx:
-                return RiskDecision(False, flatten=True, reason="funding flip vs entry")
+            # mean_diff = trailing (f_rx - f_hl); short RX requires mean > 0.
+            if short == "risex" and mean_diff_rx_minus_hl < 0:
+                return RiskDecision(False, flatten=True, reason="trailing funding flip vs entry")
+            if short == "hyperliquid" and mean_diff_rx_minus_hl > 0:
+                return RiskDecision(False, flatten=True, reason="trailing funding flip vs entry")
         return RiskDecision(True, reason="hold ok")
 
     def flatten_intent(

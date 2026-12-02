@@ -102,6 +102,7 @@ def test_partial_fill_triggers_size_match():
     )
     result = sim.execute(intent)
     assert any(f.partial for f in result.fills)
-    hl_sz = sum(f.size for f in result.fills if f.venue == "hyperliquid")
-    rx_sz = sum(f.size for f in result.fills if f.venue == "risex")
-    assert abs(hl_sz - rx_sz) < 1e-9
+    # Dual-leg matches USD notional (not raw base size) so SPY↔SP500 scale works.
+    hl_usd = sum(f.size * f.price for f in result.fills if f.venue == "hyperliquid")
+    rx_usd = sum(f.size * f.price for f in result.fills if f.venue == "risex")
+    assert abs(hl_usd - rx_usd) / max(hl_usd, rx_usd) < 0.02

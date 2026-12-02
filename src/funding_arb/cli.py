@@ -23,35 +23,62 @@ def cmd_fetch(args: argparse.Namespace) -> int:
 
 
 def _prepare_persistent_scenario(cfg: dict, hours: int = 168) -> None:
-    """Write synthetic frames with persistent |Δf| above Phase 0 min_mr gate (labeled scenario)."""
-    from funding_arb.sim.replay_data import ReplayFrame, save_frames
+    """Write synthetic frames with persistent |Δf| above fee floors for the full universe.
+
+    Uses 0.35 bps/h Δf → 72h ≈ 25.2 bps, clearing Phase 0 min_mr + ε + basis buffers
+    (including wide_universe basis_buffer 4.0). Spreads/mids reused from live cache when
+    present so SPY keeps ~10× HL/RX mark scale; otherwise cohort defaults.
+    """
+    from funding_arb.sim.replay_data import ReplayFrame, load_frames, save_frames
 
     replay = Path(cfg["sim"]["replay_dir"])
     if not replay.is_absolute():
         replay = REPO_ROOT / replay
     replay.mkdir(parents=True, exist_ok=True)
     start = 1_700_000_000_000
-    # 0.25 bps/h * 72h = 18 bps > BTC min_mr 11.4 + ε 1 + basis 2
-    for sym, mid, s_hl, s_rx in [
-        ("BTC", 60000.0, 0.17, 0.02),
-        ("ETH", 1700.0, 0.60, 0.06),
-    ]:
+    # Defaults only when no live cache — not used as fee thresholds.
+    cohort_defaults = {
+        "majors_crypto": (50000.0, 0.2, 0.05),
+        "alts_crypto": (50.0, 1.0, 2.0),
+        "commodities": (100.0, 0.3, 1.0),
+        "equities_etf": (200.0, 1.0, 2.0),
+    }
+    sym_cohort = {}
+    for cname, syms in (cfg.get("cohorts") or {}).items():
+        for s in syms:
+            sym_cohort[s] = cname
+
+    delta = 3.5e-5  # 0.35 bps/h
+    for sym in cfg["universe"]:
+        cache = replay / f"{sym}_frames.json"
+        if cache.exists():
+            try:
+                prev = load_frames(cache)
+                mid_hl, mid_rx = prev[-1].hl_mid, prev[-1].rx_mid
+                s_hl, s_rx = prev[-1].hl_spread_bps, prev[-1].rx_spread_bps
+            except Exception:
+                mid_rx, s_hl, s_rx = cohort_defaults.get(sym_cohort.get(sym, ""), (100.0, 1.0, 1.0))
+                mid_hl = mid_rx * (10.0 if sym == "SPY" else 1.0)
+        else:
+            mid_rx, s_hl, s_rx = cohort_defaults.get(sym_cohort.get(sym, ""), (100.0, 1.0, 1.0))
+            mid_hl = mid_rx * (10.0 if sym == "SPY" else 1.0)
+
         frames = [
             ReplayFrame(
                 ts_ms=start + i * 3_600_000,
                 canonical=sym,
                 hl_funding=0.0,
-                rx_funding=2.5e-5,
-                hl_mid=mid,
-                rx_mid=mid,
-                hl_index=mid,
-                rx_index=mid,
+                rx_funding=delta,
+                hl_mid=mid_hl,
+                rx_mid=mid_rx,
+                hl_index=mid_hl,
+                rx_index=mid_rx,
                 hl_spread_bps=s_hl,
                 rx_spread_bps=s_rx,
             )
             for i in range(hours)
         ]
-        save_frames(replay / f"{sym}_frames.json", frames)
+        save_frames(cache, frames)
     cfg["sim"]["use_live_history"] = False
 
 
@@ -129,7 +156,11 @@ def cmd_live_snapshot(args: argparse.Namespace) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="funding-arb", description="Funding arb Phase 1 paper/sim")
-    p.add_argument("--config", default=None, help="Path to YAML config (default: config/default.yaml)")
+    p.add_argument(
+        "--config",
+        default=None,
+        help="Path to YAML config (default: config/default.yaml; use config/wide_universe.yaml for alts/HIP-3)",
+    )
     sub = p.add_subparsers(dest="cmd", required=True)
 
     f = sub.add_parser("fetch-history", help="Fetch public funding history into data/replay/")

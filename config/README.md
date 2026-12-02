@@ -40,5 +40,13 @@ Slippage in Phase 1 sim uses live/replay top-of-book spread proxies (same method
 
 ## Files
 
-- `default.yaml` — sim + strategy defaults used by `python -m funding_arb.cli sim`
+- `default.yaml` — BTC/ETH baseline paper/sim
+- `wide_universe.yaml` — alts + HIP-3 stocks/commodities (QQQ excluded; SPY↔`xyz:SP500` notional-matched)
 - Override with `--config path/to.yaml`
+
+### Wide universe notes
+
+- HL HIP-3 coins use qualified names (`xyz:NVDA`, `xyz:GOLD`, `xyz:SKHX` — never `xyz:SKHY`).
+- Prefer `xyz:` when multi-dex (`io:` alternate unused in Phase 1).
+- Per-symbol `min_edge_fallback_bps` only lists Phase 0 §6.2 snapshot values; HIP-3 / others use live fee+slip only (impact-at-size `[CHƯA XÁC MINH]`).
+- Cohort keys: `majors_crypto`, `alts_crypto`, `commodities`, `equities_etf`.

@@ -80,6 +80,8 @@ class SimEngine:
         self.ledger = Ledger()
         self._ts_ms = 0
         self.oi_time = 0.0
+        self.oi_time_by_sym: dict[str, float] = {}
+        self.skew_by_sym: dict[str, float] = {}
         self.max_skew = 0.0
         self.skew_events = 0
         self.step_hours = float(cfg["sim"]["step_hours"])
@@ -124,7 +126,9 @@ class SimEngine:
                 # OI-time on Risex
                 rx_pos = self.rx.get_account().positions.get(canonical)
                 if rx_pos and abs(rx_pos.size) > 0:
-                    self.oi_time += abs(rx_pos.size) * snaps["risex"].mid * self.step_hours
+                    oi = abs(rx_pos.size) * snaps["risex"].mid * self.step_hours
+                    self.oi_time += oi
+                    self.oi_time_by_sym[canonical] = self.oi_time_by_sym.get(canonical, 0.0) + oi
             last_hour[canonical] = ts_ms
 
             intent = self.strategy.evaluate(
@@ -145,6 +149,7 @@ class SimEngine:
                 mid_ref = (snaps["hyperliquid"].mid + snaps["risex"].mid) / 2.0
                 self.ledger.record_fills(result.fills, kind=intent.kind, mid_ref=mid_ref)
                 self.max_skew = max(self.max_skew, abs(result.skew_usd))
+                self.skew_by_sym[canonical] = max(self.skew_by_sym.get(canonical, 0.0), abs(result.skew_usd))
                 if result.skew_usd > 0:
                     self.skew_events += 1
 
@@ -202,6 +207,7 @@ class SimEngine:
             self.strategy.on_closed(canonical)
             self.ledger.mark_equity(fr.ts_ms)
 
+        n_syms = max(len(frames_by_sym), 1)
         metrics = build_metrics(
             self.ledger,
             oi_time_usd_hours=self.oi_time,
@@ -209,7 +215,11 @@ class SimEngine:
             skew_events=self.skew_events,
             rejected_gate=self.strategy.state.rejected_gate,
             rejected_for_points=self.strategy.state.rejected_for_points,
-            hours_simulated=hours / max(len(self.cfg["universe"]), 1),
+            hours_simulated=hours / n_syms,
+            cohorts_cfg=self.cfg.get("cohorts"),
+            oi_time_by_sym=self.oi_time_by_sym,
+            skew_by_sym=self.skew_by_sym,
+            rejected_by_sym=self.strategy.state.rejected_by_sym,
         )
         # Annotate losing cycles: none should be "for points" (gate rejected those)
         if metrics.losing_cycles > 0:
@@ -217,6 +227,7 @@ class SimEngine:
                 f"{metrics.losing_cycles} cycle(s) ended Net≤0 after gated entry "
                 "(adverse funding/basis/fees) — not opened for points."
             )
+        metrics.notes.append(f"Symbols with replay frames: {sorted(frames_by_sym)}")
         return metrics
 
     def _resize_from_account(self, intent):
@@ -240,18 +251,25 @@ class SimEngine:
         return intent
 
     def _both_legs_open(self, canonical: str) -> bool:
-        sizes = []
-        for adapter in self.adapters.values():
+        notionals = []
+        signed = []
+        for vid, adapter in self.adapters.items():
             pos = adapter.get_account().positions.get(canonical)
             if pos is None or abs(pos.size) < 1e-12:
                 return False
-            sizes.append(pos.size)
-        # Opposite signs, roughly equal magnitude
-        if len(sizes) != 2:
+            # Prefer snapshot mid if present
+            mid = pos.entry_price
+            snap = getattr(adapter, "_snapshot_override", {}).get(canonical)
+            if snap is not None:
+                mid = snap.mid
+            notionals.append(abs(pos.size) * mid)
+            signed.append(pos.size)
+        if len(notionals) != 2:
             return False
-        if sizes[0] * sizes[1] >= 0:
+        if signed[0] * signed[1] >= 0:
             return False
-        return abs(abs(sizes[0]) - abs(sizes[1])) / max(abs(sizes[0]), abs(sizes[1])) < 0.15
+        # Equal USD notional within 15% (handles SPY 10× scale via per-venue sizing)
+        return abs(notionals[0] - notionals[1]) / max(notionals[0], notionals[1]) < 0.15
 
     def _settle_funding(self, canonical: str, snaps: dict) -> None:
         hl_pos = self.hl.get_account().positions.get(canonical)
@@ -282,6 +300,7 @@ class SimEngine:
         payload = {
             "config_path": self.cfg.get("_config_path"),
             "universe": self.cfg["universe"],
+            "cohorts": self.cfg.get("cohorts"),
             "rotate_enabled": self.cfg["strategy"]["rotate"]["enabled"],
             "epsilon_bps": self.cfg["strategy"]["epsilon_bps"],
             "metrics": metrics.to_dict(),

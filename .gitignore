@@ -7,5 +7,6 @@ dist/
 build/
 # Replay caches optional; regenerate via `fetch-history`
 data/replay/
-# Keep committed sim metric snapshots under data/sim_out/
+data/replay_wide/
+# Keep committed sim metric snapshots under data/sim_out*/
 .DS_Store

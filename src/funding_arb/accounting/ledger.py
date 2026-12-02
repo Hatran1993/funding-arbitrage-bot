@@ -19,7 +19,7 @@ class Ledger:
         for f in fills:
             self.fills.append(f)
             self._cash_pnl -= f.fee_usd
-            # Slippage vs mid approx
+            # Slippage vs mid approx (also hits cash PnL)
             if mid_ref > 0:
                 if f.side.value == "buy":
                     slip = (f.price - mid_ref) * f.size
@@ -28,6 +28,7 @@ class Ledger:
                 slip = max(0.0, slip)
             else:
                 slip = 0.0
+            self._cash_pnl -= slip
 
             cyc = self._open_cycles.get(f.canonical)
             if kind is IntentKind.OPEN:
