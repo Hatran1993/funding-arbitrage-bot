@@ -50,3 +50,15 @@ Slippage in Phase 1 sim uses live/replay top-of-book spread proxies (same method
 - Prefer `xyz:` when multi-dex (`io:` alternate unused in Phase 1).
 - Per-symbol `min_edge_fallback_bps` only lists Phase 0 §6.2 snapshot values; HIP-3 / others use live fee+slip only (impact-at-size `[CHƯA XÁC MINH]`).
 - Cohort keys: `majors_crypto`, `alts_crypto`, `commodities`, `equities_etf`.
+
+### Strict xyz growth filter (`xyz_growth_filtered.yaml`)
+
+User filter (ALL required), applied via `scripts/filter_xyz_universe.py` → `data/xyz_filter_audit.json`:
+
+1. HL dex **`xyz`** only (tradeXYZ / XYZ in `perpDexs`)
+2. `growthMode == "enabled"` on universe meta
+3. `dayNtlVlm` **> 150k USD** and `openInterest * markPx` **> 150k USD**
+4. Cross-capable: reject `marginMode` ∈ {`noCross`,`strictIsolated`} and `onlyIsolated=true`
+5. Phase 0 RISEx map; QQQ excluded; no `io:`
+
+Refresh audit: `python3 scripts/filter_xyz_universe.py`

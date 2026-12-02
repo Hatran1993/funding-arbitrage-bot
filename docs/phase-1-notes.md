@@ -1,29 +1,31 @@
 # Phase 1 paper / sim notes
 
-Full report (wide universe): Project store `docs/phase-1-sim-report.md`.
+Full report (xyz growth filter): Project store `docs/phase-1-sim-report.md`.
 
 ## Configs
 
 | File | Universe |
 |---|---|
 | `config/default.yaml` | BTC + ETH baseline |
-| `config/wide_universe.yaml` | Alts + HIP-3 stocks/commodities (QQQ excluded; SPY↔`xyz:SP500` ~10×) |
+| `config/wide_universe.yaml` | Broad alts + HIP-3 (prior) |
+| `config/xyz_growth_filtered.yaml` | **Strict** xyz growth/OI/vol/cross + Risex map (19 symbols) |
 
-## Run (wide)
+Filter audit: `scripts/filter_xyz_universe.py` → `data/xyz_filter_audit.json`.
+
+## Run (xyz filtered)
 
 ```bash
-pip install -e ".[dev]"
-python -m funding_arb.cli --config config/wide_universe.yaml fetch-history --days 7
-python -m funding_arb.cli --config config/wide_universe.yaml sim --scenario live --days 7
-python -m funding_arb.cli --config config/wide_universe.yaml sim --scenario persistent --days 7
-pytest -q
+python3 scripts/filter_xyz_universe.py
+python -m funding_arb.cli --config config/xyz_growth_filtered.yaml fetch-history --days 7
+python -m funding_arb.cli --config config/xyz_growth_filtered.yaml sim --scenario live --days 7
+python -m funding_arb.cli --config config/xyz_growth_filtered.yaml sim --scenario persistent --days 7
 ```
 
-## Snapshot results (2026-12-02, wide)
+## Snapshot (2026-12-02)
 
-| Scenario | Net PnL | Alts | Commodities | Equities/ETF | Notes |
-|---|---:|---:|---:|---:|---|
-| Live 7d | **-40.36** | -19.59 | 0 (flat) | -20.91 | Gate rejects 9.5k; majors flat |
-| Persistent | **+30.21** | +4.61 | -3.77 | +23.58 | Exit Net PnL > 0 **MET** |
+| Scenario | Net PnL | Commodities | Equities/ETF | Notes |
+|---|---:|---:|---:|---|
+| Live 7d | **-14.59** | 0 (flat) | -14.52 | 3k+ gate rejects |
+| Persistent | **+65.62** | +9.80 | +55.82 | Exit Net PnL > 0 **MET**; 19/0 cycles |
 
-Artifacts: `data/sim_out_wide/sim_metrics_*.json`.
+Artifacts: `data/sim_out_xyz_filtered/sim_metrics_*.json`.

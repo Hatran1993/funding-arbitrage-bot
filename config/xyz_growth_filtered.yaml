@@ -1,0 +1,132 @@
+# Phase 1 — STRICT filter: HL tradeXYZ (dex=xyz) HIP-3 only.
+# Generated from live metaAndAssetCtxs; see data/xyz_filter_audit.json and scripts/filter_xyz_universe.py
+# Criteria: growthMode=enabled; dayNtlVlm>150k USD; OI_usd=OI*mark>150k; cross-capable; Phase0 Risex map.
+# QQQ excluded. No io:/core. Rotate OFF. Paper only.
+
+mode: paper
+
+cohorts:
+  commodities:
+    - BZ
+    - CL
+    - XAG
+  equities_etf:
+    - AAPL
+    - AMZN
+    - ANT
+    - CRCL
+    - DRAM
+    - GOOGL
+    - INTC
+    - META
+    - MSFT
+    - MU
+    - NVDA
+    - SKHYNIX
+    - SNDK
+    - SPCX
+    - SPY
+    - TSLA
+
+universe:
+  - AAPL  # xyz:AAPL vol=16370455 oi_usd=120156170 growth=enabled
+  - AMZN  # xyz:AMZN vol=100325739 oi_usd=66810277 growth=enabled
+  - ANT  # xyz:ANT vol=624570985 oi_usd=412935900 growth=enabled
+  - BZ  # xyz:BRENTOIL vol=50970719 oi_usd=118489774 growth=enabled
+  - CL  # xyz:CL vol=95991356 oi_usd=130052744 growth=enabled
+  - CRCL  # xyz:CRCL vol=24358994 oi_usd=46381114 growth=enabled
+  - DRAM  # xyz:DRAM vol=61376536 oi_usd=60612100 growth=enabled
+  - GOOGL  # xyz:GOOGL vol=89193410 oi_usd=247216781 growth=enabled
+  - INTC  # xyz:INTC vol=24063440 oi_usd=63569871 growth=enabled
+  - META  # xyz:META vol=49682728 oi_usd=45638818 growth=enabled
+  - MSFT  # xyz:MSFT vol=9342624 oi_usd=17900655 growth=enabled
+  - MU  # xyz:MU vol=120957648 oi_usd=159322151 growth=enabled
+  - NVDA  # xyz:NVDA vol=298841774 oi_usd=351994960 growth=enabled
+  - SKHYNIX  # xyz:SKHX vol=347918977 oi_usd=202284804 growth=enabled
+  - SNDK  # xyz:SNDK vol=97269330 oi_usd=50156601 growth=enabled
+  - SPCX  # xyz:SPCX vol=57008766 oi_usd=125032391 growth=enabled
+  - SPY  # xyz:SP500 vol=356227518 oi_usd=481955489 growth=enabled
+  - TSLA  # xyz:TSLA vol=34995484 oi_usd=56637452 growth=enabled
+  - XAG  # xyz:SILVER vol=105188536 oi_usd=136798058 growth=enabled
+
+venues:
+  hyperliquid:
+    id: hyperliquid
+    info_url: https://api.hyperliquid.xyz/info
+    # Tier 0 docs fees. HIP-3 deployerFeeScale may differ [CHƯA XÁC MINH for thresholds].
+    fees:
+      maker_bps: 1.5
+      taker_bps: 4.5
+  risex:
+    id: risex
+    rest_url: https://api.rise.trade
+    fees:
+      maker_bps: 1.0
+      taker_bps: 3.0
+
+symbol_map:
+  AAPL: {hyperliquid: "xyz:AAPL", risex: AAPL/USDC}
+  AMZN: {hyperliquid: "xyz:AMZN", risex: AMZN/USDC}
+  ANT: {hyperliquid: "xyz:ANT", risex: ANT/USDC}
+  BZ: {hyperliquid: "xyz:BRENTOIL", risex: BZ/USDC}
+  CL: {hyperliquid: "xyz:CL", risex: CL/USDC}
+  CRCL: {hyperliquid: "xyz:CRCL", risex: CRCL/USDC}
+  DRAM: {hyperliquid: "xyz:DRAM", risex: DRAM/USDC}
+  GOOGL: {hyperliquid: "xyz:GOOGL", risex: GOOGL/USDC}
+  INTC: {hyperliquid: "xyz:INTC", risex: INTC/USDC}
+  META: {hyperliquid: "xyz:META", risex: META/USDC}
+  MSFT: {hyperliquid: "xyz:MSFT", risex: MSFT/USDC}
+  MU: {hyperliquid: "xyz:MU", risex: MU/USDC}
+  NVDA: {hyperliquid: "xyz:NVDA", risex: NVDA/USDC}
+  SKHYNIX: {hyperliquid: "xyz:SKHX", risex: SKHYNIX/USDC}
+  SNDK: {hyperliquid: "xyz:SNDK", risex: SNDK/USDC}
+  SPCX: {hyperliquid: "xyz:SPCX", risex: SPCX/USDC}
+  SPY: {hyperliquid: "xyz:SP500", risex: SPY/USDC}  # ~10× HL mark vs RX; notional-match sizing
+  TSLA: {hyperliquid: "xyz:TSLA", risex: TSLA/USDC}
+  XAG: {hyperliquid: "xyz:SILVER", risex: XAG/USDC}
+
+strategy:
+  rotate:
+    enabled: false
+  epsilon_bps: 1.0
+  hold_horizon_hours: 72
+  entry_lookback_hours: 72
+  min_hold_hours: 24
+  basis_buffer_bps: 4.0
+  prefer_maker: true
+  # No Phase 0 min_mr table for HIP-3 — live fee+slip only (impact [CHƯA XÁC MINH]).
+  min_edge_fallback_bps: {}
+  target_notional_usd: 2000.0
+  point_weights:
+    volume: 1.0
+    oi_time: 1.0
+
+execution:
+  latency_ms:
+    hyperliquid: 50
+    risex: 200
+  partial_fill:
+    enabled: true
+    probability: 0.15
+    min_fill_ratio: 0.4
+    max_fill_ratio: 0.9
+  max_skew_usd: 150.0
+  max_skew_seconds: 5.0
+  maker_fill_probability: 0.85
+  taker_fill_probability: 1.0
+
+risk:
+  max_leverage: 3.0
+  min_margin_buffer_pct: 25.0
+  flatten_on_funding_flip: true
+  kill_switch_on_venue_down: true
+
+sim:
+  days: 7
+  step_hours: 1
+  seed: 42
+  use_live_history: true
+  replay_dir: data/replay_xyz_filtered
+  output_dir: data/sim_out_xyz_filtered
+  starting_equity_usd: 50000.0
+  skip_fetch_failures: true

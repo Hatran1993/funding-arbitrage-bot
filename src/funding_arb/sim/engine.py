@@ -146,8 +146,11 @@ class SimEngine:
                     intent = self._resize_from_account(intent)
 
                 result = self.executor.execute(intent)
-                mid_ref = (snaps["hyperliquid"].mid + snaps["risex"].mid) / 2.0
-                self.ledger.record_fills(result.fills, kind=intent.kind, mid_ref=mid_ref)
+                mid_by_venue = {
+                    "hyperliquid": snaps["hyperliquid"].mid,
+                    "risex": snaps["risex"].mid,
+                }
+                self.ledger.record_fills(result.fills, kind=intent.kind, mid_by_venue=mid_by_venue)
                 self.max_skew = max(self.max_skew, abs(result.skew_usd))
                 self.skew_by_sym[canonical] = max(self.skew_by_sym.get(canonical, 0.0), abs(result.skew_usd))
                 if result.skew_usd > 0:
@@ -180,7 +183,9 @@ class SimEngine:
                         )
                         if abort.legs:
                             abort_res = self.executor.execute(abort)
-                            self.ledger.record_fills(abort_res.fills, kind=IntentKind.FLATTEN, mid_ref=mid_ref)
+                            self.ledger.record_fills(
+                                abort_res.fills, kind=IntentKind.FLATTEN, mid_by_venue=mid_by_venue
+                            )
                         self.ledger.discard_open_cycle(canonical)
 
                 if intent.kind in (IntentKind.CLOSE, IntentKind.FLATTEN):
@@ -200,8 +205,11 @@ class SimEngine:
             intent = self.strategy._close_intent(self.strategy.state.open[canonical], reason="sim end flatten")
             intent = self._resize_from_account(intent)
             result = self.executor.execute(intent)
-            mid_ref = (snaps["hyperliquid"].mid + snaps["risex"].mid) / 2.0
-            self.ledger.record_fills(result.fills, kind=IntentKind.CLOSE, mid_ref=mid_ref)
+            mid_by_venue = {
+                "hyperliquid": snaps["hyperliquid"].mid,
+                "risex": snaps["risex"].mid,
+            }
+            self.ledger.record_fills(result.fills, kind=IntentKind.CLOSE, mid_by_venue=mid_by_venue)
             basis = self._realize_basis(canonical, snaps)
             self.ledger.close_cycle(canonical, basis, fr.ts_ms)
             self.strategy.on_closed(canonical)

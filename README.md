@@ -18,17 +18,21 @@ python -m funding_arb.cli fetch-history --days 7
 # BTC/ETH baseline
 python -m funding_arb.cli sim --scenario live --days 7
 
-# Wide universe: alts + HIP-3 stocks/commodities (QQQ excluded)
-python -m funding_arb.cli --config config/wide_universe.yaml fetch-history --days 7
+# Wide universe (prior): alts + HIP-3
 python -m funding_arb.cli --config config/wide_universe.yaml sim --scenario live --days 7
-python -m funding_arb.cli --config config/wide_universe.yaml sim --scenario persistent --days 7
+
+# Strict xyz growth filter (tradeXYZ): growth + vol/OI>150k USD + cross + Risex map
+python3 scripts/filter_xyz_universe.py
+python -m funding_arb.cli --config config/xyz_growth_filtered.yaml fetch-history --days 7
+python -m funding_arb.cli --config config/xyz_growth_filtered.yaml sim --scenario live --days 7
+python -m funding_arb.cli --config config/xyz_growth_filtered.yaml sim --scenario persistent --days 7
 
 # Read-only live mids/funding (no orders)
 python -m funding_arb.cli snapshot --symbol BTC
-python -m funding_arb.cli --config config/wide_universe.yaml snapshot --symbol NVDA
+python -m funding_arb.cli --config config/xyz_growth_filtered.yaml snapshot --symbol NVDA
 ```
 
-Config: rotate **OFF**, maker-prefer, ε from Phase 0 min-edge + buffer — [`config/README.md`](config/README.md), [`config/default.yaml`](config/default.yaml), [`config/wide_universe.yaml`](config/wide_universe.yaml).
+Config: rotate **OFF**, maker-prefer — [`config/README.md`](config/README.md), [`config/xyz_growth_filtered.yaml`](config/xyz_growth_filtered.yaml).
 
 Metrics: `data/sim_out*/sim_metrics_*.json`. Notes: [`docs/phase-1-notes.md`](docs/phase-1-notes.md).
 

@@ -15,16 +15,28 @@ class Ledger:
     equity_curve: list[tuple[int, float]] = field(default_factory=list)
     _cash_pnl: float = 0.0
 
-    def record_fills(self, fills: list[Fill], *, kind: IntentKind, mid_ref: float) -> None:
+    def record_fills(
+        self,
+        fills: list[Fill],
+        *,
+        kind: IntentKind,
+        mid_ref: float | None = None,
+        mid_by_venue: dict[str, float] | None = None,
+    ) -> None:
         for f in fills:
             self.fills.append(f)
             self._cash_pnl -= f.fee_usd
-            # Slippage vs mid approx (also hits cash PnL)
-            if mid_ref > 0:
+            # Slippage vs *venue* mid (critical for SPY↔xyz:SP500 ~10× scale).
+            ref = None
+            if mid_by_venue and f.venue in mid_by_venue:
+                ref = mid_by_venue[f.venue]
+            elif mid_ref is not None:
+                ref = mid_ref
+            if ref and ref > 0:
                 if f.side.value == "buy":
-                    slip = (f.price - mid_ref) * f.size
+                    slip = (f.price - ref) * f.size
                 else:
-                    slip = (mid_ref - f.price) * f.size
+                    slip = (ref - f.price) * f.size
                 slip = max(0.0, slip)
             else:
                 slip = 0.0
