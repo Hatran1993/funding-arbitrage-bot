@@ -1,0 +1,26 @@
+{
+  "dryRun": true,
+  "pollIntervalMs": 60000,
+  "strategy": {
+    "minNetEdge": 0.0002,
+    "defaultSize": 100,
+    "symbols": ["BTC", "ETH"]
+  },
+  "risk": {
+    "maxPositionSize": 500,
+    "maxOpenNotional": 1000,
+    "minFreeBalance": 50,
+    "quoteAsset": "USDC",
+    "maxOpenArbs": 3
+  },
+  "exchanges": {
+    "hyperliquid": {
+      "apiUrl": "https://api.hyperliquid.xyz",
+      "testnet": false
+    },
+    "risex": {
+      "apiUrl": "https://api.risex.exchange",
+      "testnet": false
+    }
+  }
+}
