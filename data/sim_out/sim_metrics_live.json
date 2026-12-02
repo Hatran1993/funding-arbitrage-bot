@@ -1,0 +1,32 @@
+{
+  "config_path": "/agent/repos/funding-arbitrage-bot/config/default.yaml",
+  "universe": [
+    "BTC",
+    "ETH"
+  ],
+  "rotate_enabled": false,
+  "epsilon_bps": 1.0,
+  "metrics": {
+    "net_pnl_usd": 0.0,
+    "risex_volume_usd": 0,
+    "oi_time_usd_hours": 0.0,
+    "max_drawdown_usd": 0.0,
+    "max_abs_skew_usd": 0.0,
+    "skew_events": 0,
+    "cycles": 0,
+    "winning_cycles": 0,
+    "losing_cycles": 0,
+    "rejected_gate": 336,
+    "rejected_for_points": 336,
+    "hours_simulated": 167.0,
+    "exit_criteria": {
+      "net_pnl_positive": false,
+      "no_losing_for_points": true
+    },
+    "notes": [
+      "Exit criterion Net PnL > 0: NOT MET",
+      "Point-farm gate: rejected 336 opportunities with E[Net PnL] < \u03b5"
+    ]
+  },
+  "cycles": []
+}

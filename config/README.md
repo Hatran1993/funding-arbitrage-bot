@@ -1,0 +1,44 @@
+# Config defaults (Phase 1 paper / simulation)
+
+This directory holds **versioned, sourced** thresholds. Strategy code must not invent fee numbers.
+
+## User-approved Phase 1 defaults
+
+| Knob | Default | Rationale |
+|---|---|---|
+| `rotate.enabled` | **OFF** | Point weights unpublished (Phase 0 §5); avoid churn until observed. Strategy §8.2. |
+| `universe` | **BTC, ETH** | Highest liquidity / lowest min-edge in Phase 0 §6.2. Optional symbols stay commented. |
+| `execution.prefer_maker` | **true** | Maker-prefer on RISEx; hedge on HL as taker when needed (`mr` path). |
+| `epsilon_bps` | **1.0** | Small positive buffer *beyond* break-even (`min_edge`). Not a fee. |
+| `entry_lookback_hours` | **72** | Entry edge uses trailing mean \|Δf\| over the hold horizon (no spike extrapolation). |
+| `min_hold_hours` | **24** | Soft edge-exit only after min hold; risk flatten still immediate. |
+| Secrets / live signing | **none** | Phase 1 is paper/sim only. |
+
+## ε / min expected Net PnL
+
+Break-even floors come from Phase 0 research (`docs/phase-0-research.md` §6), Tier-0/1 docs fees + snapshot top-of-book slip proxy:
+
+| Symbol | Path | `min_edge_bps` (sourced snapshot 2026-12-02) | ε buffer | Gate = min_edge + ε |
+|---|---|---:|---:|---:|
+| BTC | maker-RX + taker-HL (`mr`) | 11.4 | 1.0 | **12.4 bps** of notional / cycle |
+| ETH | `mr` | 12.3 | 1.0 | **13.3 bps** |
+| BTC | all-maker (`mm`) | 5.2 | 1.0 | 6.2 (alt if both legs maker-fill in sim) |
+| ETH | `mm` | 5.7 | 1.0 | 6.7 |
+
+**Fee sources (do not invent):**
+
+- Hyperliquid Tier 0: taker 4.5 bps, maker 1.5 bps — [HL fees docs](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees) + live `userFees`.
+- RISEx Tier 1: taker 3.0 bps, maker 1.0 bps — [RISEx fees docs](https://docs.risechain.com/docs/risex/trading/fees).
+
+Round-trip = open+close on both venues (4 fills): `tt=15`, `mm=5`, `mr=11` bps before slip.
+
+Slippage in Phase 1 sim uses live/replay top-of-book spread proxies (same method as Phase 0). Impact-at-size remains `[CHƯA XÁC MINH]` — not hard-coded.
+
+## Net PnL gate (non-negotiable)
+
+`E[Net PnL_cycle] >= epsilon` after fees + slip buffer + basis buffer. Point proxies (volume / OI-time) rank opportunities **only after** the gate passes. Never open or rotate to farm points at expected Net PnL ≤ 0.
+
+## Files
+
+- `default.yaml` — sim + strategy defaults used by `python -m funding_arb.cli sim`
+- Override with `--config path/to.yaml`

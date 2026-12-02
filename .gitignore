@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+# Replay caches optional; regenerate via `fetch-history`
+data/replay/
+# Keep committed sim metric snapshots under data/sim_out/
+.DS_Store
