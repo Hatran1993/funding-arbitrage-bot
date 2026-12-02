@@ -16,6 +16,7 @@ from funding_arb.sim.replay_data import ReplayFrame, load_or_fetch
 from funding_arb.strategy.edge import estimate_edge
 from funding_arb.strategy.risk import RiskGuard
 from funding_arb.strategy.rules import FundingArbStrategy
+from funding_arb.strategy.trade_window import action_ts_ms
 from funding_arb.types import IntentKind
 
 
@@ -141,6 +142,8 @@ class SimEngine:
             )
 
             if intent.kind in (IntentKind.OPEN, IntentKind.CLOSE, IntentKind.FLATTEN):
+                # Stamp fills at the in-window action time (hour buckets → :30 UTC by default).
+                self._ts_ms = action_ts_ms(ts_ms, self.strategy.trade_window)
                 # For close/flatten, size from live account positions
                 if intent.kind in (IntentKind.CLOSE, IntentKind.FLATTEN):
                     intent = self._resize_from_account(intent)
@@ -175,7 +178,7 @@ class SimEngine:
                         )
                         rx_pos = self.rx.get_account().positions.get(canonical)
                         size = abs(rx_pos.size) if rx_pos else 0.0
-                        self.strategy.on_opened(intent, edge, ts_ms, size)
+                        self.strategy.on_opened(intent, edge, self._ts_ms, size)
                     else:
                         # Abort incomplete / skewed open — flatten residual; do not count as strategy cycle.
                         abort = self._resize_from_account(
@@ -236,6 +239,13 @@ class SimEngine:
                 "(adverse funding/basis/fees) — not opened for points."
             )
         metrics.notes.append(f"Symbols with replay frames: {sorted(frames_by_sym)}")
+        tw = self.strategy.trade_window
+        if tw.enabled:
+            metrics.notes.append(
+                f"Trade window UTC minutes [{tw.minute_start_inclusive:02d},{tw.minute_end_inclusive:02d}] "
+                f"(hourly sim action :{tw.hourly_sim_action_minute:02d}); "
+                f"deferred open/close/flatten decisions={self.strategy.state.rejected_trade_window}"
+            )
         return metrics
 
     def _resize_from_account(self, intent):

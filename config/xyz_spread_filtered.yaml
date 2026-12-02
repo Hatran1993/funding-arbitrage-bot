@@ -1,10 +1,11 @@
-# Phase 1 — STRICT filter: xyz + growth + vol/OI + cross + TOB spread < 7 bps both venues.
+# Phase 1 — STRICT filter: xyz + growth + vol/OI + cross + TOB spread < 7 bps + trade window.
 # Snapshot: 2026-12-02T10:59:57.082708+00:00
 # Spread: (ask-bid)/mid < 0.0007 (7 bps). See data/xyz_spread_filter_audit.json
 # HL fees: growth-mode Tier 0 = maker 0.3 bps / taker 0.9 bps (NOT validator 1.5/4.5).
-#   Sources: HL fees docs growthModeScale=0.1 + scaleIfHip3=2 (deployerFeeScale=1);
-#   trade.xyz Growth Mode Tier 0 table 0.0030%/0.0090%; live meta growthMode=enabled.
-#   See data/xyz_growth_fee_verification.json. QQQ excluded. No io:. Rotate OFF. Paper only.
+# Trade window: open/close ONLY UTC minutes 10–55 inclusive (holds ok across :00 band).
+#   Hourly replay frames are :00 UTC hour buckets → sim acts at :30 UTC inside the window.
+#   Assumption: avoid funding settle near :00. See strategy.trade_window.
+# QQQ excluded. No io:. Rotate OFF. Paper only.
 
 mode: paper
 
@@ -102,6 +103,14 @@ strategy:
   point_weights:
     volume: 1.0
     oi_time: 1.0
+  trade_window:
+    enabled: true
+    clock: UTC  # HL funding buckets + replay ts_ms are UTC; not venue-local
+    minute_start_inclusive: 10
+    minute_end_inclusive: 55
+    # Live frames use hour-floor :00 UTC; map open/close fills to this minute.
+    hourly_sim_action_minute: 30
+    assumption: "Avoid open/close near funding settle around :00 UTC; holds may continue."
 
 execution:
   latency_ms:
@@ -128,7 +137,7 @@ sim:
   step_hours: 1
   seed: 42
   use_live_history: true
-  replay_dir: data/replay_xyz_growth_fees
-  output_dir: data/sim_out_xyz_growth_fees
+  replay_dir: data/replay_xyz_trade_window
+  output_dir: data/sim_out_xyz_trade_window
   starting_equity_usd: 50000.0
   skip_fetch_failures: true

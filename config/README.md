@@ -73,7 +73,13 @@ Same as above **plus**:
 
 6. HL TOB spread **< 0.07% (7 bps)**
 7. RISEx TOB spread **< 0.07% (7 bps)**
+8. **Trade window (UTC):** open/close/flatten only when minute ∈ **[10, 55]** inclusive. Holds may continue through the forbidden band (near funding `:00`).
+   - Clock is **UTC** (replay `ts_ms` / HL hour buckets), not a venue-local wall clock.
+   - Hourly sim frames are floored to `:00` UTC → open/close fills are stamped at `hourly_sim_action_minute` (default **:30**) inside the window.
+   - Assumption: avoid trading around funding settle near `:00`.
 
 Formula: `spread_frac = (best_ask - best_bid) / mid` with `mid = (bid+ask)/2`; require `spread_frac < 0.0007`.
+
+HL growth-mode fees in this config: maker **0.3** / taker **0.9** bps (`data/xyz_growth_fee_verification.json`).
 
 Refresh: `python3 scripts/filter_xyz_universe.py --out data/xyz_spread_filter_audit.json`

@@ -8,6 +8,7 @@ from typing import Any, Optional
 from funding_arb.adapters.base import VenueAdapter
 from funding_arb.strategy.edge import EdgeEstimate, estimate_edge, sides_for_edge
 from funding_arb.strategy.risk import RiskGuard
+from funding_arb.strategy.trade_window import TradeWindow, action_ts_ms, gate_reason
 from funding_arb.types import (
     FeeSchedule,
     IntentKind,
@@ -34,6 +35,7 @@ class StrategyState:
     open: dict[str, OpenPosition] = field(default_factory=dict)
     rejected_for_points: int = 0  # counts of would-be point farms blocked by gate
     rejected_gate: int = 0
+    rejected_trade_window: int = 0  # open/close deferred outside minutes 10–55 UTC
     rejected_by_sym: dict[str, int] = field(default_factory=dict)
 
 
@@ -54,9 +56,19 @@ class FundingArbStrategy:
         self.prefer_maker = bool(sc["prefer_maker"])
         self.target_notional = float(sc["target_notional_usd"])
         self.min_edge_fallback = {k: float(v) for k, v in sc.get("min_edge_fallback_bps", {}).items()}
+        self.trade_window = TradeWindow.from_cfg(cfg)
 
     def _fees(self, adapters: dict[str, VenueAdapter]) -> dict[str, FeeSchedule]:
         return {vid: a.fee_schedule() for vid, a in adapters.items()}
+
+    def _hold_outside_window(self, canonical: str, ts_ms: int, *, want: str) -> StrategyIntent:
+        self.state.rejected_trade_window += 1
+        reason = gate_reason(ts_ms, self.trade_window) or "trade window blocked"
+        return StrategyIntent(
+            kind=IntentKind.HOLD,
+            canonical=canonical,
+            reason=f"{reason}; deferred {want}",
+        )
 
     def evaluate(
         self,
@@ -68,6 +80,8 @@ class FundingArbStrategy:
         step_hours: float,
         mean_diff_rx_minus_hl: Optional[float] = None,
     ) -> StrategyIntent:
+        # Map hour-bucket :00 frames into the allowed UTC minute band before gating.
+        action_ts = action_ts_ms(ts_ms, self.trade_window)
         hl, rx = snaps["hyperliquid"], snaps["risex"]
         fees = self._fees(adapters)
         edge = estimate_edge(
@@ -99,6 +113,8 @@ class FundingArbStrategy:
                 min_hold_hours=self.min_hold_hours,
             )
             if risk.flatten:
+                if gate_reason(action_ts, self.trade_window):
+                    return self._hold_outside_window(canonical, action_ts, want="flatten")
                 intent = self.risk.flatten_intent(canonical, adapters, self.prefer_maker)
                 return intent
 
@@ -106,6 +122,8 @@ class FundingArbStrategy:
             remaining = self._remaining_edge(open_pos, hl, rx, fees, mean_diff_rx_minus_hl)
             # Soft exit after min hold when forward edge no longer clears close costs + ε.
             if open_pos.hours_held >= self.min_hold_hours and remaining < self.epsilon_bps:
+                if gate_reason(action_ts, self.trade_window):
+                    return self._hold_outside_window(canonical, action_ts, want="close")
                 return self._close_intent(open_pos, reason=f"forward edge {remaining:.3f} < ε")
             return StrategyIntent(
                 kind=IntentKind.HOLD,
@@ -132,6 +150,9 @@ class FundingArbStrategy:
         if self.rotate_enabled:
             # Phase 1 default is OFF — kept as dead path with same Net PnL gate.
             pass
+
+        if gate_reason(action_ts, self.trade_window):
+            return self._hold_outside_window(canonical, action_ts, want="open")
 
         risk = self.risk.check_open(adapters, snaps, self.target_notional)
         if not risk.allow:
