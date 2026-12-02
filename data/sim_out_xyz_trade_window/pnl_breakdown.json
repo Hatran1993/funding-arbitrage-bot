@@ -1,0 +1,543 @@
+{
+  "fee_schedule": {
+    "hyperliquid": {
+      "maker_bps": 0.3,
+      "taker_bps": 0.9,
+      "note": "HIP-3 growth mode Tier 0 (deployerFeeScale=1)"
+    },
+    "risex": {
+      "maker_bps": 1.0,
+      "taker_bps": 3.0
+    }
+  },
+  "totals": {
+    "cash_net_pnl_usd": -6.300177342767533,
+    "closed_cycle_net_usd": -6.684805624461241,
+    "closed_cycle_funding_usd": 2.9057463033534665,
+    "closed_cycle_hl_funding_usd": 0.06180231348622489,
+    "closed_cycle_rx_funding_usd": 2.843943989867242,
+    "closed_cycle_fees_usd": 7.461187211161404,
+    "closed_cycle_slippage_usd": 2.129364716653304,
+    "closed_cycle_basis_usd": 0.0,
+    "aborted_open_count": 0,
+    "aborted_fees_usd": 0.0,
+    "aborted_slippage_usd": 0.0,
+    "identity_check_usd": -6.684805624461241,
+    "cash_vs_parts_usd": 0.38462828169370766
+  },
+  "fees_by_venue": {
+    "hyperliquid": {
+      "taker_fees_usd": 2.2247765887742714,
+      "taker_fills": 14.0,
+      "fees_usd": 2.2247765887742714,
+      "notional_usd": 24719.739875269686
+    },
+    "risex": {
+      "maker_fees_usd": 1.089618231644469,
+      "maker_fills": 6.0,
+      "fees_usd": 5.236410622387131,
+      "notional_usd": 24718.823618920233,
+      "taker_fees_usd": 4.146792390742663,
+      "taker_fills": 8.0
+    }
+  },
+  "fees_maker_taker": {
+    "maker_fees_usd": 1.089618231644469,
+    "taker_fees_usd": 6.371568979516934,
+    "maker_fills": 6,
+    "taker_fills": 22
+  },
+  "fees_by_symbol": {
+    "ANT": {
+      "fees_usd": 1.1889685693137828,
+      "hyperliquid_taker_fees_usd": 0.36671984336271246,
+      "risex_maker_fees_usd": 0.19996407246247053,
+      "risex_taker_fees_usd": 0.6222846534886
+    },
+    "MSFT": {
+      "fees_usd": 0.9961180326498366,
+      "hyperliquid_taker_fees_usd": 0.3221922930877263,
+      "risex_maker_fees_usd": 0.19996204173027388,
+      "risex_taker_fees_usd": 0.47396369783183645
+    },
+    "NVDA": {
+      "fees_usd": 0.7870475430906958,
+      "hyperliquid_taker_fees_usd": 0.2739308057241834,
+      "risex_maker_fees_usd": 0.20001320916716198,
+      "risex_taker_fees_usd": 0.3131035281993505
+    },
+    "SKHYNIX": {
+      "fees_usd": 4.489053066107088,
+      "hyperliquid_taker_fees_usd": 1.2619336465996496,
+      "risex_maker_fees_usd": 0.4896789082845625,
+      "risex_taker_fees_usd": 2.737440511222876
+    }
+  },
+  "per_symbol": {
+    "ANT": {
+      "net_usd": -1.4942770969809454,
+      "funding_usd": 0.3369315631725984,
+      "hl_funding_usd": -0.9668589798639333,
+      "rx_funding_usd": 1.303790543036532,
+      "fees_usd": 1.1889685693137828,
+      "slippage_usd": 0.6422400908397609,
+      "basis_usd": 0.0,
+      "cycles": 1.0,
+      "losing_cycles": 1.0
+    },
+    "MSFT": {
+      "net_usd": -0.5619681420145299,
+      "funding_usd": 0.8818113342628099,
+      "hl_funding_usd": 0.4105840914271149,
+      "rx_funding_usd": 0.47122724283569484,
+      "fees_usd": 0.9961180326498366,
+      "slippage_usd": 0.4476614436275032,
+      "basis_usd": 0.0,
+      "cycles": 1.0,
+      "losing_cycles": 1.0
+    },
+    "NVDA": {
+      "net_usd": -0.8783388249241119,
+      "funding_usd": 0.07825443688586069,
+      "hl_funding_usd": -1.07372405420142,
+      "rx_funding_usd": 1.1519784910872803,
+      "fees_usd": 0.7870475430906958,
+      "slippage_usd": 0.16954571871927668,
+      "basis_usd": 0.0,
+      "cycles": 1.0,
+      "losing_cycles": 1.0
+    },
+    "SKHYNIX": {
+      "net_usd": -3.750221560541654,
+      "funding_usd": 1.6087489690321977,
+      "hl_funding_usd": 1.6918012561244633,
+      "rx_funding_usd": -0.08305228709226509,
+      "fees_usd": 4.489053066107088,
+      "slippage_usd": 0.8699174634667637,
+      "basis_usd": 0.0,
+      "cycles": 4.0,
+      "losing_cycles": 3.0,
+      "winning_cycles": 1.0
+    }
+  },
+  "cycles": [
+    {
+      "canonical": "NVDA",
+      "net_usd": -0.8783388249241119,
+      "funding_usd": 0.07825443688586069,
+      "hl_funding_usd": -1.07372405420142,
+      "rx_funding_usd": 1.1519784910872803,
+      "fees_usd": 0.7870475430906958,
+      "slippage_usd": 0.16954571871927668,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1795905000000,
+      "closed_ts_ms": 1796000400000,
+      "hold_hours": 26.5
+    },
+    {
+      "canonical": "SKHYNIX",
+      "net_usd": -1.0981747117630185,
+      "funding_usd": 0.3345256924722162,
+      "hl_funding_usd": 1.369389536163533,
+      "rx_funding_usd": -1.0348638436913171,
+      "fees_usd": 1.2224193455515358,
+      "slippage_usd": 0.21028105868369895,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1795937400000,
+      "closed_ts_ms": 1796022000000,
+      "hold_hours": 23.5
+    },
+    {
+      "canonical": "MSFT",
+      "net_usd": -0.5619681420145299,
+      "funding_usd": 0.8818113342628099,
+      "hl_funding_usd": 0.4105840914271149,
+      "rx_funding_usd": 0.47122724283569484,
+      "fees_usd": 0.9961180326498366,
+      "slippage_usd": 0.4476614436275032,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1795937400000,
+      "closed_ts_ms": 1796097600000,
+      "hold_hours": 44.5
+    },
+    {
+      "canonical": "SKHYNIX",
+      "net_usd": 0.7601233915547869,
+      "funding_usd": 2.14514191024271,
+      "hl_funding_usd": 0.8504313741432803,
+      "rx_funding_usd": 1.29471053609943,
+      "fees_usd": 1.1839123395106013,
+      "slippage_usd": 0.20110617917732163,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1796038200000,
+      "closed_ts_ms": 1796133600000,
+      "hold_hours": 26.5
+    },
+    {
+      "canonical": "SKHYNIX",
+      "net_usd": -1.5399440289336541,
+      "funding_usd": -0.9246953891296309,
+      "hl_funding_usd": -0.7365238817188366,
+      "rx_funding_usd": -0.18817150741079414,
+      "fees_usd": 0.5261813501272108,
+      "slippage_usd": 0.08906728967681263,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1796139000000,
+      "closed_ts_ms": 1796227200000,
+      "hold_hours": 24.5
+    },
+    {
+      "canonical": "ANT",
+      "net_usd": -1.4942770969809454,
+      "funding_usd": 0.3369315631725984,
+      "hl_funding_usd": -0.9668589798639333,
+      "rx_funding_usd": 1.303790543036532,
+      "fees_usd": 1.1889685693137828,
+      "slippage_usd": 0.6422400908397609,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1796200200000,
+      "closed_ts_ms": 1796248800000,
+      "hold_hours": 13.5
+    },
+    {
+      "canonical": "SKHYNIX",
+      "net_usd": -1.8722262113997679,
+      "funding_usd": 0.053776755446902726,
+      "hl_funding_usd": 0.20850422753648656,
+      "rx_funding_usd": -0.15472747208958382,
+      "fees_usd": 1.55654003091774,
+      "slippage_usd": 0.3694629359289304,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1796232600000,
+      "closed_ts_ms": 1796248800000,
+      "hold_hours": 4.5
+    }
+  ],
+  "fill_count": 28,
+  "fills": [
+    {
+      "venue": "hyperliquid",
+      "canonical": "NVDA",
+      "side": "buy",
+      "size": 13.517633039978433,
+      "price": 147.95978792832992,
+      "notional_usd": 2000.0661178881946,
+      "fee_usd": 0.18000595060993754,
+      "is_maker": false,
+      "ts_ms": 1795905000000
+    },
+    {
+      "venue": "risex",
+      "canonical": "NVDA",
+      "side": "sell",
+      "size": 13.498444534078557,
+      "price": 148.17500539577205,
+      "notional_usd": 2000.1320916716197,
+      "fee_usd": 0.20001320916716198,
+      "is_maker": true,
+      "ts_ms": 1795905000000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "MSFT",
+      "side": "sell",
+      "size": 4.043240648591524,
+      "price": 494.61617534065147,
+      "notional_usd": 1999.8522255881949,
+      "fee_usd": 0.17998670030293754,
+      "is_maker": false,
+      "ts_ms": 1795937400000
+    },
+    {
+      "venue": "risex",
+      "canonical": "MSFT",
+      "side": "buy",
+      "size": 4.037699744074258,
+      "price": 495.2375223634171,
+      "notional_usd": 1999.6204173027388,
+      "fee_usd": 0.19996204173027388,
+      "is_maker": true,
+      "ts_ms": 1795937400000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "SKHYNIX",
+      "side": "sell",
+      "size": 2.3528232718938327,
+      "price": 850.0382151931985,
+      "notional_usd": 1999.9896947056552,
+      "fee_usd": 0.17999907252350897,
+      "is_maker": false,
+      "ts_ms": 1795937400000
+    },
+    {
+      "venue": "risex",
+      "canonical": "SKHYNIX",
+      "side": "buy",
+      "size": 2.343934211126347,
+      "price": 853.18728198594,
+      "notional_usd": 1999.8148587447465,
+      "fee_usd": 0.19998148587447465,
+      "is_maker": true,
+      "ts_ms": 1795937400000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "NVDA",
+      "side": "sell",
+      "size": 6.884787171990954,
+      "price": 151.58195528760334,
+      "notional_usd": 1043.609501269398,
+      "fee_usd": 0.09392485511424581,
+      "is_maker": false,
+      "ts_ms": 1796002200000
+    },
+    {
+      "venue": "risex",
+      "canonical": "NVDA",
+      "side": "buy",
+      "size": 6.8747868208894225,
+      "price": 151.81247862986726,
+      "notional_usd": 1043.6784273311685,
+      "fee_usd": 0.3131035281993505,
+      "is_maker": false,
+      "ts_ms": 1796002200000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "SKHYNIX",
+      "side": "buy",
+      "size": 2.3528232718938327,
+      "price": 918.1572920805253,
+      "notional_usd": 2160.261844066083,
+      "fee_usd": 0.19442356596594748,
+      "is_maker": false,
+      "ts_ms": 1796023800000
+    },
+    {
+      "venue": "risex",
+      "canonical": "SKHYNIX",
+      "side": "sell",
+      "size": 2.343934211126347,
+      "price": 921.5492171403698,
+      "notional_usd": 2160.0507372920156,
+      "fee_usd": 0.6480152211876047,
+      "is_maker": false,
+      "ts_ms": 1796023800000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "SKHYNIX",
+      "side": "buy",
+      "size": 2.1592118553108888,
+      "price": 926.2686754775984,
+      "notional_usd": 2000.0103052943448,
+      "fee_usd": 0.18000092747649102,
+      "is_maker": false,
+      "ts_ms": 1796038200000
+    },
+    {
+      "venue": "risex",
+      "canonical": "SKHYNIX",
+      "side": "sell",
+      "size": 2.1510653499279337,
+      "price": 929.8531246058109,
+      "notional_usd": 2000.1748368617812,
+      "fee_usd": 0.2000174836861781,
+      "is_maker": true,
+      "ts_ms": 1796038200000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "MSFT",
+      "side": "buy",
+      "size": 3.246356836650619,
+      "price": 486.7185653205684,
+      "notional_usd": 1580.0621420532082,
+      "fee_usd": 0.14220559278478875,
+      "is_maker": false,
+      "ts_ms": 1796099400000
+    },
+    {
+      "venue": "risex",
+      "canonical": "MSFT",
+      "side": "sell",
+      "size": 3.2423870975237667,
+      "price": 487.25798162081037,
+      "notional_usd": 1579.8789927727883,
+      "fee_usd": 0.47396369783183645,
+      "is_maker": false,
+      "ts_ms": 1796099400000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "SKHYNIX",
+      "side": "sell",
+      "size": 2.1592118553108888,
+      "price": 954.5741782766202,
+      "notional_usd": 2061.1278825085283,
+      "fee_usd": 0.18550150942576754,
+      "is_maker": false,
+      "ts_ms": 1796135400000
+    },
+    {
+      "venue": "risex",
+      "canonical": "SKHYNIX",
+      "side": "buy",
+      "size": 2.151054266247141,
+      "price": 958.2780385499825,
+      "notional_usd": 2061.3080630738823,
+      "fee_usd": 0.6183924189221647,
+      "is_maker": false,
+      "ts_ms": 1796135400000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "SKHYNIX",
+      "side": "buy",
+      "size": 0.9359897479646223,
+      "price": 958.0457470250636,
+      "notional_usd": 896.7209972965676,
+      "fee_usd": 0.08070488975669107,
+      "is_maker": false,
+      "ts_ms": 1796139000000
+    },
+    {
+      "venue": "risex",
+      "canonical": "SKHYNIX",
+      "side": "sell",
+      "size": 0.9324631503823317,
+      "price": 961.7531661936337,
+      "notional_usd": 896.7993872390979,
+      "fee_usd": 0.0896799387239098,
+      "is_maker": true,
+      "ts_ms": 1796139000000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "ANT",
+      "side": "sell",
+      "size": 18.59705850008404,
+      "price": 107.52939482889988,
+      "notional_usd": 1999.7304461116853,
+      "fee_usd": 0.1799757401500517,
+      "is_maker": false,
+      "ts_ms": 1796200200000
+    },
+    {
+      "venue": "risex",
+      "canonical": "ANT",
+      "side": "buy",
+      "size": 18.548391455699,
+      "price": 107.80669199270726,
+      "notional_usd": 1999.6407246247052,
+      "fee_usd": 0.19996407246247053,
+      "is_maker": true,
+      "ts_ms": 1796200200000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "SKHYNIX",
+      "side": "sell",
+      "size": 0.9359897479646223,
+      "price": 974.6233140684297,
+      "notional_usd": 912.2374300953545,
+      "fee_usd": 0.08210136870858191,
+      "is_maker": false,
+      "ts_ms": 1796229000000
+    },
+    {
+      "venue": "risex",
+      "canonical": "SKHYNIX",
+      "side": "buy",
+      "size": 0.9324535411246143,
+      "price": 978.4049673507217,
+      "notional_usd": 912.317176460093,
+      "fee_usd": 0.27369515293802793,
+      "is_maker": false,
+      "ts_ms": 1796229000000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "SKHYNIX",
+      "side": "buy",
+      "size": 2.056502302631416,
+      "price": 972.5300587970233,
+      "notional_usd": 2000.0103052943448,
+      "fee_usd": 0.18000092747649102,
+      "is_maker": false,
+      "ts_ms": 1796232600000
+    },
+    {
+      "venue": "risex",
+      "canonical": "SKHYNIX",
+      "side": "sell",
+      "size": 2.048743310832052,
+      "price": 976.1228517817754,
+      "notional_usd": 1999.8251631382188,
+      "fee_usd": 0.5999475489414656,
+      "is_maker": false,
+      "ts_ms": 1796232600000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "ANT",
+      "side": "buy",
+      "size": 18.59705850008404,
+      "price": 111.57326198287214,
+      "notional_usd": 2074.9344801406755,
+      "fee_usd": 0.1867441032126608,
+      "is_maker": false,
+      "ts_ms": 1796248800000
+    },
+    {
+      "venue": "risex",
+      "canonical": "ANT",
+      "side": "sell",
+      "size": 18.548391455699,
+      "price": 111.83083898404617,
+      "notional_usd": 2074.282178295333,
+      "fee_usd": 0.6222846534886,
+      "is_maker": false,
+      "ts_ms": 1796248800000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "SKHYNIX",
+      "side": "sell",
+      "size": 2.056502302631416,
+      "price": 968.2101986512175,
+      "notional_usd": 1991.1265029574495,
+      "fee_usd": 0.17920138526617044,
+      "is_maker": false,
+      "ts_ms": 1796248800000
+    },
+    {
+      "venue": "risex",
+      "canonical": "SKHYNIX",
+      "side": "buy",
+      "size": 2.0487327543806244,
+      "price": 971.9669682901396,
+      "notional_usd": 1991.3005641120426,
+      "fee_usd": 0.5973901692336128,
+      "is_maker": false,
+      "ts_ms": 1796248800000
+    }
+  ],
+  "provenance": {
+    "scenario": "live",
+    "seed": 42,
+    "days": 7,
+    "config": "config/xyz_spread_filtered.yaml",
+    "note": "Re-fetched live history then re-ran with fill-level instrumentation. Headline net differs from PR #9 committed -9.39 due to refreshed mids/funding; structure (fees+slip>funding) unchanged.",
+    "committed_pr9_net_pnl_usd": -9.388177,
+    "committed_pr9_closed_cycle_components_usd": {
+      "funding": 1.8668532261108255,
+      "fees": 6.990180478529744,
+      "slippage": 2.0619085389742398,
+      "basis": 0.0,
+      "net": -7.185235791393159,
+      "cash_minus_closed_approx_aborted": -2.202941208606842
+    }
+  }
+}

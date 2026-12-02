@@ -312,6 +312,115 @@ class SimEngine:
         # Approximate remaining mark-to-market as 0 post-close.
         return 0.0
 
+    def _pnl_breakdown(self) -> dict[str, Any]:
+        """Fill-level fee / slippage / funding attribution for post-sim reports."""
+        from collections import defaultdict
+
+        hf = self.cfg["venues"]["hyperliquid"]["fees"]
+        rf = self.cfg["venues"]["risex"]["fees"]
+        fee_rows: list[dict[str, Any]] = []
+        by_venue: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
+        by_maker = {"maker_fees_usd": 0.0, "taker_fees_usd": 0.0, "maker_fills": 0, "taker_fills": 0}
+        by_sym_fees: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
+
+        for f in self.ledger.fills:
+            row = {
+                "venue": f.venue,
+                "canonical": f.canonical,
+                "side": f.side.value,
+                "size": f.size,
+                "price": f.price,
+                "notional_usd": abs(f.size * f.price),
+                "fee_usd": f.fee_usd,
+                "is_maker": f.is_maker,
+                "ts_ms": f.ts_ms,
+            }
+            fee_rows.append(row)
+            key = "maker" if f.is_maker else "taker"
+            by_venue[f.venue][f"{key}_fees_usd"] += f.fee_usd
+            by_venue[f.venue][f"{key}_fills"] += 1
+            by_venue[f.venue]["fees_usd"] += f.fee_usd
+            by_venue[f.venue]["notional_usd"] += abs(f.size * f.price)
+            by_maker[f"{key}_fees_usd"] += f.fee_usd
+            by_maker[f"{key}_fills"] += 1
+            by_sym_fees[f.canonical]["fees_usd"] += f.fee_usd
+            by_sym_fees[f.canonical][f"{f.venue}_{key}_fees_usd"] += f.fee_usd
+
+        cycles_out = []
+        fund_hl = fund_rx = fees = slip = basis = net = 0.0
+        by_sym: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
+        for c in self.ledger.cycles:
+            cycles_out.append(
+                {
+                    "canonical": c.canonical,
+                    "net_usd": c.net_usd,
+                    "funding_usd": c.funding_usd,
+                    "hl_funding_usd": c.hl_funding_usd,
+                    "rx_funding_usd": c.rx_funding_usd,
+                    "fees_usd": c.fees_usd,
+                    "slippage_usd": c.slippage_usd,
+                    "basis_usd": c.basis_usd,
+                    "opened_ts_ms": c.opened_ts_ms,
+                    "closed_ts_ms": c.closed_ts_ms,
+                    "hold_hours": ((c.closed_ts_ms or c.opened_ts_ms) - c.opened_ts_ms) / 3_600_000.0,
+                }
+            )
+            fund_hl += c.hl_funding_usd
+            fund_rx += c.rx_funding_usd
+            fees += c.fees_usd
+            slip += c.slippage_usd
+            basis += c.basis_usd
+            net += c.net_usd
+            s = by_sym[c.canonical]
+            s["net_usd"] += c.net_usd
+            s["funding_usd"] += c.funding_usd
+            s["hl_funding_usd"] += c.hl_funding_usd
+            s["rx_funding_usd"] += c.rx_funding_usd
+            s["fees_usd"] += c.fees_usd
+            s["slippage_usd"] += c.slippage_usd
+            s["basis_usd"] += c.basis_usd
+            s["cycles"] += 1
+            if c.net_usd > 0:
+                s["winning_cycles"] += 1
+            elif c.net_usd < 0:
+                s["losing_cycles"] += 1
+
+        aborted_fees = self.ledger.aborted_fees_usd
+        aborted_slip = self.ledger.aborted_slippage_usd
+        return {
+            "fee_schedule": {
+                "hyperliquid": {
+                    "maker_bps": hf["maker_bps"],
+                    "taker_bps": hf["taker_bps"],
+                    "note": "HIP-3 growth mode Tier 0 (deployerFeeScale=1)",
+                },
+                "risex": {"maker_bps": rf["maker_bps"], "taker_bps": rf["taker_bps"]},
+            },
+            "totals": {
+                "cash_net_pnl_usd": self.ledger.net_pnl_usd,
+                "closed_cycle_net_usd": net,
+                "closed_cycle_funding_usd": fund_hl + fund_rx,
+                "closed_cycle_hl_funding_usd": fund_hl,
+                "closed_cycle_rx_funding_usd": fund_rx,
+                "closed_cycle_fees_usd": fees,
+                "closed_cycle_slippage_usd": slip,
+                "closed_cycle_basis_usd": basis,
+                "aborted_open_count": self.ledger.aborted_open_count,
+                "aborted_fees_usd": aborted_fees,
+                "aborted_slippage_usd": aborted_slip,
+                "identity_check_usd": net - aborted_fees - aborted_slip,
+                # net - aborted = cash if basis/funding only on cycles; aborted already in cash as -fees-slip
+                "cash_vs_parts_usd": self.ledger.net_pnl_usd - (net - aborted_fees - aborted_slip),
+            },
+            "fees_by_venue": {vid: dict(v) for vid, v in by_venue.items()},
+            "fees_maker_taker": by_maker,
+            "fees_by_symbol": {k: dict(v) for k, v in sorted(by_sym_fees.items())},
+            "per_symbol": {k: dict(v) for k, v in sorted(by_sym.items())},
+            "cycles": cycles_out,
+            "fill_count": len(fee_rows),
+            "fills": fee_rows,
+        }
+
     def write_report(self, metrics: Metrics, out_dir: Path) -> Path:
         out_dir.mkdir(parents=True, exist_ok=True)
         path = out_dir / "sim_metrics.json"
@@ -327,6 +436,8 @@ class SimEngine:
                     "canonical": c.canonical,
                     "net_usd": c.net_usd,
                     "funding_usd": c.funding_usd,
+                    "hl_funding_usd": c.hl_funding_usd,
+                    "rx_funding_usd": c.rx_funding_usd,
                     "fees_usd": c.fees_usd,
                     "slippage_usd": c.slippage_usd,
                     "basis_usd": c.basis_usd,
@@ -335,6 +446,9 @@ class SimEngine:
                 }
                 for c in self.ledger.cycles
             ],
+            "pnl_breakdown": self._pnl_breakdown(),
         }
         path.write_text(json.dumps(payload, indent=2))
+        breakdown_path = out_dir / "pnl_breakdown.json"
+        breakdown_path.write_text(json.dumps(payload["pnl_breakdown"], indent=2))
         return path

@@ -167,6 +167,8 @@ class StrategyIntent:
 class CyclePnL:
     canonical: str
     funding_usd: float = 0.0
+    hl_funding_usd: float = 0.0
+    rx_funding_usd: float = 0.0
     basis_usd: float = 0.0
     fees_usd: float = 0.0
     slippage_usd: float = 0.0

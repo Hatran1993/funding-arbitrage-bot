@@ -14,6 +14,10 @@ class Ledger:
     _open_cycles: dict[str, CyclePnL] = field(default_factory=dict)
     equity_curve: list[tuple[int, float]] = field(default_factory=list)
     _cash_pnl: float = 0.0
+    # Fees/slip from aborted opens (in cash PnL but not attributed to closed cycles).
+    aborted_fees_usd: float = 0.0
+    aborted_slippage_usd: float = 0.0
+    aborted_open_count: int = 0
 
     def record_fills(
         self,
@@ -75,11 +79,15 @@ class Ledger:
         """Funding payment for one hour: size * index * rate; +size = long pays if rate>0."""
         hl_pay = hl_size * hl_index * hl_rate  # positive size & rate => we pay (negative pnl)
         rx_pay = rx_size * rx_index * rx_rate
-        funding_pnl = -(hl_pay + rx_pay)
+        hl_funding_pnl = -hl_pay
+        rx_funding_pnl = -rx_pay
+        funding_pnl = hl_funding_pnl + rx_funding_pnl
         self._cash_pnl += funding_pnl
         cyc = self._open_cycles.get(canonical)
         if cyc is not None:
             cyc.funding_usd += funding_pnl
+            cyc.hl_funding_usd += hl_funding_pnl
+            cyc.rx_funding_usd += rx_funding_pnl
         return funding_pnl
 
     def apply_basis_mark(
@@ -109,7 +117,11 @@ class Ledger:
 
     def discard_open_cycle(self, canonical: str) -> None:
         """Drop an aborted open (fees already in cash PnL) without counting a strategy cycle."""
-        self._open_cycles.pop(canonical, None)
+        cyc = self._open_cycles.pop(canonical, None)
+        if cyc is not None:
+            self.aborted_fees_usd += cyc.fees_usd
+            self.aborted_slippage_usd += cyc.slippage_usd
+            self.aborted_open_count += 1
 
     def mark_equity(self, ts_ms: int) -> float:
         self.equity_curve.append((ts_ms, self._cash_pnl))
