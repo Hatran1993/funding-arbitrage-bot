@@ -31,9 +31,9 @@ Both venues: **1h** settlement; +rate → longs pay shorts. HL: core `metaAndAss
 - `{"type":"metaAndAssetCtxs","dex":"xyz"}` (tradeXYZ)
 - `{"type":"metaAndAssetCtxs","dex":"io"}` (EntropyIO — prefix **`io:`**, not `oi:`)
 
-**Counts (62 RISEx active):** mapped **60** · ambiguous **1** (`SPY`↔`xyz:SP500` ≈10× scale) · unmatched **1** (`QQQ`).
+**Counts (62 RISEx active):** mapped **61** · unmatched **1** (`QQQ`).
 
-Naming quirks (sourced marks): `BZ`→`xyz:BRENTOIL`, `XAU`→`xyz:GOLD`, `XAG`→`xyz:SILVER`, `SKHYNIX`→`xyz:SKHX` (reject `xyz:SKHY`), `CL`→`xyz:CL` (WTI). Multi-dex equities default to `xyz:` with `io:` alternate.
+Naming quirks (sourced marks): `BZ`→`xyz:BRENTOIL`, `XAU`→`xyz:GOLD`, `XAG`→`xyz:SILVER`, `SKHYNIX`→`xyz:SKHX` (reject `xyz:SKHY`), `CL`→`xyz:CL` (WTI). `SPY`↔`xyz:SP500` same underlying with **≈10×** notional scale (user-confirmed). `QQQ` left unmatched (do not map to `TQQQ`). Multi-dex equities default to `xyz:` with `io:` alternate.
 
 Full tables: store doc §3.
 
