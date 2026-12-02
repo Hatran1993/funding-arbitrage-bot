@@ -83,3 +83,12 @@ Formula: `spread_frac = (best_ask - best_bid) / mid` with `mid = (bid+ask)/2`; r
 HL growth-mode fees in this config: maker **0.3** / taker **0.9** bps (`data/xyz_growth_fee_verification.json`).
 
 Refresh: `python3 scripts/filter_xyz_universe.py --out data/xyz_spread_filter_audit.json`
+
+### Tighter spreads (`xyz_tight_spread_filtered.yaml`)
+
+Same stack as `xyz_spread_filtered.yaml` (growth fees + trade window) but:
+
+6′. HL TOB spread **< 0.03% (3 bps)**
+7′. RISEx TOB spread **< 0.04% (4 bps)**
+
+Refresh: `python3 scripts/filter_xyz_universe.py --out data/xyz_tight_spread_filter_audit.json`

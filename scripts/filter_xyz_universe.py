@@ -6,14 +6,14 @@ Criteria (ALL required):
   2. dayNtlVlm > 150_000 USD AND openInterest*markPx > 150_000 USD
   3. Cross-capable: reject marginMode in {noCross, strictIsolated} and onlyIsolated=true
   4. Mapped to RISEx per Phase 0 research (config symbol_map candidates)
-  5. HL top-of-book spread < 0.07% (7 bps)
-  6. RISEx top-of-book spread < 0.07% (7 bps)
+  5. HL top-of-book spread < 0.03% (3 bps)   [was 7 bps]
+  6. RISEx top-of-book spread < 0.04% (4 bps) [was 7 bps]
 
 Spread formula (both venues):
   mid = (best_bid + best_ask) / 2
   spread_frac = (best_ask - best_bid) / mid
   spread_bps = spread_frac * 10_000
-  require spread_frac < 0.0007  (i.e. spread_bps < 7)
+  require HL spread_frac < 0.0003 ; RISEx spread_frac < 0.0004
 
 Writes JSON audit (with snapshot UTC timestamp) + PASS/EXCLUDE tables.
 Does not invent missing fields.
@@ -33,8 +33,10 @@ from funding_arb.adapters.http_util import http_json  # noqa: E402
 
 VOL_MIN_USD = 150_000.0
 OI_MIN_USD = 150_000.0
-SPREAD_MAX_FRAC = 0.0007  # 0.07% = 7 bps
-SPREAD_MAX_BPS = SPREAD_MAX_FRAC * 10_000
+HL_SPREAD_MAX_FRAC = 0.0003  # 0.03% = 3 bps
+RX_SPREAD_MAX_FRAC = 0.0004  # 0.04% = 4 bps
+HL_SPREAD_MAX_BPS = HL_SPREAD_MAX_FRAC * 10_000
+RX_SPREAD_MAX_BPS = RX_SPREAD_MAX_FRAC * 10_000
 
 # Phase 0 mapped RISEx ↔ xyz: only (no io:/core). QQQ excluded.
 CANDIDATES: dict[str, tuple[str, str]] = {
@@ -134,7 +136,7 @@ def rx_l2_spread(market_id: str) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="data/xyz_spread_filter_audit.json")
+    ap.add_argument("--out", default="data/xyz_tight_spread_filter_audit.json")
     args = ap.parse_args()
 
     snapshot_utc = datetime.now(timezone.utc).isoformat()
@@ -204,15 +206,15 @@ def main() -> int:
             reasons.append(f"RISEx orderbook error: {e}")
 
         if hl_spr is not None:
-            if hl_spr["spread_frac"] >= SPREAD_MAX_FRAC:
+            if hl_spr["spread_frac"] >= HL_SPREAD_MAX_FRAC:
                 reasons.append(
-                    f"HL spread={hl_spr['spread_bps']:.3f} bps >= {SPREAD_MAX_BPS:.0f} "
+                    f"HL spread={hl_spr['spread_bps']:.3f} bps >= {HL_SPREAD_MAX_BPS:.0f} "
                     f"((ask-bid)/mid; bid={hl_spr['bid']} ask={hl_spr['ask']})"
                 )
         if rx_spr is not None:
-            if rx_spr["spread_frac"] >= SPREAD_MAX_FRAC:
+            if rx_spr["spread_frac"] >= RX_SPREAD_MAX_FRAC:
                 reasons.append(
-                    f"RX spread={rx_spr['spread_bps']:.3f} bps >= {SPREAD_MAX_BPS:.0f} "
+                    f"RX spread={rx_spr['spread_bps']:.3f} bps >= {RX_SPREAD_MAX_BPS:.0f} "
                     f"((ask-bid)/mid; bid={rx_spr['bid']} ask={rx_spr['ask']})"
                 )
 
@@ -258,7 +260,8 @@ def main() -> int:
         "spread_formula": {
             "definition": "spread_frac = (best_ask - best_bid) / mid; mid = (best_bid + best_ask) / 2",
             "bps": "spread_bps = spread_frac * 10000",
-            "threshold": f"require spread_frac < {SPREAD_MAX_FRAC} (i.e. spread_bps < {SPREAD_MAX_BPS})",
+            "threshold_hl": f"require HL spread_frac < {HL_SPREAD_MAX_FRAC} (i.e. spread_bps < {HL_SPREAD_MAX_BPS})",
+            "threshold_rx": f"require RX spread_frac < {RX_SPREAD_MAX_FRAC} (i.e. spread_bps < {RX_SPREAD_MAX_BPS})",
             "both_venues": True,
         },
         "units": {
@@ -267,8 +270,10 @@ def main() -> int:
             "thresholds": {
                 "volume_usd_gt": VOL_MIN_USD,
                 "oi_usd_gt": OI_MIN_USD,
-                "spread_frac_lt": SPREAD_MAX_FRAC,
-                "spread_bps_lt": SPREAD_MAX_BPS,
+                "hl_spread_frac_lt": HL_SPREAD_MAX_FRAC,
+                "hl_spread_bps_lt": HL_SPREAD_MAX_BPS,
+                "rx_spread_frac_lt": RX_SPREAD_MAX_FRAC,
+                "rx_spread_bps_lt": RX_SPREAD_MAX_BPS,
             },
         },
         "field_notes": {
