@@ -9,5 +9,6 @@ build/
 data/replay/
 data/replay_wide/
 data/replay_xyz_filtered/
+data/replay_xyz_spread/
 # Keep committed sim metric snapshots under data/sim_out*/
 .DS_Store

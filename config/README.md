@@ -61,4 +61,13 @@ User filter (ALL required), applied via `scripts/filter_xyz_universe.py` → `da
 4. Cross-capable: reject `marginMode` ∈ {`noCross`,`strictIsolated`} and `onlyIsolated=true`
 5. Phase 0 RISEx map; QQQ excluded; no `io:`
 
-Refresh audit: `python3 scripts/filter_xyz_universe.py`
+### Strict xyz + spread filter (`xyz_spread_filtered.yaml`)
+
+Same as above **plus**:
+
+6. HL TOB spread **< 0.07% (7 bps)**
+7. RISEx TOB spread **< 0.07% (7 bps)**
+
+Formula: `spread_frac = (best_ask - best_bid) / mid` with `mid = (bid+ask)/2`; require `spread_frac < 0.0007`.
+
+Refresh: `python3 scripts/filter_xyz_universe.py --out data/xyz_spread_filter_audit.json`
