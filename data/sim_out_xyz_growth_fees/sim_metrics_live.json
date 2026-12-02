@@ -1,0 +1,194 @@
+{
+  "config_path": "/agent/repos/funding-arbitrage-bot/config/xyz_spread_filtered.yaml",
+  "universe": [
+    "AAPL",
+    "AMZN",
+    "ANT",
+    "BZ",
+    "CL",
+    "CRCL",
+    "DRAM",
+    "GOOGL",
+    "INTC",
+    "META",
+    "MSFT",
+    "MU",
+    "NVDA",
+    "SKHYNIX",
+    "SNDK",
+    "SPCX",
+    "SPY",
+    "TSLA",
+    "XAG"
+  ],
+  "cohorts": {
+    "commodities": [
+      "BZ",
+      "CL",
+      "XAG"
+    ],
+    "equities_etf": [
+      "AAPL",
+      "AMZN",
+      "ANT",
+      "CRCL",
+      "DRAM",
+      "GOOGL",
+      "INTC",
+      "META",
+      "MSFT",
+      "MU",
+      "NVDA",
+      "SKHYNIX",
+      "SNDK",
+      "SPCX",
+      "SPY",
+      "TSLA"
+    ]
+  },
+  "rotate_enabled": false,
+  "epsilon_bps": 1.0,
+  "metrics": {
+    "net_pnl_usd": -12.089979,
+    "risex_volume_usd": 24580.841,
+    "oi_time_usd_hours": 322954.8147,
+    "max_drawdown_usd": 12.089979,
+    "max_abs_skew_usd": 0.444,
+    "skew_events": 12,
+    "cycles": 7,
+    "winning_cycles": 0,
+    "losing_cycles": 7,
+    "rejected_gate": 3008,
+    "rejected_for_points": 3008,
+    "hours_simulated": 165.94736842105263,
+    "cohorts": {
+      "commodities": {
+        "name": "commodities",
+        "symbols": [
+          "BZ",
+          "CL",
+          "XAG"
+        ],
+        "net_pnl_usd": 0,
+        "risex_volume_usd": 0.0,
+        "oi_time_usd_hours": 0.0,
+        "max_abs_skew_usd": 0.0,
+        "cycles": 0,
+        "winning_cycles": 0,
+        "losing_cycles": 0,
+        "rejected_gate": 504
+      },
+      "equities_etf": {
+        "name": "equities_etf",
+        "symbols": [
+          "AAPL",
+          "AMZN",
+          "ANT",
+          "CRCL",
+          "DRAM",
+          "GOOGL",
+          "INTC",
+          "META",
+          "MSFT",
+          "MU",
+          "NVDA",
+          "SKHYNIX",
+          "SNDK",
+          "SPCX",
+          "SPY",
+          "TSLA"
+        ],
+        "net_pnl_usd": -12.137445,
+        "risex_volume_usd": 24580.841,
+        "oi_time_usd_hours": 322954.8147,
+        "max_abs_skew_usd": 0.444,
+        "cycles": 7,
+        "winning_cycles": 0,
+        "losing_cycles": 7,
+        "rejected_gate": 2504
+      }
+    },
+    "exit_criteria": {
+      "net_pnl_positive": false,
+      "no_losing_for_points": true
+    },
+    "notes": [
+      "Exit criterion Net PnL > 0: NOT MET",
+      "Point-farm gate: rejected 3008 opportunities with E[Net PnL] < \u03b5",
+      "7 cycle(s) ended Net\u22640 after gated entry (adverse funding/basis/fees) \u2014 not opened for points.",
+      "Symbols with replay frames: ['AAPL', 'AMZN', 'ANT', 'BZ', 'CL', 'CRCL', 'DRAM', 'GOOGL', 'INTC', 'META', 'MSFT', 'MU', 'NVDA', 'SKHYNIX', 'SNDK', 'SPCX', 'SPY', 'TSLA', 'XAG']"
+    ]
+  },
+  "cycles": [
+    {
+      "canonical": "SKHYNIX",
+      "net_usd": -1.2778442059638477,
+      "funding_usd": -0.23831212821100756,
+      "fees_usd": 0.7857509203600542,
+      "slippage_usd": 0.2537811573927859,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1795867200000,
+      "closed_ts_ms": 1795953600000
+    },
+    {
+      "canonical": "NVDA",
+      "net_usd": -1.4449362332177051,
+      "funding_usd": 0.10679988732756679,
+      "fees_usd": 1.159243304890007,
+      "slippage_usd": 0.392492815655265,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1795946400000,
+      "closed_ts_ms": 1796032800000
+    },
+    {
+      "canonical": "SKHYNIX",
+      "net_usd": -3.3164324808078285,
+      "funding_usd": -2.4030432429592286,
+      "fees_usd": 0.7028284888218634,
+      "slippage_usd": 0.2105607490267361,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1795960800000,
+      "closed_ts_ms": 1796047200000
+    },
+    {
+      "canonical": "MSFT",
+      "net_usd": -0.10882375059507354,
+      "funding_usd": 0.8818116178787574,
+      "fees_usd": 0.7240527300355231,
+      "slippage_usd": 0.2665826384383079,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1795935600000,
+      "closed_ts_ms": 1796097600000
+    },
+    {
+      "canonical": "SKHYNIX",
+      "net_usd": -0.4951047705919175,
+      "funding_usd": 1.0335320102838017,
+      "fees_usd": 1.1070415108718494,
+      "slippage_usd": 0.42159527000386976,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1796050800000,
+      "closed_ts_ms": 1796140800000
+    },
+    {
+      "canonical": "SKHYNIX",
+      "net_usd": -3.10827884697408,
+      "funding_usd": -1.5018891670310286,
+      "fees_usd": 1.158117026391889,
+      "slippage_usd": 0.44827265355116236,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1796166000000,
+      "closed_ts_ms": 1796209200000
+    },
+    {
+      "canonical": "ANT",
+      "net_usd": -2.3860248537942557,
+      "funding_usd": 0.23284218310361368,
+      "fees_usd": 1.5492280512981114,
+      "slippage_usd": 1.0696389855997581,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1796198400000,
+      "closed_ts_ms": 1796209200000
+    }
+  ]
+}

@@ -1,7 +1,10 @@
 # Phase 1 — STRICT filter: xyz + growth + vol/OI + cross + TOB spread < 7 bps both venues.
 # Snapshot: 2026-12-02T10:59:57.082708+00:00
 # Spread: (ask-bid)/mid < 0.0007 (7 bps). See data/xyz_spread_filter_audit.json
-# QQQ excluded. No io:. Rotate OFF. Paper only.
+# HL fees: growth-mode Tier 0 = maker 0.3 bps / taker 0.9 bps (NOT validator 1.5/4.5).
+#   Sources: HL fees docs growthModeScale=0.1 + scaleIfHip3=2 (deployerFeeScale=1);
+#   trade.xyz Growth Mode Tier 0 table 0.0030%/0.0090%; live meta growthMode=enabled.
+#   See data/xyz_growth_fee_verification.json. QQQ excluded. No io:. Rotate OFF. Paper only.
 
 mode: paper
 
@@ -54,8 +57,9 @@ venues:
     id: hyperliquid
     info_url: https://api.hyperliquid.xyz/info
     fees:
-      maker_bps: 1.5
-      taker_bps: 4.5
+      # HIP-3 growth mode Tier 0 (deployerFeeScale=1) — see data/xyz_growth_fee_verification.json
+      maker_bps: 0.3
+      taker_bps: 0.9
   risex:
     id: risex
     rest_url: https://api.rise.trade
@@ -124,7 +128,7 @@ sim:
   step_hours: 1
   seed: 42
   use_live_history: true
-  replay_dir: data/replay_xyz_spread
-  output_dir: data/sim_out_xyz_spread
+  replay_dir: data/replay_xyz_growth_fees
+  output_dir: data/sim_out_xyz_growth_fees
   starting_equity_usd: 50000.0
   skip_fetch_failures: true

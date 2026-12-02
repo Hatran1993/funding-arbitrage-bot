@@ -27,10 +27,16 @@ Break-even floors come from Phase 0 research (`docs/phase-0-research.md` §6), T
 
 **Fee sources (do not invent):**
 
-- Hyperliquid Tier 0: taker 4.5 bps, maker 1.5 bps — [HL fees docs](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees) + live `userFees`.
+- Hyperliquid **validator-operated** Tier 0: taker 4.5 bps, maker 1.5 bps — [HL fees docs](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees) + live `userFees` (`cross=0.00045`, `add=0.00015`). Used by `default.yaml` (BTC/ETH).
+- Hyperliquid **HIP-3 growth mode** (tradeXYZ, `deployerFeeScale=1`, Tier 0, no staking/referral): taker **0.9 bps**, maker **0.3 bps**.
+  - HL docs: `growthModeScale = 0.1` (≥90% cut) and `scaleIfHip3 = 2` when scale=1 → `0.045% × 2 × 0.1 = 0.009%` taker / `0.015% × 2 × 0.1 = 0.003%` maker.
+  - Matches [trade[XYZ] Growth Mode Tier 0 table](https://docs.trade.xyz/perp-mechanics/fees/) (0.0090% / 0.0030%).
+  - Live `metaAndAssetCtxs` `dex=xyz`: filtered markets have `growthMode=enabled`, `deployerFeeScale=1.0`.
+  - Audit: `data/xyz_growth_fee_verification.json`. Used by `xyz_spread_filtered.yaml`.
+  - **Do not** use validator 4.5/1.5 on growth HIP-3 (understates edge) or standard HIP-3 9.0/3.0 without growth (overstates fees).
 - RISEx Tier 1: taker 3.0 bps, maker 1.0 bps — [RISEx fees docs](https://docs.risechain.com/docs/risex/trading/fees).
 
-Round-trip = open+close on both venues (4 fills): `tt=15`, `mm=5`, `mr=11` bps before slip.
+Round-trip = open+close on both venues (4 fills). Validator path examples: `tt=15`, `mm=5`, `mr=11` bps before slip. Growth-xyz + RISEx all-maker RT fees ≈ `2×0.3 + 2×1.0 = 2.6` bps before slip.
 
 Slippage in Phase 1 sim uses live/replay top-of-book spread proxies (same method as Phase 0). Impact-at-size remains `[CHƯA XÁC MINH]` — not hard-coded.
 
