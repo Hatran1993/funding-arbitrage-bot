@@ -14,5 +14,6 @@ data/replay_xyz_growth_fees/
 data/replay_xyz_trade_window/
 data/replay_xyz_tight_spread/
 data/replay_xyz_entry_basis/
+data/replay_xyz_risk_caps/
 # Keep committed sim metric snapshots under data/sim_out*/
 .DS_Store

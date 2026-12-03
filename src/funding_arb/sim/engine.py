@@ -70,12 +70,22 @@ class SimEngine:
             rng=self.rng,
         )
         risk_cfg = cfg["risk"]
+        equity_total = float(cfg["sim"]["starting_equity_usd"])
+        max_lev = float(risk_cfg["max_leverage"])
+        # MaxPortfolioNotional = capacity from margin×leverage (strategy §6.1), not current book.
+        max_portfolio = float(
+            risk_cfg.get("max_portfolio_notional_usd") or (equity_total * max_lev)
+        )
         self.risk = RiskGuard(
-            max_leverage=float(risk_cfg["max_leverage"]),
+            max_leverage=max_lev,
             min_margin_buffer_pct=float(risk_cfg["min_margin_buffer_pct"]),
             flatten_on_funding_flip=bool(risk_cfg["flatten_on_funding_flip"]),
             kill_switch_on_venue_down=bool(risk_cfg["kill_switch_on_venue_down"]),
             max_skew_usd=float(ex["max_skew_usd"]),
+            max_portfolio_notional_usd=max_portfolio,
+            concentration_cap_frac=float(risk_cfg.get("concentration_cap_frac", 0.40)),
+            venue_net_dir_gross_cap_frac=float(risk_cfg.get("venue_net_dir_gross_cap_frac", 0.40)),
+            venue_balance_min_positions=int(risk_cfg.get("venue_balance_min_positions", 4)),
         )
         self.strategy = FundingArbStrategy(cfg, self.risk)
         self.ledger = Ledger()
@@ -140,6 +150,8 @@ class SimEngine:
                 step_hours=self.step_hours if prev is not None else 0.0,
                 mean_diff_rx_minus_hl=mean_diff,
             )
+            # Streaming risk observation (concentration + per-venue NetDir/Gross).
+            self.risk.observe_portfolio(self.adapters, list(self.cfg["universe"]))
 
             if intent.kind in (IntentKind.OPEN, IntentKind.CLOSE, IntentKind.FLATTEN):
                 # Stamp fills at the in-window action time (hour buckets → :30 UTC by default).
@@ -252,6 +264,21 @@ class SimEngine:
                 f"Entry basis gate: (short_unit-long_unit)/mid >= {eb.min_frac} "
                 f"({eb.min_bps:.1f} bps); blocked OPEN count={self.strategy.state.rejected_entry_basis}"
             )
+        rs = self.risk.snapshot_stats()
+        metrics.notes.append(
+            "Risk Guard §6.1–6.2: "
+            f"MaxPortfolioNotional={rs['max_portfolio_notional_usd']:.0f}; "
+            f"concentration_cap={rs['concentration_cap_frac']:.0%} "
+            f"(max_pos={rs['max_position_notional_usd']:.0f}); "
+            f"venue_|NetDir|/Gross_cap={rs['venue_net_dir_gross_cap_frac']:.0%} "
+            f"(enforce iff open_positions>={rs['venue_balance_min_positions']}); "
+            f"veto_concentration={rs['veto_concentration']} "
+            f"veto_venue_balance={rs['veto_venue_balance']} "
+            f"breach_conc_obs={rs['breach_concentration_obs']} "
+            f"breach_venue_obs={rs['breach_venue_balance_obs']} "
+            f"max_conc_frac={rs['max_concentration_frac']:.4f} "
+            f"max_venue_|NetDir|/Gross={rs['max_venue_net_dir_gross']:.4f}"
+        )
         return metrics
 
     def _resize_from_account(self, intent):
@@ -453,6 +480,7 @@ class SimEngine:
                 for c in self.ledger.cycles
             ],
             "pnl_breakdown": self._pnl_breakdown(),
+            "risk_stats": self.risk.snapshot_stats(),
         }
         path.write_text(json.dumps(payload, indent=2))
         breakdown_path = out_dir / "pnl_breakdown.json"

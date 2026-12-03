@@ -177,14 +177,20 @@ class FundingArbStrategy:
                 expected_net_pnl_usd=edge.expected_net_usd,
             )
 
-        risk = self.risk.check_open(adapters, snaps, self.target_notional)
+        sides = sides_for_edge(edge)
+        risk = self.risk.check_open(
+            adapters,
+            snaps,
+            self.target_notional,
+            canonical=canonical,
+            sides=sides,
+        )
         if not risk.allow:
             return StrategyIntent(kind=IntentKind.HOLD, canonical=canonical, reason=f"risk veto: {risk.reason}")
 
         # Per-venue base size from USD notional — handles SPY↔xyz:SP500 ~10× mark scale.
         hl_size = self.target_notional / max(hl.mid, 1e-9)
         rx_size = self.target_notional / max(rx.mid, 1e-9)
-        sides = sides_for_edge(edge)
         legs = [
             TargetLeg(
                 venue="hyperliquid",
