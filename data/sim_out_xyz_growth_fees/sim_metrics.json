@@ -1,0 +1,313 @@
+{
+  "config_path": "/agent/repos/funding-arbitrage-bot/config/xyz_spread_filtered.yaml",
+  "universe": [
+    "AAPL",
+    "AMZN",
+    "ANT",
+    "BZ",
+    "CL",
+    "CRCL",
+    "DRAM",
+    "GOOGL",
+    "INTC",
+    "META",
+    "MSFT",
+    "MU",
+    "NVDA",
+    "SKHYNIX",
+    "SNDK",
+    "SPCX",
+    "SPY",
+    "TSLA",
+    "XAG"
+  ],
+  "cohorts": {
+    "commodities": [
+      "BZ",
+      "CL",
+      "XAG"
+    ],
+    "equities_etf": [
+      "AAPL",
+      "AMZN",
+      "ANT",
+      "CRCL",
+      "DRAM",
+      "GOOGL",
+      "INTC",
+      "META",
+      "MSFT",
+      "MU",
+      "NVDA",
+      "SKHYNIX",
+      "SNDK",
+      "SPCX",
+      "SPY",
+      "TSLA"
+    ]
+  },
+  "rotate_enabled": false,
+  "epsilon_bps": 1.0,
+  "metrics": {
+    "net_pnl_usd": 89.015705,
+    "risex_volume_usd": 68114.8503,
+    "oi_time_usd_hours": 3321541.7579,
+    "max_drawdown_usd": 18.611154,
+    "max_abs_skew_usd": 0.4557,
+    "skew_events": 19,
+    "cycles": 19,
+    "winning_cycles": 19,
+    "losing_cycles": 0,
+    "rejected_gate": 1349,
+    "rejected_for_points": 1349,
+    "hours_simulated": 167.0,
+    "cohorts": {
+      "commodities": {
+        "name": "commodities",
+        "symbols": [
+          "BZ",
+          "CL",
+          "XAG"
+        ],
+        "net_pnl_usd": 13.321323,
+        "risex_volume_usd": 10038.2808,
+        "oi_time_usd_hours": 481791.2785,
+        "max_abs_skew_usd": 0.2508,
+        "cycles": 3,
+        "winning_cycles": 3,
+        "losing_cycles": 0,
+        "rejected_gate": 213
+      },
+      "equities_etf": {
+        "name": "equities_etf",
+        "symbols": [
+          "AAPL",
+          "AMZN",
+          "ANT",
+          "CRCL",
+          "DRAM",
+          "GOOGL",
+          "INTC",
+          "META",
+          "MSFT",
+          "MU",
+          "NVDA",
+          "SKHYNIX",
+          "SNDK",
+          "SPCX",
+          "SPY",
+          "TSLA"
+        ],
+        "net_pnl_usd": 75.694382,
+        "risex_volume_usd": 58076.5695,
+        "oi_time_usd_hours": 2839750.4793,
+        "max_abs_skew_usd": 0.4557,
+        "cycles": 16,
+        "winning_cycles": 16,
+        "losing_cycles": 0,
+        "rejected_gate": 1136
+      }
+    },
+    "exit_criteria": {
+      "net_pnl_positive": true,
+      "no_losing_for_points": true
+    },
+    "notes": [
+      "Exit criterion Net PnL > 0: MET",
+      "Point-farm gate: rejected 1349 opportunities with E[Net PnL] < \u03b5",
+      "Symbols with replay frames: ['AAPL', 'AMZN', 'ANT', 'BZ', 'CL', 'CRCL', 'DRAM', 'GOOGL', 'INTC', 'META', 'MSFT', 'MU', 'NVDA', 'SKHYNIX', 'SNDK', 'SPCX', 'SPY', 'TSLA', 'XAG']"
+    ]
+  },
+  "cycles": [
+    {
+      "canonical": "AAPL",
+      "net_usd": 5.193217519399291,
+      "funding_usd": 6.720000000000007,
+      "fees_usd": 1.1600535339179037,
+      "slippage_usd": 0.36672894668281153,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700255600000,
+      "closed_ts_ms": 1700601200000
+    },
+    {
+      "canonical": "AMZN",
+      "net_usd": 5.1395518452287385,
+      "funding_usd": 6.720000000000007,
+      "fees_usd": 1.1600419661292587,
+      "slippage_usd": 0.4204061886420095,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700255600000,
+      "closed_ts_ms": 1700601200000
+    },
+    {
+      "canonical": "ANT",
+      "net_usd": 4.9268180888371695,
+      "funding_usd": 6.720000000000008,
+      "fees_usd": 1.160149250321681,
+      "slippage_usd": 0.6330326608411565,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700255600000,
+      "closed_ts_ms": 1700601200000
+    },
+    {
+      "canonical": "BZ",
+      "net_usd": 2.625558323179981,
+      "funding_usd": 3.4226947487972392,
+      "fees_usd": 0.5908713554715312,
+      "slippage_usd": 0.20626507014572698,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700255600000,
+      "closed_ts_ms": 1700601200000
+    },
+    {
+      "canonical": "CL",
+      "net_usd": 5.2749039280858545,
+      "funding_usd": 6.720000000000007,
+      "fees_usd": 1.1601014450067524,
+      "slippage_usd": 0.28499462690739963,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700255600000,
+      "closed_ts_ms": 1700601200000
+    },
+    {
+      "canonical": "CRCL",
+      "net_usd": 4.606150193548063,
+      "funding_usd": 6.720000000000007,
+      "fees_usd": 1.1601988626160575,
+      "slippage_usd": 0.9536509438358862,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700255600000,
+      "closed_ts_ms": 1700601200000
+    },
+    {
+      "canonical": "DRAM",
+      "net_usd": 3.920229224442057,
+      "funding_usd": 5.39587939234571,
+      "fees_usd": 0.9314955981415978,
+      "slippage_usd": 0.5441545697620553,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700255600000,
+      "closed_ts_ms": 1700601200000
+    },
+    {
+      "canonical": "GOOGL",
+      "net_usd": 5.290178984074797,
+      "funding_usd": 6.720000000000007,
+      "fees_usd": 1.1600336688276653,
+      "slippage_usd": 0.26978734709754476,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700255600000,
+      "closed_ts_ms": 1700601200000
+    },
+    {
+      "canonical": "INTC",
+      "net_usd": 2.268613552609887,
+      "funding_usd": 3.01316824947709,
+      "fees_usd": 0.520125383794742,
+      "slippage_usd": 0.22442931307246128,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700255600000,
+      "closed_ts_ms": 1700601200000
+    },
+    {
+      "canonical": "META",
+      "net_usd": 5.740893138659314,
+      "funding_usd": 6.720000000000007,
+      "fees_usd": 0.7347853220021615,
+      "slippage_usd": 0.24432153933853168,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700255600000,
+      "closed_ts_ms": 1700601200000
+    },
+    {
+      "canonical": "MSFT",
+      "net_usd": 5.141388306773428,
+      "funding_usd": 6.720000000000007,
+      "fees_usd": 1.1600062152664607,
+      "slippage_usd": 0.4186054779601177,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700255600000,
+      "closed_ts_ms": 1700601200000
+    },
+    {
+      "canonical": "MU",
+      "net_usd": 4.592287524918954,
+      "funding_usd": 6.720000000000007,
+      "fees_usd": 1.559991475094332,
+      "slippage_usd": 0.5677209999867203,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700255600000,
+      "closed_ts_ms": 1700601200000
+    },
+    {
+      "canonical": "NVDA",
+      "net_usd": 5.167068942089797,
+      "funding_usd": 6.720000000000007,
+      "fees_usd": 1.1600850482959717,
+      "slippage_usd": 0.3928460096142391,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700255600000,
+      "closed_ts_ms": 1700601200000
+    },
+    {
+      "canonical": "SKHYNIX",
+      "net_usd": 5.110540357549399,
+      "funding_usd": 6.720000000000008,
+      "fees_usd": 1.1601336703959126,
+      "slippage_usd": 0.44932597205469577,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700255600000,
+      "closed_ts_ms": 1700601200000
+    },
+    {
+      "canonical": "SNDK",
+      "net_usd": 2.6397136321949777,
+      "funding_usd": 3.6222191346055266,
+      "fees_usd": 0.6252997688864501,
+      "slippage_usd": 0.3572057335240989,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700255600000,
+      "closed_ts_ms": 1700601200000
+    },
+    {
+      "canonical": "SPCX",
+      "net_usd": 5.116876006059008,
+      "funding_usd": 6.720000000000007,
+      "fees_usd": 1.160095902500216,
+      "slippage_usd": 0.4430280914407826,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700255600000,
+      "closed_ts_ms": 1700601200000
+    },
+    {
+      "canonical": "SPY",
+      "net_usd": 5.5193810685890385,
+      "funding_usd": 6.720000000000007,
+      "fees_usd": 1.160001357928591,
+      "slippage_usd": 0.04061757348237686,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700255600000,
+      "closed_ts_ms": 1700601200000
+    },
+    {
+      "canonical": "TSLA",
+      "net_usd": 5.321473519289825,
+      "funding_usd": 6.720000000000007,
+      "fees_usd": 1.1599904252678117,
+      "slippage_usd": 0.23853605544237086,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700255600000,
+      "closed_ts_ms": 1700601200000
+    },
+    {
+      "canonical": "XAG",
+      "net_usd": 5.4208605410130914,
+      "funding_usd": 6.720000000000007,
+      "fees_usd": 1.1600305389766574,
+      "slippage_usd": 0.13910892001025812,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700255600000,
+      "closed_ts_ms": 1700601200000
+    }
+  ]
+}

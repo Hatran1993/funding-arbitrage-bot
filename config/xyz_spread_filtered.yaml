@@ -1,0 +1,143 @@
+# Phase 1 — STRICT filter: xyz + growth + vol/OI + cross + TOB spread < 7 bps + trade window.
+# Snapshot: 2026-12-02T10:59:57.082708+00:00
+# Spread: (ask-bid)/mid < 0.0007 (7 bps). See data/xyz_spread_filter_audit.json
+# HL fees: growth-mode Tier 0 = maker 0.3 bps / taker 0.9 bps (NOT validator 1.5/4.5).
+# Trade window: open/close ONLY UTC minutes 10–55 inclusive (holds ok across :00 band).
+#   Hourly replay frames are :00 UTC hour buckets → sim acts at :30 UTC inside the window.
+#   Assumption: avoid funding settle near :00. See strategy.trade_window.
+# QQQ excluded. No io:. Rotate OFF. Paper only.
+
+mode: paper
+
+cohorts:
+  commodities:
+    - BZ
+    - CL
+    - XAG
+  equities_etf:
+    - AAPL
+    - AMZN
+    - ANT
+    - CRCL
+    - DRAM
+    - GOOGL
+    - INTC
+    - META
+    - MSFT
+    - MU
+    - NVDA
+    - SKHYNIX
+    - SNDK
+    - SPCX
+    - SPY
+    - TSLA
+
+universe:
+  - AAPL  # xyz:AAPL vol=16859349 oi_usd=120455151 hl_spr=0.28bps rx_spr=0.85bps
+  - AMZN  # xyz:AMZN vol=100362386 oi_usd=66794587 hl_spr=0.77bps rx_spr=3.44bps
+  - ANT  # xyz:ANT vol=625596690 oi_usd=407101943 hl_spr=0.94bps rx_spr=3.67bps
+  - BZ  # xyz:BRENTOIL vol=51654772 oi_usd=117873757 hl_spr=0.21bps rx_spr=3.22bps
+  - CL  # xyz:CL vol=95570436 oi_usd=130078163 hl_spr=0.11bps rx_spr=1.26bps
+  - CRCL  # xyz:CRCL vol=24332073 oi_usd=46369492 hl_spr=0.21bps rx_spr=2.08bps
+  - DRAM  # xyz:DRAM vol=61532327 oi_usd=60465812 hl_spr=0.48bps rx_spr=4.11bps
+  - GOOGL  # xyz:GOOGL vol=89577844 oi_usd=246727338 hl_spr=0.34bps rx_spr=1.01bps
+  - INTC  # xyz:INTC vol=24018092 oi_usd=63601522 hl_spr=1.50bps rx_spr=1.83bps
+  - META  # xyz:META vol=49531689 oi_usd=45578129 hl_spr=0.62bps rx_spr=3.10bps
+  - MSFT  # xyz:MSFT vol=9307844 oi_usd=17848867 hl_spr=0.42bps rx_spr=1.88bps
+  - MU  # xyz:MU vol=120575453 oi_usd=159008231 hl_spr=0.99bps rx_spr=2.55bps
+  - NVDA  # xyz:NVDA vol=290196484 oi_usd=351614584 hl_spr=0.65bps rx_spr=2.62bps
+  - SKHYNIX  # xyz:SKHX vol=347340450 oi_usd=202733432 hl_spr=0.10bps rx_spr=3.24bps
+  - SNDK  # xyz:SNDK vol=96583124 oi_usd=50109678 hl_spr=0.11bps rx_spr=4.09bps
+  - SPCX  # xyz:SPCX vol=56426929 oi_usd=124988608 hl_spr=0.74bps rx_spr=2.95bps
+  - SPY  # xyz:SP500 vol=354626997 oi_usd=482031473 hl_spr=0.14bps rx_spr=0.27bps
+  - TSLA  # xyz:TSLA vol=34634010 oi_usd=56639782 hl_spr=0.72bps rx_spr=0.24bps
+  - XAG  # xyz:SILVER vol=105079831 oi_usd=137070160 hl_spr=0.68bps rx_spr=2.30bps
+
+venues:
+  hyperliquid:
+    id: hyperliquid
+    info_url: https://api.hyperliquid.xyz/info
+    fees:
+      # HIP-3 growth mode Tier 0 (deployerFeeScale=1) — see data/xyz_growth_fee_verification.json
+      maker_bps: 0.3
+      taker_bps: 0.9
+  risex:
+    id: risex
+    rest_url: https://api.rise.trade
+    fees:
+      maker_bps: 1.0
+      taker_bps: 3.0
+
+symbol_map:
+  AAPL: {hyperliquid: "xyz:AAPL", risex: AAPL/USDC}
+  AMZN: {hyperliquid: "xyz:AMZN", risex: AMZN/USDC}
+  ANT: {hyperliquid: "xyz:ANT", risex: ANT/USDC}
+  BZ: {hyperliquid: "xyz:BRENTOIL", risex: BZ/USDC}
+  CL: {hyperliquid: "xyz:CL", risex: CL/USDC}
+  CRCL: {hyperliquid: "xyz:CRCL", risex: CRCL/USDC}
+  DRAM: {hyperliquid: "xyz:DRAM", risex: DRAM/USDC}
+  GOOGL: {hyperliquid: "xyz:GOOGL", risex: GOOGL/USDC}
+  INTC: {hyperliquid: "xyz:INTC", risex: INTC/USDC}
+  META: {hyperliquid: "xyz:META", risex: META/USDC}
+  MSFT: {hyperliquid: "xyz:MSFT", risex: MSFT/USDC}
+  MU: {hyperliquid: "xyz:MU", risex: MU/USDC}
+  NVDA: {hyperliquid: "xyz:NVDA", risex: NVDA/USDC}
+  SKHYNIX: {hyperliquid: "xyz:SKHX", risex: SKHYNIX/USDC}
+  SNDK: {hyperliquid: "xyz:SNDK", risex: SNDK/USDC}
+  SPCX: {hyperliquid: "xyz:SPCX", risex: SPCX/USDC}
+  SPY: {hyperliquid: "xyz:SP500", risex: SPY/USDC}  # ~10× HL mark vs RX; notional-match sizing
+  TSLA: {hyperliquid: "xyz:TSLA", risex: TSLA/USDC}
+  XAG: {hyperliquid: "xyz:SILVER", risex: XAG/USDC}
+
+strategy:
+  rotate:
+    enabled: false
+  epsilon_bps: 1.0
+  hold_horizon_hours: 72
+  entry_lookback_hours: 72
+  min_hold_hours: 24
+  basis_buffer_bps: 4.0
+  prefer_maker: true
+  min_edge_fallback_bps: {}
+  target_notional_usd: 2000.0
+  point_weights:
+    volume: 1.0
+    oi_time: 1.0
+  trade_window:
+    enabled: true
+    clock: UTC  # HL funding buckets + replay ts_ms are UTC; not venue-local
+    minute_start_inclusive: 10
+    minute_end_inclusive: 55
+    # Live frames use hour-floor :00 UTC; map open/close fills to this minute.
+    hourly_sim_action_minute: 30
+    assumption: "Avoid open/close near funding settle around :00 UTC; holds may continue."
+
+execution:
+  latency_ms:
+    hyperliquid: 50
+    risex: 200
+  partial_fill:
+    enabled: true
+    probability: 0.15
+    min_fill_ratio: 0.4
+    max_fill_ratio: 0.9
+  max_skew_usd: 150.0
+  max_skew_seconds: 5.0
+  maker_fill_probability: 0.85
+  taker_fill_probability: 1.0
+
+risk:
+  max_leverage: 3.0
+  min_margin_buffer_pct: 25.0
+  flatten_on_funding_flip: true
+  kill_switch_on_venue_down: true
+
+sim:
+  days: 7
+  step_hours: 1
+  seed: 42
+  use_live_history: true
+  replay_dir: data/replay_xyz_trade_window
+  output_dir: data/sim_out_xyz_trade_window
+  starting_equity_usd: 50000.0
+  skip_fetch_failures: true

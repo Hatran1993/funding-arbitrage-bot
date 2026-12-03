@@ -1,0 +1,585 @@
+{
+  "dex": {
+    "name": "xyz",
+    "fullName": "XYZ",
+    "note": "User tradexyz \u2261 HL dex xyz (Phase 0: XYZ / tradeXYZ)",
+    "source": "POST /info type=perpDexs + metaAndAssetCtxs dex=xyz"
+  },
+  "units": {
+    "dayNtlVlm": "USD notional 24h volume (HL assetCtx field)",
+    "openInterest": "base-coin units; OI_usd = openInterest * markPx",
+    "thresholds": {
+      "volume_usd_gt": 150000.0,
+      "oi_usd_gt": 150000.0
+    }
+  },
+  "field_notes": {
+    "growthMode": "Present on HIP-3 universe entries; require exact string 'enabled'. Absent/null fails.",
+    "marginMode": "Docs: normal=cross allowed; noCross/strictIsolated=isolated-only. Live xyz passers often omit marginMode with onlyIsolated unset/false \u2014 treated as cross-capable. Explicit normal not always populated.",
+    "onlyIsolated": "Deprecated companion to marginMode; true \u21d2 reject."
+  },
+  "passed": [
+    {
+      "canonical": "AAPL",
+      "hl": "xyz:AAPL",
+      "risex": "AAPL/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 16370454.60594,
+      "openInterest_coins": 339577.69,
+      "openInterest_usd": 120156169.82959999,
+      "markPx": 353.84,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "AMZN",
+      "hl": "xyz:AMZN",
+      "risex": "AMZN/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 100325739.28277005,
+      "openInterest_coins": 255557.042,
+      "openInterest_usd": 66810277.49006,
+      "markPx": 261.43,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "ANT",
+      "hl": "xyz:ANT",
+      "risex": "ANT/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 624570985.4065999,
+      "openInterest_coins": 3844482.820000001,
+      "openInterest_usd": 412935899.69620013,
+      "markPx": 107.41,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "BZ",
+      "hl": "xyz:BRENTOIL",
+      "risex": "BZ/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 50970719.21138003,
+      "openInterest_coins": 1231241.68,
+      "openInterest_usd": 118489774.31648,
+      "markPx": 96.236,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "CL",
+      "hl": "xyz:CL",
+      "risex": "CL/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 95991356.01673503,
+      "openInterest_coins": 1483959.696,
+      "openInterest_usd": 130052743.79774399,
+      "markPx": 87.639,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "CRCL",
+      "hl": "xyz:CRCL",
+      "risex": "CRCL/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 24358994.179647,
+      "openInterest_coins": 962663.2199999999,
+      "openInterest_usd": 46381113.93959999,
+      "markPx": 48.18,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "DRAM",
+      "hl": "xyz:DRAM",
+      "risex": "DRAM/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 61376536.35269999,
+      "openInterest_coins": 1466433.6000000003,
+      "openInterest_usd": 60612099.98880001,
+      "markPx": 41.333,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "GOOGL",
+      "hl": "xyz:GOOGL",
+      "risex": "GOOGL/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 89193409.51827997,
+      "openInterest_coins": 833474.196,
+      "openInterest_usd": 247216781.27556002,
+      "markPx": 296.61,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "INTC",
+      "hl": "xyz:INTC",
+      "risex": "INTC/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 24063440.448090013,
+      "openInterest_coins": 1060240.0200000003,
+      "openInterest_usd": 63569871.11916001,
+      "markPx": 59.958,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "META",
+      "hl": "xyz:META",
+      "risex": "META/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 49682727.53817002,
+      "openInterest_coins": 70898.556,
+      "openInterest_usd": 45638818.46832,
+      "markPx": 643.72,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "MSFT",
+      "hl": "xyz:MSFT",
+      "risex": "MSFT/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 9342624.253179997,
+      "openInterest_coins": 37507.134,
+      "openInterest_usd": 17900654.772839997,
+      "markPx": 477.26,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "MU",
+      "hl": "xyz:MU",
+      "risex": "MU/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 120957648.11197996,
+      "openInterest_coins": 225384.644,
+      "openInterest_usd": 159322150.99716,
+      "markPx": 706.89,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "NVDA",
+      "hl": "xyz:NVDA",
+      "risex": "NVDA/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 298841774.30305976,
+      "openInterest_coins": 2300319.956,
+      "openInterest_usd": 351994959.66712,
+      "markPx": 153.02,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "SKHYNIX",
+      "hl": "xyz:SKHX",
+      "risex": "SKHYNIX/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 347918976.75149035,
+      "openInterest_coins": 211832.0760000001,
+      "openInterest_usd": 202284804.33468008,
+      "markPx": 954.93,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "SNDK",
+      "hl": "xyz:SNDK",
+      "risex": "SNDK/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 97269329.66447501,
+      "openInterest_coins": 569288.5760000001,
+      "openInterest_usd": 50156600.69990401,
+      "markPx": 88.104,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "SPCX",
+      "hl": "xyz:SPCX",
+      "risex": "SPCX/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 57008766.29110005,
+      "openInterest_coins": 924112.2799999999,
+      "openInterest_usd": 125032391.484,
+      "markPx": 135.3,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "SPY",
+      "hl": "xyz:SP500",
+      "risex": "SPY/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 356227518.3853003,
+      "openInterest_coins": 65250.804,
+      "openInterest_usd": 481955488.50479996,
+      "markPx": 7386.2,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "TSLA",
+      "hl": "xyz:TSLA",
+      "risex": "TSLA/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 34995484.15946002,
+      "openInterest_coins": 135127.766,
+      "openInterest_usd": 56637451.841239996,
+      "markPx": 419.14,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "XAG",
+      "hl": "xyz:SILVER",
+      "risex": "XAG/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 105188535.67994995,
+      "openInterest_coins": 3125812.4999999995,
+      "openInterest_usd": 136798058.25,
+      "markPx": 43.764,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "passed": true,
+      "reasons": []
+    }
+  ],
+  "excluded": [
+    {
+      "canonical": "AMD",
+      "hl": "xyz:AMD",
+      "risex": "AMD/USDC",
+      "growthMode": "enabled",
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 18723456.00582,
+      "openInterest_coins": 43297.484,
+      "openInterest_usd": 19299420.51816,
+      "markPx": 445.74,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "passed": false,
+      "reasons": [
+        "marginMode=noCross (isolated-only)"
+      ]
+    },
+    {
+      "canonical": "ARM",
+      "hl": "xyz:ARM",
+      "risex": "ARM/USDC",
+      "growthMode": "enabled",
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 2533833.247600001,
+      "openInterest_coins": 11860.5,
+      "openInterest_usd": 2032889.7,
+      "markPx": 171.4,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "passed": false,
+      "reasons": [
+        "marginMode=noCross (isolated-only)"
+      ]
+    },
+    {
+      "canonical": "CRWV",
+      "hl": "xyz:CRWV",
+      "risex": "CRWV/USDC",
+      "growthMode": "enabled",
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 13387105.09546,
+      "openInterest_coins": 143028.46,
+      "openInterest_usd": 6942601.448399999,
+      "markPx": 48.54,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "passed": false,
+      "reasons": [
+        "marginMode=noCross (isolated-only)"
+      ]
+    },
+    {
+      "canonical": "EWZ",
+      "hl": "xyz:EWZ",
+      "risex": "EWZ/USDC",
+      "growthMode": "enabled",
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 892302.0414300004,
+      "openInterest_coins": 139351.6200000001,
+      "openInterest_usd": 4554289.644840004,
+      "markPx": 32.682,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "passed": false,
+      "reasons": [
+        "marginMode=noCross (isolated-only)"
+      ]
+    },
+    {
+      "canonical": "HIMS",
+      "hl": "xyz:HIMS",
+      "risex": "HIMS/USDC",
+      "growthMode": "enabled",
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 539453.3716300002,
+      "openInterest_coins": 82152.1,
+      "openInterest_usd": 1259638.1493000002,
+      "markPx": 15.333,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "passed": false,
+      "reasons": [
+        "marginMode=noCross (isolated-only)"
+      ]
+    },
+    {
+      "canonical": "HOOD",
+      "hl": "xyz:HOOD",
+      "risex": "HOOD/USDC",
+      "growthMode": "enabled",
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 4216518.275386001,
+      "openInterest_coins": 87843.164,
+      "openInterest_usd": 6355365.072236001,
+      "markPx": 72.349,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "passed": false,
+      "reasons": [
+        "marginMode=noCross (isolated-only)"
+      ]
+    },
+    {
+      "canonical": "KORU",
+      "hl": "xyz:KORU",
+      "risex": "KORU/USDC",
+      "growthMode": "enabled",
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 34238786.33657999,
+      "openInterest_coins": 1174202.4000000004,
+      "openInterest_usd": 8741936.868000003,
+      "markPx": 7.445,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "passed": false,
+      "reasons": [
+        "marginMode=noCross (isolated-only)"
+      ]
+    },
+    {
+      "canonical": "LLY",
+      "hl": "xyz:LLY",
+      "risex": "LLY/USDC",
+      "growthMode": "enabled",
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 969299.5556800002,
+      "openInterest_coins": 3399.5938,
+      "openInterest_usd": 4753652.01054,
+      "markPx": 1398.3,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "passed": false,
+      "reasons": [
+        "marginMode=noCross (isolated-only)"
+      ]
+    },
+    {
+      "canonical": "MSTR",
+      "hl": "xyz:MSTR",
+      "risex": "MSTR/USDC",
+      "growthMode": null,
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 13899469.281806005,
+      "openInterest_coins": 285810.514,
+      "openInterest_usd": 23740564.534896,
+      "markPx": 83.064,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "passed": false,
+      "reasons": [
+        "growthMode=None (need 'enabled')",
+        "marginMode=noCross (isolated-only)"
+      ]
+    },
+    {
+      "canonical": "NBIS",
+      "hl": "xyz:NBIS",
+      "risex": "NBIS/USDC",
+      "growthMode": "enabled",
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 39387435.86085003,
+      "openInterest_coins": 688511.3400000001,
+      "openInterest_usd": 67529880.73854001,
+      "markPx": 98.081,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "passed": false,
+      "reasons": [
+        "marginMode=noCross (isolated-only)"
+      ]
+    },
+    {
+      "canonical": "ORCL",
+      "hl": "xyz:ORCL",
+      "risex": "ORCL/USDC",
+      "growthMode": "enabled",
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 14134524.708570007,
+      "openInterest_coins": 182028.876,
+      "openInterest_usd": 19555362.14868,
+      "markPx": 107.43,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "passed": false,
+      "reasons": [
+        "marginMode=noCross (isolated-only)"
+      ]
+    },
+    {
+      "canonical": "PLTR",
+      "hl": "xyz:PLTR",
+      "risex": "PLTR/USDC",
+      "growthMode": "enabled",
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 3050871.7816400016,
+      "openInterest_coins": 35630.368,
+      "openInterest_usd": 6367859.368960001,
+      "markPx": 178.72,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "passed": false,
+      "reasons": [
+        "marginMode=noCross (isolated-only)"
+      ]
+    },
+    {
+      "canonical": "QCOM",
+      "hl": "xyz:QCOM",
+      "risex": "QCOM/USDC",
+      "growthMode": "enabled",
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 3000587.1479000016,
+      "openInterest_coins": 28553.98,
+      "openInterest_usd": 4778223.0132,
+      "markPx": 167.34,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "passed": false,
+      "reasons": [
+        "marginMode=noCross (isolated-only)"
+      ]
+    },
+    {
+      "canonical": "SOXL",
+      "hl": "xyz:SOXL",
+      "risex": "SOXL/USDC",
+      "growthMode": "enabled",
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 236781799.15590003,
+      "openInterest_coins": 931920.8400000001,
+      "openInterest_usd": 38287035.79056001,
+      "markPx": 41.084,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "passed": false,
+      "reasons": [
+        "marginMode=noCross (isolated-only)"
+      ]
+    },
+    {
+      "canonical": "TTWO",
+      "hl": "xyz:TTWO",
+      "risex": "TTWO/USDC",
+      "growthMode": "enabled",
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 1797079.0628000002,
+      "openInterest_coins": 5291.78,
+      "openInterest_usd": 1291088.4844,
+      "markPx": 243.98,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "passed": false,
+      "reasons": [
+        "marginMode=noCross (isolated-only)"
+      ]
+    },
+    {
+      "canonical": "XAU",
+      "hl": "xyz:GOLD",
+      "risex": "XAU/USDC",
+      "growthMode": null,
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 86816681.87007003,
+      "openInterest_coins": 66838.3854,
+      "openInterest_usd": 242676809.71032,
+      "markPx": 3630.8,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "passed": false,
+      "reasons": [
+        "growthMode=None (need 'enabled')"
+      ]
+    }
+  ],
+  "qqq": "Excluded \u2014 no valid HL 1:1 map (Phase 0 \u00a73.5)",
+  "io_dex": "Not used \u2014 filter is xyz-only"
+}
