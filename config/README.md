@@ -92,3 +92,16 @@ Same stack as `xyz_spread_filtered.yaml` (growth fees + trade window) but:
 7′. RISEx TOB spread **< 0.04% (4 bps)**
 
 Refresh: `python3 scripts/filter_xyz_universe.py --out data/xyz_tight_spread_filter_audit.json`
+
+### Entry basis gate (`xyz_entry_basis_filtered.yaml`)
+
+Same as `xyz_tight_spread_filtered.yaml` plus **OPEN-only** cross-venue basis:
+
+```
+hl_unit = hl_mid / hl_per_rx_scale   # SPY scale=10; else 1
+rx_unit = rx_mid
+basis_frac = (short_unit - long_unit) / ((short_unit+long_unit)/2)
+require basis_frac >= 0.0015   # 15 bps; short more expensive than long
+```
+
+CLOSE/FLATTEN unchanged (strategy soft-exit / risk still apply).

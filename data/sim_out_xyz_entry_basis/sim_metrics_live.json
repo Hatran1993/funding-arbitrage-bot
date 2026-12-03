@@ -1,0 +1,161 @@
+{
+  "config_path": "/agent/repos/funding-arbitrage-bot/config/xyz_entry_basis_filtered.yaml",
+  "universe": [
+    "AAPL",
+    "AMZN",
+    "ANT",
+    "BZ",
+    "CL",
+    "CRCL",
+    "DRAM",
+    "GOOGL",
+    "INTC",
+    "META",
+    "MSFT",
+    "MU",
+    "SKHYNIX",
+    "SNDK",
+    "SPCX",
+    "SPY",
+    "TSLA",
+    "XAG"
+  ],
+  "cohorts": {
+    "commodities": [
+      "BZ",
+      "CL",
+      "XAG"
+    ],
+    "equities_etf": [
+      "AAPL",
+      "AMZN",
+      "ANT",
+      "CRCL",
+      "DRAM",
+      "GOOGL",
+      "INTC",
+      "META",
+      "MSFT",
+      "MU",
+      "SKHYNIX",
+      "SNDK",
+      "SPCX",
+      "SPY",
+      "TSLA"
+    ]
+  },
+  "rotate_enabled": false,
+  "epsilon_bps": 1.0,
+  "metrics": {
+    "net_pnl_usd": 0.0,
+    "risex_volume_usd": 0.0,
+    "oi_time_usd_hours": 0.0,
+    "max_drawdown_usd": 0.0,
+    "max_abs_skew_usd": 0.0,
+    "skew_events": 0,
+    "cycles": 0,
+    "winning_cycles": 0,
+    "losing_cycles": 0,
+    "rejected_gate": 2914,
+    "rejected_for_points": 2914,
+    "hours_simulated": 166.66666666666666,
+    "cohorts": {
+      "commodities": {
+        "name": "commodities",
+        "symbols": [
+          "BZ",
+          "CL",
+          "XAG"
+        ],
+        "net_pnl_usd": 0,
+        "risex_volume_usd": 0.0,
+        "oi_time_usd_hours": 0.0,
+        "max_abs_skew_usd": 0.0,
+        "cycles": 0,
+        "winning_cycles": 0,
+        "losing_cycles": 0,
+        "rejected_gate": 504
+      },
+      "equities_etf": {
+        "name": "equities_etf",
+        "symbols": [
+          "AAPL",
+          "AMZN",
+          "ANT",
+          "CRCL",
+          "DRAM",
+          "GOOGL",
+          "INTC",
+          "META",
+          "MSFT",
+          "MU",
+          "SKHYNIX",
+          "SNDK",
+          "SPCX",
+          "SPY",
+          "TSLA"
+        ],
+        "net_pnl_usd": 0,
+        "risex_volume_usd": 0.0,
+        "oi_time_usd_hours": 0.0,
+        "max_abs_skew_usd": 0.0,
+        "cycles": 0,
+        "winning_cycles": 0,
+        "losing_cycles": 0,
+        "rejected_gate": 2514
+      }
+    },
+    "exit_criteria": {
+      "net_pnl_positive": false,
+      "no_losing_for_points": true
+    },
+    "notes": [
+      "Exit criterion Net PnL > 0: NOT MET",
+      "Point-farm gate: rejected 2914 opportunities with E[Net PnL] < \u03b5",
+      "Symbols with replay frames: ['AAPL', 'AMZN', 'ANT', 'BZ', 'CL', 'CRCL', 'DRAM', 'GOOGL', 'INTC', 'META', 'MSFT', 'MU', 'SKHYNIX', 'SNDK', 'SPCX', 'SPY', 'TSLA', 'XAG']",
+      "Trade window UTC minutes [10,55] (hourly sim action :30); deferred open/close/flatten decisions=0",
+      "Entry basis gate: (short_unit-long_unit)/mid >= 0.0015 (15.0 bps); blocked OPEN count=104"
+    ]
+  },
+  "cycles": [],
+  "pnl_breakdown": {
+    "fee_schedule": {
+      "hyperliquid": {
+        "maker_bps": 0.3,
+        "taker_bps": 0.9,
+        "note": "HIP-3 growth mode Tier 0 (deployerFeeScale=1)"
+      },
+      "risex": {
+        "maker_bps": 1.0,
+        "taker_bps": 3.0
+      }
+    },
+    "totals": {
+      "cash_net_pnl_usd": 0.0,
+      "closed_cycle_net_usd": 0.0,
+      "closed_cycle_funding_usd": 0.0,
+      "closed_cycle_hl_funding_usd": 0.0,
+      "closed_cycle_rx_funding_usd": 0.0,
+      "closed_cycle_fees_usd": 0.0,
+      "closed_cycle_slippage_usd": 0.0,
+      "closed_cycle_basis_usd": 0.0,
+      "aborted_open_count": 0,
+      "aborted_fees_usd": 0.0,
+      "aborted_slippage_usd": 0.0,
+      "identity_check_usd": 0.0,
+      "cash_vs_parts_usd": 0.0
+    },
+    "fees_by_venue": {},
+    "fees_maker_taker": {
+      "maker_fees_usd": 0.0,
+      "taker_fees_usd": 0.0,
+      "maker_fills": 0,
+      "taker_fills": 0
+    },
+    "fees_by_symbol": {},
+    "per_symbol": {},
+    "cycles": [],
+    "fill_count": 0,
+    "fills": []
+  }
+}

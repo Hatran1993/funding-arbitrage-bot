@@ -7,6 +7,7 @@ from typing import Any, Optional
 
 from funding_arb.adapters.base import VenueAdapter
 from funding_arb.strategy.edge import EdgeEstimate, estimate_edge, sides_for_edge
+from funding_arb.strategy.entry_basis import EntryBasisGate, evaluate_entry_basis
 from funding_arb.strategy.risk import RiskGuard
 from funding_arb.strategy.trade_window import TradeWindow, action_ts_ms, gate_reason
 from funding_arb.types import (
@@ -36,6 +37,7 @@ class StrategyState:
     rejected_for_points: int = 0  # counts of would-be point farms blocked by gate
     rejected_gate: int = 0
     rejected_trade_window: int = 0  # open/close deferred outside minutes 10–55 UTC
+    rejected_entry_basis: int = 0  # OPEN blocked: cross-venue basis < min favorable bps
     rejected_by_sym: dict[str, int] = field(default_factory=dict)
 
 
@@ -57,6 +59,7 @@ class FundingArbStrategy:
         self.target_notional = float(sc["target_notional_usd"])
         self.min_edge_fallback = {k: float(v) for k, v in sc.get("min_edge_fallback_bps", {}).items()}
         self.trade_window = TradeWindow.from_cfg(cfg)
+        self.entry_basis = EntryBasisGate.from_cfg(cfg)
 
     def _fees(self, adapters: dict[str, VenueAdapter]) -> dict[str, FeeSchedule]:
         return {vid: a.fee_schedule() for vid, a in adapters.items()}
@@ -154,6 +157,26 @@ class FundingArbStrategy:
         if gate_reason(action_ts, self.trade_window):
             return self._hold_outside_window(canonical, action_ts, want="open")
 
+        # OPEN ONLY (not CLOSE/FLATTEN): short unit price must exceed long by ≥ min_frac.
+        basis = evaluate_entry_basis(
+            canonical=canonical,
+            hl=hl,
+            rx=rx,
+            short_venue=edge.short_venue,
+            long_venue=edge.long_venue,
+            gate=self.entry_basis,
+        )
+        if not basis.passes:
+            self.state.rejected_entry_basis += 1
+            self.state.rejected_by_sym[canonical] = self.state.rejected_by_sym.get(canonical, 0) + 1
+            return StrategyIntent(
+                kind=IntentKind.HOLD,
+                canonical=canonical,
+                reason=basis.reason,
+                expected_net_pnl_bps=edge.expected_net_bps,
+                expected_net_pnl_usd=edge.expected_net_usd,
+            )
+
         risk = self.risk.check_open(adapters, snaps, self.target_notional)
         if not risk.allow:
             return StrategyIntent(kind=IntentKind.HOLD, canonical=canonical, reason=f"risk veto: {risk.reason}")
@@ -182,7 +205,7 @@ class FundingArbStrategy:
             kind=IntentKind.OPEN,
             canonical=canonical,
             legs=legs,
-            reason=edge.reason,
+            reason=f"{edge.reason} | {basis.reason}",
             expected_net_pnl_bps=edge.expected_net_bps,
             expected_net_pnl_usd=edge.expected_net_usd,
         )

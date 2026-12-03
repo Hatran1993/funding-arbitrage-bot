@@ -246,6 +246,12 @@ class SimEngine:
                 f"(hourly sim action :{tw.hourly_sim_action_minute:02d}); "
                 f"deferred open/close/flatten decisions={self.strategy.state.rejected_trade_window}"
             )
+        eb = self.strategy.entry_basis
+        if eb.enabled:
+            metrics.notes.append(
+                f"Entry basis gate: (short_unit-long_unit)/mid >= {eb.min_frac} "
+                f"({eb.min_bps:.1f} bps); blocked OPEN count={self.strategy.state.rejected_entry_basis}"
+            )
         return metrics
 
     def _resize_from_account(self, intent):
