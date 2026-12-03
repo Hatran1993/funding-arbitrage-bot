@@ -112,3 +112,11 @@ Same as entry-basis stack plus Risk Guard (strategy §6.1–6.2):
 
 - **Concentration (always):** `notional ≤ 40% × MaxPortfolioNotional` (`starting_equity × max_leverage` unless overridden).
 - **Per-venue |NetDir|/Gross ≤ 40%:** enforced **only when open positions ≥ 4** (`venue_balance_min_positions`).
+
+### Rotate ON (`xyz_rotate_on_filtered.yaml`)
+
+Same as risk-caps stack with `strategy.rotate.enabled: true` (§3.6):
+
+- After `min_hold_hours`, emit CLOSE (rotate) only if the *new* cycle still passes Net PnL ≥ ε, entry basis ≥15 bps, and remaining edge covers full RT rotate cost + ε.
+- Never rotate to farm volume/points at expected Net PnL ≤ 0.
+- Metrics note: `Rotate=ON: signaled / rejected_gate / rejected_budget`.

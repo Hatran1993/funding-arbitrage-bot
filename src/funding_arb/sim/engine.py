@@ -264,6 +264,14 @@ class SimEngine:
                 f"Entry basis gate: (short_unit-long_unit)/mid >= {eb.min_frac} "
                 f"({eb.min_bps:.1f} bps); blocked OPEN count={self.strategy.state.rejected_entry_basis}"
             )
+        st = self.strategy.state
+        metrics.notes.append(
+            f"Rotate={'ON' if self.strategy.rotate_enabled else 'OFF'}: "
+            f"signaled={st.rotates_signaled} "
+            f"rejected_gate={st.rotates_rejected_gate} "
+            f"rejected_budget={st.rotates_rejected_budget} "
+            f"(Net PnL hard — no farm-at-loss)"
+        )
         rs = self.risk.snapshot_stats()
         metrics.notes.append(
             "Risk Guard §6.1–6.2: "

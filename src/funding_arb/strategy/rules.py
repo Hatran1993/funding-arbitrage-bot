@@ -1,4 +1,4 @@
-"""Strategy rules §3 with hard Net PnL gate. Rotate OFF by default."""
+"""Strategy rules §3 with hard Net PnL gate. Rotate optional (Net PnL still hard)."""
 
 from __future__ import annotations
 
@@ -39,6 +39,9 @@ class StrategyState:
     rejected_trade_window: int = 0  # open/close deferred outside minutes 10–55 UTC
     rejected_entry_basis: int = 0  # OPEN blocked: cross-venue basis < min favorable bps
     rejected_by_sym: dict[str, int] = field(default_factory=dict)
+    rotates_signaled: int = 0  # CLOSE intents tagged as rotate (Net PnL path cleared)
+    rotates_rejected_gate: int = 0  # would-rotate but new cycle fails Net PnL / basis
+    rotates_rejected_budget: int = 0  # remaining edge < rotate cost (+ε)
 
 
 class FundingArbStrategy:
@@ -50,6 +53,8 @@ class FundingArbStrategy:
         self.state = StrategyState()
         sc = cfg["strategy"]
         self.rotate_enabled = bool(sc["rotate"]["enabled"])
+        rot = sc.get("rotate") or {}
+        self.rotate_min_hold_hours = float(rot.get("min_hold_hours", sc.get("min_hold_hours", 24)))
         self.epsilon_bps = float(sc["epsilon_bps"])
         self.hold_horizon_hours = float(sc["hold_horizon_hours"])
         self.entry_lookback_hours = float(sc.get("entry_lookback_hours", 24))
@@ -128,6 +133,20 @@ class FundingArbStrategy:
                 if gate_reason(action_ts, self.trade_window):
                     return self._hold_outside_window(canonical, action_ts, want="close")
                 return self._close_intent(open_pos, reason=f"forward edge {remaining:.3f} < ε")
+
+            # Controlled rotate (strategy §3.6): close+reopen only if post-rotate Net PnL > 0.
+            if self.rotate_enabled and open_pos.hours_held >= self.rotate_min_hold_hours:
+                rot = self._maybe_rotate(
+                    open_pos=open_pos,
+                    edge=edge,
+                    hl=hl,
+                    rx=rx,
+                    remaining=remaining,
+                    action_ts=action_ts,
+                )
+                if rot is not None:
+                    return rot
+
             return StrategyIntent(
                 kind=IntentKind.HOLD,
                 canonical=canonical,
@@ -149,10 +168,6 @@ class FundingArbStrategy:
                 expected_net_pnl_bps=edge.expected_net_bps,
                 expected_net_pnl_usd=edge.expected_net_usd,
             )
-
-        if self.rotate_enabled:
-            # Phase 1 default is OFF — kept as dead path with same Net PnL gate.
-            pass
 
         if gate_reason(action_ts, self.trade_window):
             return self._hold_outside_window(canonical, action_ts, want="open")
@@ -214,6 +229,59 @@ class FundingArbStrategy:
             reason=f"{edge.reason} | {basis.reason}",
             expected_net_pnl_bps=edge.expected_net_bps,
             expected_net_pnl_usd=edge.expected_net_usd,
+        )
+
+    def _maybe_rotate(
+        self,
+        *,
+        open_pos: OpenPosition,
+        edge: EdgeEstimate,
+        hl: MarketSnapshot,
+        rx: MarketSnapshot,
+        remaining: float,
+        action_ts: int,
+    ) -> Optional[StrategyIntent]:
+        """Same-symbol refresh: CLOSE now so a later OPEN can recreate volume.
+
+        Hard rules (strategy §3.6 / §4.2):
+          - Never rotate if the *new* cycle fails Net PnL gate (no farm-at-loss).
+          - cost(rotate) = full RT fees+slip of close+reopen must fit in remaining edge.
+          - Entry basis required for prospective reopen; risk re-checked on next OPEN.
+        """
+        if not edge.passes_gate:
+            self.state.rotates_rejected_gate += 1
+            self.state.rejected_for_points += 1
+            return None
+
+        basis = evaluate_entry_basis(
+            canonical=open_pos.canonical,
+            hl=hl,
+            rx=rx,
+            short_venue=edge.short_venue,
+            long_venue=edge.long_venue,
+            gate=self.entry_basis,
+        )
+        if not basis.passes:
+            self.state.rotates_rejected_gate += 1
+            return None
+
+        # Risk re-checked on the subsequent OPEN after this CLOSE (avoids double-counting
+        # the position we are about to flatten in concentration / venue L/S).
+        rotate_cost_bps = edge.rt_fee_bps + edge.slip_bps  # close + reopen ≈ 1 full RT
+        if remaining < rotate_cost_bps + self.epsilon_bps:
+            self.state.rotates_rejected_budget += 1
+            return None
+
+        if gate_reason(action_ts, self.trade_window):
+            return self._hold_outside_window(open_pos.canonical, action_ts, want="rotate")
+
+        self.state.rotates_signaled += 1
+        return self._close_intent(
+            open_pos,
+            reason=(
+                f"rotate: remaining={remaining:.3f} >= cost={rotate_cost_bps:.3f}+ε; "
+                f"new_cycle net={edge.expected_net_bps:.3f} bps | {basis.reason}"
+            ),
         )
 
     def _remaining_edge(
