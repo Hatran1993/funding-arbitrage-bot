@@ -1,0 +1,101 @@
+# Phase 1 paper/sim defaults. Fee numbers are sourced — see config/README.md.
+# Do not invent production constants. Unknowns stay out of hard-coded thresholds.
+
+mode: paper  # paper | live (live NOT implemented in Phase 1)
+
+universe:
+  # User-approved: BTC + ETH first. Optional overlap symbols remain off.
+  - BTC
+  - ETH
+  # optional (Phase 0 overlap; enable only with refreshed spreads + depth):
+  # - SOL
+  # - XRP
+
+venues:
+  hyperliquid:
+    id: hyperliquid
+    info_url: https://api.hyperliquid.xyz/info
+    # Tier 0 base (docs + userFees API, 2026-12-02 Phase 0)
+    fees:
+      maker_bps: 1.5   # source: HL fees docs / feeSchedule.add=0.00015
+      taker_bps: 4.5   # source: HL fees docs / feeSchedule.cross=0.00045
+  risex:
+    id: risex
+    rest_url: https://api.rise.trade
+    # Tier 1 (docs, 2026-12-02 Phase 0) — account JWT tier not pulled
+    fees:
+      maker_bps: 1.0   # source: https://docs.risechain.com/docs/risex/trading/fees
+      taker_bps: 3.0   # source: same
+
+symbol_map:
+  # canonical -> per-venue native names
+  BTC:
+    hyperliquid: BTC
+    risex: BTC/USDC
+  ETH:
+    hyperliquid: ETH
+    risex: ETH/USDC
+
+strategy:
+  rotate:
+    enabled: false  # OFF until Risex point weights verified (Phase 0 §5 / strategy §8.2)
+  # Small positive buffer beyond break-even (bps of notional per cycle). Not a fee.
+  epsilon_bps: 1.0
+  # Hold horizon used for expected funding edge at entry (hours).
+  hold_horizon_hours: 72
+  # Require trailing mean |Δf| over this lookback (hours) when estimating entry edge.
+  # Match hold horizon so entry does not assume persistence longer than observed (Phase 0 gap).
+  entry_lookback_hours: 72
+  # Do not soft-exit on remaining-edge until held at least this long (risk flatten still immediate).
+  min_hold_hours: 24
+  # Basis adverse buffer (bps of notional) — modeling cushion; basis persistence still thin.
+  basis_buffer_bps: 2.0
+  # Prefer maker on RISEx; HL hedge may take (execution path = mr for fee floor).
+  prefer_maker: true
+  # Per-symbol gate floors: Phase 0 §6.2 min_mr + epsilon (refresh spreads in live/sim).
+  # When sim has live spreads, fee+slip is recomputed; these are fallback floors.
+  min_edge_fallback_bps:
+    BTC: 11.4  # Phase 0 snapshot min_mr BTC
+    ETH: 12.3  # Phase 0 snapshot min_mr ETH
+  # Target notional USD per leg (paper). Keep small vs majors depth.
+  target_notional_usd: 5000.0
+  # Soft point ranking weights — ONLY applied after Net PnL gate. Not used to justify losers.
+  point_weights:
+    volume: 1.0
+    oi_time: 1.0
+
+execution:
+  # Dual-leg fill simulator
+  latency_ms:
+    hyperliquid: 50
+    risex: 200  # RISEx API trader latency bump noted in docs (Phase 0)
+  partial_fill:
+    enabled: true
+    # Probability first leg is only partially filled (rest filled after delay or cancelled).
+    probability: 0.15
+    min_fill_ratio: 0.4
+    max_fill_ratio: 0.9
+  # Max inventory skew (USD notional) before forced flatten.
+  max_skew_usd: 250.0
+  # Max time with unhedged skew before flatten (seconds).
+  max_skew_seconds: 5.0
+  maker_fill_probability: 0.85  # sim assumption when posting maker
+  taker_fill_probability: 1.0
+
+risk:
+  max_leverage: 3.0
+  min_margin_buffer_pct: 25.0
+  flatten_on_funding_flip: true
+  kill_switch_on_venue_down: true
+
+sim:
+  days: 7
+  # Hourly steps matching both venues' funding interval.
+  step_hours: 1
+  seed: 42
+  # Fetch public funding history when online; else use cached replay under data/replay/.
+  use_live_history: true
+  replay_dir: data/replay
+  output_dir: data/sim_out
+  # Starting paper equity (USD, informational).
+  starting_equity_usd: 20000.0

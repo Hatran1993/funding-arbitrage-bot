@@ -1,0 +1,147 @@
+# Phase 1 — xyz growth + vol/OI + cross + tighter TOB spreads + trade window + entry basis ≥15 bps.
+# Snapshot: 2026-12-02T23:08:12.700667+00:00
+# Spread: HL (ask-bid)/mid < 0.0003 (3 bps); RISEx < 0.0004 (4 bps).
+# See data/xyz_tight_spread_filter_audit.json (universe unchanged)
+# HL fees: growth-mode Tier 0 = maker 0.3 / taker 0.9 bps.
+# Entry basis OPEN gate: (short_unit-long_unit)/mid >= 0.0015 (15 bps); SPY scale=10.
+# Trade window: UTC minutes 10–55; hourly action :30. Rotate OFF. Paper only.
+
+mode: paper
+
+cohorts:
+  commodities:
+    - BZ
+    - CL
+    - XAG
+  equities_etf:
+    - AAPL
+    - AMZN
+    - ANT
+    - CRCL
+    - DRAM
+    - GOOGL
+    - INTC
+    - META
+    - MSFT
+    - MU
+    - SKHYNIX
+    - SNDK
+    - SPCX
+    - SPY
+    - TSLA
+
+universe:
+  - AAPL  # xyz:AAPL vol=20804201 oi_usd=112415183 hl_spr=0.85bps rx_spr=0.57bps
+  - AMZN  # xyz:AMZN vol=132248974 oi_usd=48226688 hl_spr=1.53bps rx_spr=0.38bps
+  - ANT  # xyz:ANT vol=613041520 oi_usd=451408671 hl_spr=0.90bps rx_spr=1.80bps
+  - BZ  # xyz:BRENTOIL vol=63746443 oi_usd=121700154 hl_spr=0.10bps rx_spr=1.98bps
+  - CL  # xyz:CL vol=53377842 oi_usd=126282255 hl_spr=0.11bps rx_spr=0.91bps
+  - CRCL  # xyz:CRCL vol=18716643 oi_usd=46079399 hl_spr=1.60bps rx_spr=2.00bps
+  - DRAM  # xyz:DRAM vol=52421032 oi_usd=60404525 hl_spr=0.96bps rx_spr=3.84bps
+  - GOOGL  # xyz:GOOGL vol=67057422 oi_usd=241670677 hl_spr=0.34bps rx_spr=1.03bps
+  - INTC  # xyz:INTC vol=24311998 oi_usd=62458615 hl_spr=0.33bps rx_spr=3.49bps
+  - META  # xyz:META vol=16589848 oi_usd=44384713 hl_spr=0.47bps rx_spr=1.55bps
+  - MSFT  # xyz:MSFT vol=8676932 oi_usd=17276006 hl_spr=0.84bps rx_spr=1.05bps
+  - MU  # xyz:MU vol=98424025 oi_usd=156554324 hl_spr=0.70bps rx_spr=2.24bps
+  - SKHYNIX  # xyz:SKHX vol=317267210 oi_usd=205161085 hl_spr=0.10bps rx_spr=1.97bps
+  - SNDK  # xyz:SNDK vol=93986039 oi_usd=43104323 hl_spr=1.13bps rx_spr=2.60bps
+  - SPCX  # xyz:SPCX vol=44481068 oi_usd=130268132 hl_spr=0.72bps rx_spr=2.88bps
+  - SPY  # xyz:SP500 vol=255924274 oi_usd=493248756 hl_spr=0.14bps rx_spr=0.14bps
+  - TSLA  # xyz:TSLA vol=23777786 oi_usd=60132187 hl_spr=0.47bps rx_spr=2.12bps
+  - XAG  # xyz:SILVER vol=115372246 oi_usd=141300619 hl_spr=0.22bps rx_spr=0.99bps
+
+venues:
+  hyperliquid:
+    id: hyperliquid
+    info_url: https://api.hyperliquid.xyz/info
+    fees:
+      # HIP-3 growth mode Tier 0 (deployerFeeScale=1) — see data/xyz_growth_fee_verification.json
+      maker_bps: 0.3
+      taker_bps: 0.9
+  risex:
+    id: risex
+    rest_url: https://api.rise.trade
+    fees:
+      maker_bps: 1.0
+      taker_bps: 3.0
+
+symbol_map:
+  AAPL: {hyperliquid: "xyz:AAPL", risex: AAPL/USDC}
+  AMZN: {hyperliquid: "xyz:AMZN", risex: AMZN/USDC}
+  ANT: {hyperliquid: "xyz:ANT", risex: ANT/USDC}
+  BZ: {hyperliquid: "xyz:BRENTOIL", risex: BZ/USDC}
+  CL: {hyperliquid: "xyz:CL", risex: CL/USDC}
+  CRCL: {hyperliquid: "xyz:CRCL", risex: CRCL/USDC}
+  DRAM: {hyperliquid: "xyz:DRAM", risex: DRAM/USDC}
+  GOOGL: {hyperliquid: "xyz:GOOGL", risex: GOOGL/USDC}
+  INTC: {hyperliquid: "xyz:INTC", risex: INTC/USDC}
+  META: {hyperliquid: "xyz:META", risex: META/USDC}
+  MSFT: {hyperliquid: "xyz:MSFT", risex: MSFT/USDC}
+  MU: {hyperliquid: "xyz:MU", risex: MU/USDC}
+  SKHYNIX: {hyperliquid: "xyz:SKHX", risex: SKHYNIX/USDC}
+  SNDK: {hyperliquid: "xyz:SNDK", risex: SNDK/USDC}
+  SPCX: {hyperliquid: "xyz:SPCX", risex: SPCX/USDC}
+  SPY: {hyperliquid: "xyz:SP500", risex: SPY/USDC}  # ~10× HL mark vs RX; notional-match sizing
+  TSLA: {hyperliquid: "xyz:TSLA", risex: TSLA/USDC}
+  XAG: {hyperliquid: "xyz:SILVER", risex: XAG/USDC}
+
+strategy:
+  rotate:
+    enabled: false
+  epsilon_bps: 1.0
+  hold_horizon_hours: 72
+  entry_lookback_hours: 72
+  min_hold_hours: 24
+  basis_buffer_bps: 4.0
+  prefer_maker: true
+  min_edge_fallback_bps: {}
+  target_notional_usd: 2000.0
+  point_weights:
+    volume: 1.0
+    oi_time: 1.0
+  trade_window:
+    enabled: true
+    clock: UTC  # HL funding buckets + replay ts_ms are UTC; not venue-local
+    minute_start_inclusive: 10
+    minute_end_inclusive: 55
+    hourly_sim_action_minute: 30
+    assumption: "Avoid open/close near funding settle around :00 UTC; holds may continue."
+  entry_basis:
+    enabled: true
+    # OPEN ONLY — do NOT apply to CLOSE / FLATTEN / HOLD.
+    # Formula: basis_frac = (short_unit - long_unit) / mid; mid = (short+long)/2
+    # Require basis_frac >= min_frac (short unit price > long by ≥15 bps).
+    min_frac: 0.0015  # 15 bps = 0.15%
+    applies_to: [open]
+    hl_per_rx_scale:
+      SPY: 10.0  # xyz:SP500 ≈ 10 × SPY; other symbols default scale=1
+
+execution:
+  latency_ms:
+    hyperliquid: 50
+    risex: 200
+  partial_fill:
+    enabled: true
+    probability: 0.15
+    min_fill_ratio: 0.4
+    max_fill_ratio: 0.9
+  max_skew_usd: 150.0
+  max_skew_seconds: 5.0
+  maker_fill_probability: 0.85
+  taker_fill_probability: 1.0
+
+risk:
+  max_leverage: 3.0
+  min_margin_buffer_pct: 25.0
+  flatten_on_funding_flip: true
+  kill_switch_on_venue_down: true
+
+sim:
+  days: 7
+  step_hours: 1
+  seed: 42
+  use_live_history: true
+  replay_dir: data/replay_xyz_entry_basis
+  output_dir: data/sim_out_xyz_entry_basis
+  starting_equity_usd: 50000.0
+  skip_fetch_failures: true

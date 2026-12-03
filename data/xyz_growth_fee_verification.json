@@ -1,0 +1,79 @@
+{
+  "verified_at_utc": "2026-12-02T11:16:00+00:00",
+  "assumption": "Phase 1 paper/sim Tier-0 (no staking discount, no referral) on HIP-3 tradeXYZ markets with growthMode enabled and deployerFeeScale=1.0",
+  "sources": [
+    {
+      "title": "Hyperliquid Docs — Fees (growth mode + developer fee formula)",
+      "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees"
+    },
+    {
+      "title": "trade[XYZ] Docs — Fees (HIP-3 Growth Mode Tier 0 table)",
+      "url": "https://docs.trade.xyz/perp-mechanics/fees/"
+    },
+    {
+      "title": "Hyperliquid Docs — HIP-3 deployer actions (growthMode feeScale table)",
+      "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/hip-3-deployer-actions"
+    },
+    {
+      "title": "Live API metaAndAssetCtxs dex=xyz (growthMode + deployerFeeScale)",
+      "endpoint": "POST https://api.hyperliquid.xyz/info",
+      "body": {"type": "metaAndAssetCtxs", "dex": "xyz"}
+    },
+    {
+      "title": "Live API userFees Tier-0 schedule (cross/add)",
+      "endpoint": "POST https://api.hyperliquid.xyz/info",
+      "body": {"type": "userFees", "user": "0x0000000000000000000000000000000000000000"},
+      "observed_feeSchedule": {"cross": "0.00045", "add": "0.00015"}
+    }
+  ],
+  "live_api_observation": {
+    "filtered_universe_all_growth_enabled": true,
+    "deployerFeeScale_on_filtered": "1.0",
+    "dex_counts_at_check": {
+      "growthMode_enabled_scale_1.0": 135,
+      "growthMode_null_scale_1.0": 16
+    }
+  },
+  "formula_from_hl_docs": {
+    "scaleIfHip3": "deployerFeeScale < 1 ? deployerFeeScale + 1 : deployerFeeScale * 2",
+    "growthModeScale": "growthMode ? 0.1 : 1",
+    "takerPercentage": "takerRate * 100 * scaleIfHip3 * growthModeScale * (1 - referral)",
+    "makerPercentage_positive": "makerRate * 100 * growthModeScale * scaleIfHip3 * (1 - referral)"
+  },
+  "computation_tier0_no_discounts": {
+    "base_taker_rate": 0.00045,
+    "base_maker_rate": 0.00015,
+    "deployerFeeScale": 1.0,
+    "growthMode": true,
+    "scaleIfHip3": 2.0,
+    "growthModeScale": 0.1,
+    "taker_pct": 0.009,
+    "maker_pct": 0.003,
+    "taker_bps": 0.9,
+    "maker_bps": 0.3
+  },
+  "trade_xyz_growth_tier0_table": {
+    "taker_pct": 0.009,
+    "maker_pct": 0.003,
+    "matches_formula": true
+  },
+  "old_incorrect_phase1_assumption": {
+    "note": "Used validator-operated Tier-0 rates (no HIP-3 2x, no growth 0.1x)",
+    "maker_bps": 1.5,
+    "taker_bps": 4.5
+  },
+  "corrected_phase1_config": {
+    "maker_bps": 0.3,
+    "taker_bps": 0.9,
+    "notes": [
+      "All-in growth fees are ≥90% below standard HIP-3 (HL docs).",
+      "Standard HIP-3 with scale=1 (no growth) would be 9.0 / 3.0 bps — not used for this filtered universe.",
+      "Staking / referral discounts not applied in Phase 1 paper baseline."
+    ]
+  },
+  "risex_unchanged": {
+    "maker_bps": 1.0,
+    "taker_bps": 3.0,
+    "source": "https://docs.risechain.com/docs/risex/trading/fees"
+  }
+}

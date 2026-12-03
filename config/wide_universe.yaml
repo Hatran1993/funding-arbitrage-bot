@@ -1,0 +1,292 @@
+# Phase 1 wide universe — alts + HIP-3 stocks/commodities (paper/sim only).
+# Fee numbers sourced from Phase 0 / docs. HIP-3 fee deltas `[CHƯA XÁC MINH]` — use Tier0/1 floors.
+# Exclude QQQ (no valid HL 1:1 map). SPY↔xyz:SP500 uses per-venue mid sizing (~10× mark scale).
+
+mode: paper
+
+# Cohorts for reporting (canonical symbols listed under universe).
+cohorts:
+  majors_crypto:
+    - BTC
+    - ETH
+  alts_crypto:
+    - SOL
+    - BNB
+    - XRP
+    - HYPE
+    - DOGE
+    - ARB
+    - AAVE
+    - AERO
+    - NEAR
+    - ONDO
+    - WLD
+    - TAO
+    - ZEC
+    - ZRO
+    - LIT
+    - VVV
+    - MON
+    - PUMP
+    - ENA
+    - STRK
+    - CHIP
+    - ETHFI
+    - XMR
+    - kPEPE
+  commodities:
+    - CL
+    - BZ
+    - XAU
+    - XAG
+  equities_etf:
+    - SPY
+    - EWZ
+    - KORU
+    - DRAM
+    - AMD
+    - AMZN
+    - ANT
+    - ARM
+    - CRWV
+    - HIMS
+    - HOOD
+    - LLY
+    - MSFT
+    - MSTR
+    - ORCL
+    - PLTR
+    - QCOM
+    - SOXL
+    - SPCX
+    - TSLA
+    - AAPL
+    - CRCL
+    - GOOGL
+    - INTC
+    - META
+    - MU
+    - NBIS
+    - NVDA
+    - SNDK
+    - SKHYNIX
+    - TTWO
+
+universe:
+  # Baseline majors (report separately; emphasis is alts / stocks / commodities)
+  - BTC
+  - ETH
+  # Crypto alts (Phase 0 core overlap)
+  - SOL
+  - BNB
+  - XRP
+  - HYPE
+  - DOGE
+  - ARB
+  - AAVE
+  - AERO
+  - NEAR
+  - ONDO
+  - WLD
+  - TAO
+  - ZEC
+  - ZRO
+  - LIT
+  - VVV
+  - MON
+  - PUMP
+  - ENA
+  - STRK
+  - CHIP
+  - ETHFI
+  - XMR
+  - kPEPE
+  # Commodities / metals → xyz:
+  - CL
+  - BZ
+  - XAU
+  - XAG
+  # Index / ETF (QQQ excluded)
+  - SPY
+  - EWZ
+  - KORU
+  - DRAM
+  # Stocks — unique xyz: + multi-dex prefer xyz:
+  - AMD
+  - AMZN
+  - ANT
+  - ARM
+  - CRWV
+  - HIMS
+  - HOOD
+  - LLY
+  - MSFT
+  - MSTR
+  - ORCL
+  - PLTR
+  - QCOM
+  - SOXL
+  - SPCX
+  - TSLA
+  - AAPL
+  - CRCL
+  - GOOGL
+  - INTC
+  - META
+  - MU
+  - NBIS
+  - NVDA
+  - SNDK
+  - SKHYNIX
+  - TTWO
+
+venues:
+  hyperliquid:
+    id: hyperliquid
+    info_url: https://api.hyperliquid.xyz/info
+    # Tier 0 base (docs + userFees). HIP-3 builder/growth-mode fee deltas `[CHƯA XÁC MINH]`.
+    fees:
+      maker_bps: 1.5
+      taker_bps: 4.5
+  risex:
+    id: risex
+    rest_url: https://api.rise.trade
+    fees:
+      maker_bps: 1.0
+      taker_bps: 3.0
+
+symbol_map:
+  # --- majors / alts (HL core) ---
+  BTC: {hyperliquid: BTC, risex: BTC/USDC}
+  ETH: {hyperliquid: ETH, risex: ETH/USDC}
+  SOL: {hyperliquid: SOL, risex: SOL/USDC}
+  BNB: {hyperliquid: BNB, risex: BNB/USDC}
+  XRP: {hyperliquid: XRP, risex: XRP/USDC}
+  HYPE: {hyperliquid: HYPE, risex: HYPE/USDC}
+  DOGE: {hyperliquid: DOGE, risex: DOGE/USDC}
+  ARB: {hyperliquid: ARB, risex: ARB/USDC}
+  AAVE: {hyperliquid: AAVE, risex: AAVE/USDC}
+  AERO: {hyperliquid: AERO, risex: AERO/USDC}
+  NEAR: {hyperliquid: NEAR, risex: NEAR/USDC}
+  ONDO: {hyperliquid: ONDO, risex: ONDO/USDC}
+  WLD: {hyperliquid: WLD, risex: WLD/USDC}
+  TAO: {hyperliquid: TAO, risex: TAO/USDC}
+  ZEC: {hyperliquid: ZEC, risex: ZEC/USDC}
+  ZRO: {hyperliquid: ZRO, risex: ZRO/USDC}
+  LIT: {hyperliquid: LIT, risex: LIT/USDC}
+  VVV: {hyperliquid: VVV, risex: VVV/USDC}
+  MON: {hyperliquid: MON, risex: MON/USDC}
+  PUMP: {hyperliquid: PUMP, risex: PUMP/USDC}
+  ENA: {hyperliquid: ENA, risex: ENA/USDC}
+  STRK: {hyperliquid: STRK, risex: STRK/USDC}
+  CHIP: {hyperliquid: CHIP, risex: CHIP/USDC}
+  ETHFI: {hyperliquid: ETHFI, risex: ETHFI/USDC}
+  XMR: {hyperliquid: XMR, risex: XMR/USDC}
+  kPEPE: {hyperliquid: kPEPE, risex: 1000PEPE/USDC}
+  # --- commodities (HIP-3 xyz) ---
+  CL: {hyperliquid: "xyz:CL", risex: CL/USDC}
+  BZ: {hyperliquid: "xyz:BRENTOIL", risex: BZ/USDC}
+  XAU: {hyperliquid: "xyz:GOLD", risex: XAU/USDC}
+  XAG: {hyperliquid: "xyz:SILVER", risex: XAG/USDC}
+  # --- index / ETF ---
+  # SPY↔xyz:SP500: ~10× HL mark vs RX (user-confirmed). Size each leg by USD notional / venue mid.
+  SPY: {hyperliquid: "xyz:SP500", risex: SPY/USDC, mark_scale_note: "HL≈10×RX; notional-match sizing"}
+  EWZ: {hyperliquid: "xyz:EWZ", risex: EWZ/USDC}
+  KORU: {hyperliquid: "xyz:KORU", risex: KORU/USDC}
+  DRAM: {hyperliquid: "xyz:DRAM", risex: DRAM/USDC}
+  # --- stocks (prefer xyz:; io: alternate unused in Phase 1) ---
+  AMD: {hyperliquid: "xyz:AMD", risex: AMD/USDC}
+  AMZN: {hyperliquid: "xyz:AMZN", risex: AMZN/USDC}
+  ANT: {hyperliquid: "xyz:ANT", risex: ANT/USDC}
+  ARM: {hyperliquid: "xyz:ARM", risex: ARM/USDC}
+  CRWV: {hyperliquid: "xyz:CRWV", risex: CRWV/USDC}
+  HIMS: {hyperliquid: "xyz:HIMS", risex: HIMS/USDC}
+  HOOD: {hyperliquid: "xyz:HOOD", risex: HOOD/USDC}
+  LLY: {hyperliquid: "xyz:LLY", risex: LLY/USDC}
+  MSFT: {hyperliquid: "xyz:MSFT", risex: MSFT/USDC}
+  MSTR: {hyperliquid: "xyz:MSTR", risex: MSTR/USDC}
+  ORCL: {hyperliquid: "xyz:ORCL", risex: ORCL/USDC}
+  PLTR: {hyperliquid: "xyz:PLTR", risex: PLTR/USDC}
+  QCOM: {hyperliquid: "xyz:QCOM", risex: QCOM/USDC}
+  SOXL: {hyperliquid: "xyz:SOXL", risex: SOXL/USDC}
+  SPCX: {hyperliquid: "xyz:SPCX", risex: SPCX/USDC}
+  TSLA: {hyperliquid: "xyz:TSLA", risex: TSLA/USDC}
+  AAPL: {hyperliquid: "xyz:AAPL", risex: AAPL/USDC}
+  CRCL: {hyperliquid: "xyz:CRCL", risex: CRCL/USDC}
+  GOOGL: {hyperliquid: "xyz:GOOGL", risex: GOOGL/USDC}
+  INTC: {hyperliquid: "xyz:INTC", risex: INTC/USDC}
+  META: {hyperliquid: "xyz:META", risex: META/USDC}
+  MU: {hyperliquid: "xyz:MU", risex: MU/USDC}
+  NBIS: {hyperliquid: "xyz:NBIS", risex: NBIS/USDC}
+  NVDA: {hyperliquid: "xyz:NVDA", risex: NVDA/USDC}
+  SNDK: {hyperliquid: "xyz:SNDK", risex: SNDK/USDC}
+  SKHYNIX: {hyperliquid: "xyz:SKHX", risex: SKHYNIX/USDC}  # not xyz:SKHY
+  TTWO: {hyperliquid: "xyz:TTWO", risex: TTWO/USDC}
+  # QQQ intentionally omitted — unmatched (Phase 0 §3.5)
+
+strategy:
+  rotate:
+    enabled: false
+  epsilon_bps: 1.0
+  hold_horizon_hours: 72
+  entry_lookback_hours: 72
+  min_hold_hours: 24
+  # Higher buffer for HIP-3 / thin alts — basis persistence still [CHƯA XÁC MINH].
+  basis_buffer_bps: 4.0
+  prefer_maker: true
+  # Only Phase 0 §6.2 snapshot min_mr values — do not invent for HIP-3 / missing alts.
+  # Others: live RT fees + top-of-book slip only (impact-at-size still [CHƯA XÁC MINH]).
+  min_edge_fallback_bps:
+    BTC: 11.4
+    ETH: 12.3
+    SOL: 11.4
+    BNB: 14.0
+    XRP: 12.9
+    HYPE: 13.6
+    DOGE: 14.7
+    ARB: 18.7
+    AAVE: 15.6
+    NEAR: 15.0
+    WLD: 16.0
+    ONDO: 18.1
+    ZEC: 12.8
+    TAO: 14.9
+    PUMP: 24.8
+    XMR: 13.6
+    LIT: 19.4
+    VVV: 17.2
+  target_notional_usd: 2000.0  # smaller vs thin alts/HIP-3 books
+  point_weights:
+    volume: 1.0
+    oi_time: 1.0
+
+execution:
+  latency_ms:
+    hyperliquid: 50
+    risex: 200
+  partial_fill:
+    enabled: true
+    probability: 0.15
+    min_fill_ratio: 0.4
+    max_fill_ratio: 0.9
+  max_skew_usd: 150.0
+  max_skew_seconds: 5.0
+  maker_fill_probability: 0.85
+  taker_fill_probability: 1.0
+
+risk:
+  max_leverage: 3.0
+  min_margin_buffer_pct: 25.0
+  flatten_on_funding_flip: true
+  kill_switch_on_venue_down: true
+
+sim:
+  days: 7
+  step_hours: 1
+  seed: 42
+  use_live_history: true
+  replay_dir: data/replay_wide
+  output_dir: data/sim_out_wide
+  starting_equity_usd: 50000.0
+  # Skip symbols that fail history fetch (log; do not invent series).
+  skip_fetch_failures: true

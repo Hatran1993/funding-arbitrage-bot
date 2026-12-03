@@ -1,0 +1,794 @@
+{
+  "fee_schedule": {
+    "hyperliquid": {
+      "maker_bps": 0.3,
+      "taker_bps": 0.9,
+      "note": "HIP-3 growth mode Tier 0 (deployerFeeScale=1)"
+    },
+    "risex": {
+      "maker_bps": 1.0,
+      "taker_bps": 3.0
+    }
+  },
+  "totals": {
+    "cash_net_pnl_usd": 1.0975568715391755,
+    "closed_cycle_net_usd": 1.06316067240299,
+    "closed_cycle_funding_usd": 19.09764107126415,
+    "closed_cycle_hl_funding_usd": 0.0,
+    "closed_cycle_rx_funding_usd": 19.09764107126415,
+    "closed_cycle_fees_usd": 13.052543764088604,
+    "closed_cycle_slippage_usd": 4.981936634772559,
+    "closed_cycle_basis_usd": 0.0,
+    "aborted_open_count": 0,
+    "aborted_fees_usd": 0.0,
+    "aborted_slippage_usd": 0.0,
+    "identity_check_usd": 1.06316067240299,
+    "cash_vs_parts_usd": 0.03439619913618541
+  },
+  "fees_by_venue": {
+    "hyperliquid": {
+      "taker_fees_usd": 4.050456413159928,
+      "taker_fills": 24.0,
+      "fees_usd": 4.050456413159928,
+      "notional_usd": 45005.07125733255
+    },
+    "risex": {
+      "maker_fees_usd": 2.2505920651716047,
+      "maker_fills": 12.0,
+      "fees_usd": 9.002087350928674,
+      "notional_usd": 45010.904937572945,
+      "taker_fees_usd": 6.751495285757067,
+      "taker_fills": 12.0
+    }
+  },
+  "fees_maker_taker": {
+    "maker_fees_usd": 2.2505920651716047,
+    "taker_fees_usd": 10.801951698916996,
+    "maker_fills": 12,
+    "taker_fills": 36
+  },
+  "fees_by_symbol": {
+    "AMZN": {
+      "fees_usd": 4.411467866016233,
+      "hyperliquid_taker_fees_usd": 1.3690474653299054,
+      "risex_maker_fees_usd": 0.7606313935943836,
+      "risex_taker_fees_usd": 2.2817890070919447
+    },
+    "CRCL": {
+      "fees_usd": 4.64085961948376,
+      "hyperliquid_taker_fees_usd": 1.4400000000000002,
+      "risex_maker_fees_usd": 0.800238829734302,
+      "risex_taker_fees_usd": 2.400620789749458
+    },
+    "GOOGL": {
+      "fees_usd": 4.000216278588607,
+      "hyperliquid_taker_fees_usd": 1.2414089478300236,
+      "risex_maker_fees_usd": 0.6897218418429193,
+      "risex_taker_fees_usd": 2.069085488915665
+    }
+  },
+  "per_symbol": {
+    "AMZN": {
+      "net_usd": 1.5797681493697668,
+      "funding_usd": 7.00368448850975,
+      "hl_funding_usd": 0.0,
+      "rx_funding_usd": 7.00368448850975,
+      "fees_usd": 4.411467866016233,
+      "slippage_usd": 1.012448473123749,
+      "basis_usd": 0.0,
+      "cycles": 4.0,
+      "winning_cycles": 4.0
+    },
+    "CRCL": {
+      "net_usd": -1.1564910015141758,
+      "funding_usd": 6.510376704137768,
+      "hl_funding_usd": 0.0,
+      "rx_funding_usd": 6.510376704137768,
+      "fees_usd": 4.64085961948376,
+      "slippage_usd": 3.0260080861681824,
+      "basis_usd": 0.0,
+      "cycles": 4.0,
+      "losing_cycles": 4.0
+    },
+    "GOOGL": {
+      "net_usd": 0.6398835245473987,
+      "funding_usd": 5.583579878616634,
+      "hl_funding_usd": 0.0,
+      "rx_funding_usd": 5.583579878616634,
+      "fees_usd": 4.000216278588608,
+      "slippage_usd": 0.9434800754806275,
+      "basis_usd": 0.0,
+      "cycles": 4.0,
+      "winning_cycles": 4.0
+    }
+  },
+  "cycles": [
+    {
+      "canonical": "AMZN",
+      "net_usd": 0.7297678584804641,
+      "funding_usd": 1.6800000000000002,
+      "hl_funding_usd": 0.0,
+      "rx_funding_usd": 1.6800000000000002,
+      "fees_usd": 0.7772893623248628,
+      "slippage_usd": 0.17294277919467327,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700255600000,
+      "closed_ts_ms": 1700342000000,
+      "hold_hours": 24.0
+    },
+    {
+      "canonical": "CRCL",
+      "net_usd": -0.23671692641298547,
+      "funding_usd": 1.6800000000000002,
+      "hl_funding_usd": 0.0,
+      "rx_funding_usd": 1.6800000000000002,
+      "fees_usd": 1.16021490487094,
+      "slippage_usd": 0.7565020215420456,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700255600000,
+      "closed_ts_ms": 1700342000000,
+      "hold_hours": 24.0
+    },
+    {
+      "canonical": "GOOGL",
+      "net_usd": 0.24636317509276562,
+      "funding_usd": 1.6800000000000002,
+      "hl_funding_usd": 0.0,
+      "rx_funding_usd": 1.6800000000000002,
+      "fees_usd": 1.160034135183806,
+      "slippage_usd": 0.2736026897234286,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700255600000,
+      "closed_ts_ms": 1700342000000,
+      "hold_hours": 24.0
+    },
+    {
+      "canonical": "AMZN",
+      "net_usd": 0.5521374270906048,
+      "funding_usd": 2.1733161690424088,
+      "hl_funding_usd": 0.0,
+      "rx_funding_usd": 2.1733161690424088,
+      "fees_usd": 1.314132965673164,
+      "slippage_usd": 0.30704577627864005,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700345600000,
+      "closed_ts_ms": 1700432000000,
+      "hold_hours": 24.0
+    },
+    {
+      "canonical": "CRCL",
+      "net_usd": -0.23664995678849332,
+      "funding_usd": 1.6800669696244923,
+      "hl_funding_usd": 0.0,
+      "rx_funding_usd": 1.6800669696244923,
+      "fees_usd": 1.16021490487094,
+      "slippage_usd": 0.7565020215420456,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700345600000,
+      "closed_ts_ms": 1700432000000,
+      "hold_hours": 24.0
+    },
+    {
+      "canonical": "GOOGL",
+      "net_usd": 0.11053916745603143,
+      "funding_usd": 0.753325046803563,
+      "hl_funding_usd": 0.0,
+      "rx_funding_usd": 0.753325046803563,
+      "fees_usd": 0.5201138730371899,
+      "slippage_usd": 0.1226720063103417,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700345600000,
+      "closed_ts_ms": 1700432000000,
+      "hold_hours": 24.0
+    },
+    {
+      "canonical": "AMZN",
+      "net_usd": 0.25391387323669434,
+      "funding_usd": 1.6801666010710155,
+      "hl_funding_usd": 0.0,
+      "rx_funding_usd": 1.6801666010710155,
+      "fees_usd": 1.1600227690091032,
+      "slippage_usd": 0.26622995882521794,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700435600000,
+      "closed_ts_ms": 1700522000000,
+      "hold_hours": 24.0
+    },
+    {
+      "canonical": "CRCL",
+      "net_usd": -0.23658298716400206,
+      "funding_usd": 1.6801339392489836,
+      "hl_funding_usd": 0.0,
+      "rx_funding_usd": 1.6801339392489836,
+      "fees_usd": 1.16021490487094,
+      "slippage_usd": 0.7565020215420456,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700435600000,
+      "closed_ts_ms": 1700522000000,
+      "hold_hours": 24.0
+    },
+    {
+      "canonical": "GOOGL",
+      "net_usd": 0.24647224894479158,
+      "funding_usd": 1.6801090738520261,
+      "hl_funding_usd": 0.0,
+      "rx_funding_usd": 1.6801090738520261,
+      "fees_usd": 1.160034135183806,
+      "slippage_usd": 0.2736026897234286,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700435600000,
+      "closed_ts_ms": 1700522000000,
+      "hold_hours": 24.0
+    },
+    {
+      "canonical": "AMZN",
+      "net_usd": 0.04394899056200363,
+      "funding_usd": 1.4702017183963247,
+      "hl_funding_usd": 0.0,
+      "rx_funding_usd": 1.4702017183963247,
+      "fees_usd": 1.1600227690091032,
+      "slippage_usd": 0.26622995882521794,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700525600000,
+      "closed_ts_ms": 1700601200000,
+      "hold_hours": 21.0
+    },
+    {
+      "canonical": "CRCL",
+      "net_usd": -0.446541131148695,
+      "funding_usd": 1.4701757952642907,
+      "hl_funding_usd": 0.0,
+      "rx_funding_usd": 1.4701757952642907,
+      "fees_usd": 1.16021490487094,
+      "slippage_usd": 0.7565020215420456,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700525600000,
+      "closed_ts_ms": 1700601200000,
+      "hold_hours": 21.0
+    },
+    {
+      "canonical": "GOOGL",
+      "net_usd": 0.03650893305381009,
+      "funding_usd": 1.4701457579610446,
+      "hl_funding_usd": 0.0,
+      "rx_funding_usd": 1.4701457579610446,
+      "fees_usd": 1.160034135183806,
+      "slippage_usd": 0.2736026897234286,
+      "basis_usd": 0.0,
+      "opened_ts_ms": 1700525600000,
+      "closed_ts_ms": 1700601200000,
+      "hold_hours": 21.0
+    }
+  ],
+  "fill_count": 48,
+  "fills": [
+    {
+      "venue": "hyperliquid",
+      "canonical": "AMZN",
+      "side": "buy",
+      "size": 7.616046902450017,
+      "price": 262.61341845806646,
+      "notional_usd": 2000.0761121893672,
+      "fee_usd": 0.18000685009704304,
+      "is_maker": false,
+      "ts_ms": 1700255600000
+    },
+    {
+      "venue": "risex",
+      "canonical": "AMZN",
+      "side": "sell",
+      "size": 7.604182098019571,
+      "price": 263.0281579447935,
+      "notional_usd": 2000.114009918863,
+      "fee_usd": 0.2000114009918863,
+      "is_maker": true,
+      "ts_ms": 1700255600000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "CRCL",
+      "side": "buy",
+      "size": 40.15421345567191,
+      "price": 49.809958995994855,
+      "notional_usd": 2000.0797257434426,
+      "fee_usd": 0.18000717531690985,
+      "is_maker": false,
+      "ts_ms": 1700255600000
+    },
+    {
+      "venue": "risex",
+      "canonical": "CRCL",
+      "side": "sell",
+      "size": 39.83818859992032,
+      "price": 50.21807327705046,
+      "notional_usd": 2000.597074335755,
+      "fee_usd": 0.2000597074335755,
+      "is_maker": true,
+      "ts_ms": 1700255600000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "GOOGL",
+      "side": "buy",
+      "size": 6.852742824837495,
+      "price": 291.86393119526844,
+      "notional_usd": 2000.0684603272402,
+      "fee_usd": 0.1800061614294516,
+      "is_maker": false,
+      "ts_ms": 1700255600000
+    },
+    {
+      "venue": "risex",
+      "canonical": "GOOGL",
+      "side": "sell",
+      "size": 6.8413852050785975,
+      "price": 292.3584371815931,
+      "notional_usd": 2000.1366867140516,
+      "fee_usd": 0.20001366867140516,
+      "is_maker": true,
+      "ts_ms": 1700255600000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "AMZN",
+      "side": "sell",
+      "size": 3.878997296360471,
+      "price": 262.5934311364698,
+      "notional_usd": 1018.5992094203858,
+      "fee_usd": 0.09167392884783472,
+      "is_maker": false,
+      "ts_ms": 1700342000000
+    },
+    {
+      "venue": "risex",
+      "canonical": "AMZN",
+      "side": "buy",
+      "size": 3.8728069366656928,
+      "price": 263.0281579447935,
+      "notional_usd": 1018.6572746269958,
+      "fee_usd": 0.30559718238809874,
+      "is_maker": false,
+      "ts_ms": 1700342000000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "CRCL",
+      "side": "sell",
+      "size": 40.15421345567191,
+      "price": 49.80598801827764,
+      "notional_usd": 1999.9202742565578,
+      "fee_usd": 0.1799928246830902,
+      "is_maker": false,
+      "ts_ms": 1700342000000
+    },
+    {
+      "venue": "risex",
+      "canonical": "CRCL",
+      "side": "buy",
+      "size": 39.83660053531856,
+      "price": 50.21807327705046,
+      "notional_usd": 2000.5173247912148,
+      "fee_usd": 0.6001551974373645,
+      "is_maker": false,
+      "ts_ms": 1700342000000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "GOOGL",
+      "side": "sell",
+      "size": 6.852742824837495,
+      "price": 291.8439507789621,
+      "notional_usd": 1999.9315396727598,
+      "fee_usd": 0.17999383857054838,
+      "is_maker": false,
+      "ts_ms": 1700342000000
+    },
+    {
+      "venue": "risex",
+      "canonical": "GOOGL",
+      "side": "buy",
+      "size": 6.841151023343639,
+      "price": 292.3584371815931,
+      "notional_usd": 2000.0682217080027,
+      "fee_usd": 0.6000204665124008,
+      "is_maker": false,
+      "ts_ms": 1700342000000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "AMZN",
+      "side": "buy",
+      "size": 6.11499736940793,
+      "price": 262.61341845806646,
+      "notional_usd": 1605.8803630423004,
+      "fee_usd": 0.14452923267380705,
+      "is_maker": false,
+      "ts_ms": 1700345600000
+    },
+    {
+      "venue": "risex",
+      "canonical": "AMZN",
+      "side": "sell",
+      "size": 6.1057033541037145,
+      "price": 263.0281579447935,
+      "notional_usd": 1605.9719061872474,
+      "fee_usd": 0.16059719061872474,
+      "is_maker": true,
+      "ts_ms": 1700345600000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "CRCL",
+      "side": "buy",
+      "size": 40.15421345567191,
+      "price": 49.809958995994855,
+      "notional_usd": 2000.0797257434426,
+      "fee_usd": 0.18000717531690985,
+      "is_maker": false,
+      "ts_ms": 1700345600000
+    },
+    {
+      "venue": "risex",
+      "canonical": "CRCL",
+      "side": "sell",
+      "size": 39.83818859992032,
+      "price": 50.21807327705046,
+      "notional_usd": 2000.597074335755,
+      "fee_usd": 0.2000597074335755,
+      "is_maker": true,
+      "ts_ms": 1700345600000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "GOOGL",
+      "side": "buy",
+      "size": 3.0724833586298983,
+      "price": 291.86393119526844,
+      "notional_usd": 896.7470715817639,
+      "fee_usd": 0.08070723644235875,
+      "is_maker": false,
+      "ts_ms": 1700345600000
+    },
+    {
+      "venue": "risex",
+      "canonical": "GOOGL",
+      "side": "sell",
+      "size": 3.0674960741085187,
+      "price": 292.3584371815931,
+      "notional_usd": 896.8083582870388,
+      "fee_usd": 0.08968083582870388,
+      "is_maker": true,
+      "ts_ms": 1700345600000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "AMZN",
+      "side": "sell",
+      "size": 9.852046975497476,
+      "price": 262.5934311364698,
+      "notional_usd": 2587.082819013562,
+      "fee_usd": 0.23283745371122058,
+      "is_maker": false,
+      "ts_ms": 1700432000000
+    },
+    {
+      "venue": "risex",
+      "canonical": "AMZN",
+      "side": "buy",
+      "size": 9.836324429218466,
+      "price": 263.0281579447935,
+      "notional_usd": 2587.2302955647056,
+      "fee_usd": 0.7761690886694117,
+      "is_maker": false,
+      "ts_ms": 1700432000000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "CRCL",
+      "side": "sell",
+      "size": 40.15421345567191,
+      "price": 49.80598801827764,
+      "notional_usd": 1999.9202742565578,
+      "fee_usd": 0.1799928246830902,
+      "is_maker": false,
+      "ts_ms": 1700432000000
+    },
+    {
+      "venue": "risex",
+      "canonical": "CRCL",
+      "side": "buy",
+      "size": 39.83660053531856,
+      "price": 50.21807327705046,
+      "notional_usd": 2000.5173247912148,
+      "fee_usd": 0.6001551974373645,
+      "is_maker": false,
+      "ts_ms": 1700432000000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "GOOGL",
+      "side": "sell",
+      "size": 3.0724833586298983,
+      "price": 291.8439507789621,
+      "notional_usd": 896.6856820851642,
+      "fee_usd": 0.08070171138766478,
+      "is_maker": false,
+      "ts_ms": 1700432000000
+    },
+    {
+      "venue": "risex",
+      "canonical": "GOOGL",
+      "side": "buy",
+      "size": 3.0672860795116264,
+      "price": 292.3584371815931,
+      "notional_usd": 896.7469645948748,
+      "fee_usd": 0.26902408937846245,
+      "is_maker": false,
+      "ts_ms": 1700432000000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "AMZN",
+      "side": "buy",
+      "size": 7.616046902450017,
+      "price": 262.61341845806646,
+      "notional_usd": 2000.0761121893672,
+      "fee_usd": 0.18000685009704304,
+      "is_maker": false,
+      "ts_ms": 1700435600000
+    },
+    {
+      "venue": "risex",
+      "canonical": "AMZN",
+      "side": "sell",
+      "size": 7.604182098019571,
+      "price": 263.0281579447935,
+      "notional_usd": 2000.114009918863,
+      "fee_usd": 0.2000114009918863,
+      "is_maker": true,
+      "ts_ms": 1700435600000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "CRCL",
+      "side": "buy",
+      "size": 40.15421345567191,
+      "price": 49.809958995994855,
+      "notional_usd": 2000.0797257434426,
+      "fee_usd": 0.18000717531690985,
+      "is_maker": false,
+      "ts_ms": 1700435600000
+    },
+    {
+      "venue": "risex",
+      "canonical": "CRCL",
+      "side": "sell",
+      "size": 39.83818859992032,
+      "price": 50.21807327705046,
+      "notional_usd": 2000.597074335755,
+      "fee_usd": 0.2000597074335755,
+      "is_maker": true,
+      "ts_ms": 1700435600000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "GOOGL",
+      "side": "buy",
+      "size": 6.852742824837495,
+      "price": 291.86393119526844,
+      "notional_usd": 2000.0684603272402,
+      "fee_usd": 0.1800061614294516,
+      "is_maker": false,
+      "ts_ms": 1700435600000
+    },
+    {
+      "venue": "risex",
+      "canonical": "GOOGL",
+      "side": "sell",
+      "size": 6.8413852050785975,
+      "price": 292.3584371815931,
+      "notional_usd": 2000.1366867140516,
+      "fee_usd": 0.20001366867140516,
+      "is_maker": true,
+      "ts_ms": 1700435600000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "AMZN",
+      "side": "sell",
+      "size": 7.616046902450017,
+      "price": 262.5934311364698,
+      "notional_usd": 1999.9238878106326,
+      "fee_usd": 0.17999314990295692,
+      "is_maker": false,
+      "ts_ms": 1700522000000
+    },
+    {
+      "venue": "risex",
+      "canonical": "AMZN",
+      "side": "buy",
+      "size": 7.603892712545656,
+      "price": 263.0281579447935,
+      "notional_usd": 2000.0378933907234,
+      "fee_usd": 0.600011368017217,
+      "is_maker": false,
+      "ts_ms": 1700522000000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "CRCL",
+      "side": "sell",
+      "size": 40.15421345567191,
+      "price": 49.80598801827764,
+      "notional_usd": 1999.9202742565578,
+      "fee_usd": 0.1799928246830902,
+      "is_maker": false,
+      "ts_ms": 1700522000000
+    },
+    {
+      "venue": "risex",
+      "canonical": "CRCL",
+      "side": "buy",
+      "size": 39.83660053531856,
+      "price": 50.21807327705046,
+      "notional_usd": 2000.5173247912148,
+      "fee_usd": 0.6001551974373645,
+      "is_maker": false,
+      "ts_ms": 1700522000000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "GOOGL",
+      "side": "sell",
+      "size": 6.852742824837495,
+      "price": 291.8439507789621,
+      "notional_usd": 1999.9315396727598,
+      "fee_usd": 0.17999383857054838,
+      "is_maker": false,
+      "ts_ms": 1700522000000
+    },
+    {
+      "venue": "risex",
+      "canonical": "GOOGL",
+      "side": "buy",
+      "size": 6.841151023343639,
+      "price": 292.3584371815931,
+      "notional_usd": 2000.0682217080027,
+      "fee_usd": 0.6000204665124008,
+      "is_maker": false,
+      "ts_ms": 1700522000000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "AMZN",
+      "side": "buy",
+      "size": 7.616046902450017,
+      "price": 262.61341845806646,
+      "notional_usd": 2000.0761121893672,
+      "fee_usd": 0.18000685009704304,
+      "is_maker": false,
+      "ts_ms": 1700525600000
+    },
+    {
+      "venue": "risex",
+      "canonical": "AMZN",
+      "side": "sell",
+      "size": 7.604182098019571,
+      "price": 263.0281579447935,
+      "notional_usd": 2000.114009918863,
+      "fee_usd": 0.2000114009918863,
+      "is_maker": true,
+      "ts_ms": 1700525600000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "CRCL",
+      "side": "buy",
+      "size": 40.15421345567191,
+      "price": 49.809958995994855,
+      "notional_usd": 2000.0797257434426,
+      "fee_usd": 0.18000717531690985,
+      "is_maker": false,
+      "ts_ms": 1700525600000
+    },
+    {
+      "venue": "risex",
+      "canonical": "CRCL",
+      "side": "sell",
+      "size": 39.83818859992032,
+      "price": 50.21807327705046,
+      "notional_usd": 2000.597074335755,
+      "fee_usd": 0.2000597074335755,
+      "is_maker": true,
+      "ts_ms": 1700525600000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "GOOGL",
+      "side": "buy",
+      "size": 6.852742824837495,
+      "price": 291.86393119526844,
+      "notional_usd": 2000.0684603272402,
+      "fee_usd": 0.1800061614294516,
+      "is_maker": false,
+      "ts_ms": 1700525600000
+    },
+    {
+      "venue": "risex",
+      "canonical": "GOOGL",
+      "side": "sell",
+      "size": 6.8413852050785975,
+      "price": 292.3584371815931,
+      "notional_usd": 2000.1366867140516,
+      "fee_usd": 0.20001366867140516,
+      "is_maker": true,
+      "ts_ms": 1700525600000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "AMZN",
+      "side": "sell",
+      "size": 7.616046902450017,
+      "price": 262.5934311364698,
+      "notional_usd": 1999.9238878106326,
+      "fee_usd": 0.17999314990295692,
+      "is_maker": false,
+      "ts_ms": 1700601200000
+    },
+    {
+      "venue": "risex",
+      "canonical": "AMZN",
+      "side": "buy",
+      "size": 7.603892712545656,
+      "price": 263.0281579447935,
+      "notional_usd": 2000.0378933907234,
+      "fee_usd": 0.600011368017217,
+      "is_maker": false,
+      "ts_ms": 1700601200000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "CRCL",
+      "side": "sell",
+      "size": 40.15421345567191,
+      "price": 49.80598801827764,
+      "notional_usd": 1999.9202742565578,
+      "fee_usd": 0.1799928246830902,
+      "is_maker": false,
+      "ts_ms": 1700601200000
+    },
+    {
+      "venue": "risex",
+      "canonical": "CRCL",
+      "side": "buy",
+      "size": 39.83660053531856,
+      "price": 50.21807327705046,
+      "notional_usd": 2000.5173247912148,
+      "fee_usd": 0.6001551974373645,
+      "is_maker": false,
+      "ts_ms": 1700601200000
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical": "GOOGL",
+      "side": "sell",
+      "size": 6.852742824837495,
+      "price": 291.8439507789621,
+      "notional_usd": 1999.9315396727598,
+      "fee_usd": 0.17999383857054838,
+      "is_maker": false,
+      "ts_ms": 1700601200000
+    },
+    {
+      "venue": "risex",
+      "canonical": "GOOGL",
+      "side": "buy",
+      "size": 6.841151023343639,
+      "price": 292.3584371815931,
+      "notional_usd": 2000.0682217080027,
+      "fee_usd": 0.6000204665124008,
+      "is_maker": false,
+      "ts_ms": 1700601200000
+    }
+  ]
+}

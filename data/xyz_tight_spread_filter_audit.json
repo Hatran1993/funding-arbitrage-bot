@@ -1,0 +1,1169 @@
+{
+  "snapshot_utc": "2026-12-02T23:08:12.700667+00:00",
+  "dex": {
+    "name": "xyz",
+    "fullName": "XYZ",
+    "note": "User tradexyz \u2261 HL dex xyz (Phase 0: XYZ / tradeXYZ)",
+    "source": "POST /info type=perpDexs + metaAndAssetCtxs dex=xyz + l2Book; RISEx GET /v1/orderbook"
+  },
+  "spread_formula": {
+    "definition": "spread_frac = (best_ask - best_bid) / mid; mid = (best_bid + best_ask) / 2",
+    "bps": "spread_bps = spread_frac * 10000",
+    "threshold_hl": "require HL spread_frac < 0.0003 (i.e. spread_bps < 2.9999999999999996)",
+    "threshold_rx": "require RX spread_frac < 0.0004 (i.e. spread_bps < 4.0)",
+    "both_venues": true
+  },
+  "units": {
+    "dayNtlVlm": "USD notional 24h volume (HL assetCtx field)",
+    "openInterest": "base-coin units; OI_usd = openInterest * markPx",
+    "thresholds": {
+      "volume_usd_gt": 150000.0,
+      "oi_usd_gt": 150000.0,
+      "hl_spread_frac_lt": 0.0003,
+      "hl_spread_bps_lt": 2.9999999999999996,
+      "rx_spread_frac_lt": 0.0004,
+      "rx_spread_bps_lt": 4.0
+    }
+  },
+  "field_notes": {
+    "growthMode": "Present on HIP-3 universe entries; require exact string 'enabled'. Absent/null fails.",
+    "marginMode": "Docs: normal=cross allowed; noCross/strictIsolated=isolated-only. Live xyz passers often omit marginMode with onlyIsolated unset/false \u2014 treated as cross-capable.",
+    "onlyIsolated": "Deprecated companion to marginMode; true \u21d2 reject.",
+    "spread": "Live top-of-book snapshot only \u2014 not time-averaged. Persistence [CH\u01afA X\u00c1C MINH]."
+  },
+  "passed": [
+    {
+      "canonical": "AAPL",
+      "hl": "xyz:AAPL",
+      "risex": "AAPL/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 20804201.422110006,
+      "openInterest_coins": 320189.0780000001,
+      "openInterest_usd": 112415183.39502002,
+      "markPx": 351.09,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "hl_tob": {
+        "bid": 351.08,
+        "ask": 351.11,
+        "mid": 351.095,
+        "spread_frac": 8.544695880040888e-05,
+        "spread_bps": 0.8544695880040888,
+        "book_time_ms": 1796252893538
+      },
+      "rx_tob": {
+        "bid": 351.48,
+        "ask": 351.5,
+        "mid": 351.49,
+        "spread_frac": 5.690062306177078e-05,
+        "spread_bps": 0.5690062306177077,
+        "market_id": "60"
+      },
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "AMZN",
+      "hl": "xyz:AMZN",
+      "risex": "AMZN/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 132248973.60879004,
+      "openInterest_coins": 184176.772,
+      "openInterest_usd": 48226687.74820001,
+      "markPx": 261.85,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "hl_tob": {
+        "bid": 261.84,
+        "ask": 261.88,
+        "mid": 261.86,
+        "spread_frac": 0.0001527533796686033,
+        "spread_bps": 1.527533796686033,
+        "book_time_ms": 1796252894074
+      },
+      "rx_tob": {
+        "bid": 262.15,
+        "ask": 262.16,
+        "mid": 262.155,
+        "spread_frac": 3.81453720129227e-05,
+        "spread_bps": 0.381453720129227,
+        "market_id": "56"
+      },
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "ANT",
+      "hl": "xyz:ANT",
+      "risex": "ANT/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 613041520.4960006,
+      "openInterest_coins": 4065279.819999996,
+      "openInterest_usd": 451408671.2127996,
+      "markPx": 111.04,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "hl_tob": {
+        "bid": 111.03,
+        "ask": 111.04,
+        "mid": 111.035,
+        "spread_frac": 9.006169225924363e-05,
+        "spread_bps": 0.9006169225924363,
+        "book_time_ms": 1796252894620
+      },
+      "rx_tob": {
+        "bid": 111.176,
+        "ask": 111.196,
+        "mid": 111.186,
+        "spread_frac": 0.00017987876171456855,
+        "spread_bps": 1.7987876171456856,
+        "market_id": "59"
+      },
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "BZ",
+      "hl": "xyz:BRENTOIL",
+      "risex": "BZ/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 63746442.68818997,
+      "openInterest_coins": 1270820.7999999998,
+      "openInterest_usd": 121700153.91199999,
+      "markPx": 95.765,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "hl_tob": {
+        "bid": 95.765,
+        "ask": 95.766,
+        "mid": 95.7655,
+        "spread_frac": 1.0442173851802318e-05,
+        "spread_bps": 0.10442173851802318,
+        "book_time_ms": 1796252895659
+      },
+      "rx_tob": {
+        "bid": 95.89,
+        "ask": 95.909,
+        "mid": 95.8995,
+        "spread_frac": 0.00019812407781068155,
+        "spread_bps": 1.9812407781068155,
+        "market_id": "20"
+      },
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "CL",
+      "hl": "xyz:CL",
+      "risex": "CL/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 53377842.003305964,
+      "openInterest_coins": 1444810.93,
+      "openInterest_usd": 126282254.52571999,
+      "markPx": 87.404,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "hl_tob": {
+        "bid": 87.402,
+        "ask": 87.403,
+        "mid": 87.4025,
+        "spread_frac": 1.1441320328420523e-05,
+        "spread_bps": 0.11441320328420523,
+        "book_time_ms": 1796252895659
+      },
+      "rx_tob": {
+        "bid": 87.482,
+        "ask": 87.49,
+        "mid": 87.48599999999999,
+        "spread_frac": 9.144320234089531e-05,
+        "spread_bps": 0.9144320234089531,
+        "market_id": "19"
+      },
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "CRCL",
+      "hl": "xyz:CRCL",
+      "risex": "CRCL/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 18716642.955259997,
+      "openInterest_coins": 923064.8739999998,
+      "openInterest_usd": 46079398.510079995,
+      "markPx": 49.92,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "hl_tob": {
+        "bid": 49.903,
+        "ask": 49.911,
+        "mid": 49.907,
+        "spread_frac": 0.0001602981545675491,
+        "spread_bps": 1.602981545675491,
+        "book_time_ms": 1796252896202
+      },
+      "rx_tob": {
+        "bid": 49.97,
+        "ask": 49.98,
+        "mid": 49.974999999999994,
+        "spread_frac": 0.00020010005002497273,
+        "spread_bps": 2.0010005002497273,
+        "market_id": "31"
+      },
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "DRAM",
+      "hl": "xyz:DRAM",
+      "risex": "DRAM/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 52421032.4048,
+      "openInterest_coins": 1453394.4000000004,
+      "openInterest_usd": 60404524.658400014,
+      "markPx": 41.561,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "hl_tob": {
+        "bid": 41.584,
+        "ask": 41.588,
+        "mid": 41.586,
+        "spread_frac": 9.618621651512007e-05,
+        "spread_bps": 0.9618621651512007,
+        "book_time_ms": 1796252896741
+      },
+      "rx_tob": {
+        "bid": 41.644,
+        "ask": 41.66,
+        "mid": 41.652,
+        "spread_frac": 0.00038413521559584746,
+        "spread_bps": 3.8413521559584747,
+        "market_id": "24"
+      },
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "GOOGL",
+      "hl": "xyz:GOOGL",
+      "risex": "GOOGL/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 67057422.30217998,
+      "openInterest_coins": 831311.8820000001,
+      "openInterest_usd": 241670677.21622002,
+      "markPx": 290.71,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "hl_tob": {
+        "bid": 290.72,
+        "ask": 290.73,
+        "mid": 290.725,
+        "spread_frac": 3.4396766703898544e-05,
+        "spread_bps": 0.34396766703898546,
+        "book_time_ms": 1796252897818
+      },
+      "rx_tob": {
+        "bid": 291.0,
+        "ask": 291.03,
+        "mid": 291.015,
+        "spread_frac": 0.00010308746971796202,
+        "spread_bps": 1.03087469717962,
+        "market_id": "42"
+      },
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "INTC",
+      "hl": "xyz:INTC",
+      "risex": "INTC/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 24311997.920569997,
+      "openInterest_coins": 1040283.4000000001,
+      "openInterest_usd": 62458615.33600001,
+      "markPx": 60.04,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "hl_tob": {
+        "bid": 60.061,
+        "ask": 60.063,
+        "mid": 60.062,
+        "spread_frac": 3.3298924444781134e-05,
+        "spread_bps": 0.33298924444781136,
+        "book_time_ms": 1796252898913
+      },
+      "rx_tob": {
+        "bid": 60.136,
+        "ask": 60.157,
+        "mid": 60.1465,
+        "spread_frac": 0.0003491474981918098,
+        "spread_bps": 3.491474981918098,
+        "market_id": "28"
+      },
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "META",
+      "hl": "xyz:META",
+      "risex": "META/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 16589848.295440005,
+      "openInterest_coins": 68994.284,
+      "openInterest_usd": 44384712.84004,
+      "markPx": 643.31,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "hl_tob": {
+        "bid": 643.33,
+        "ask": 643.36,
+        "mid": 643.345,
+        "spread_frac": 4.663127870733854e-05,
+        "spread_bps": 0.4663127870733854,
+        "book_time_ms": 1796252899975
+      },
+      "rx_tob": {
+        "bid": 644.16,
+        "ask": 644.26,
+        "mid": 644.21,
+        "spread_frac": 0.0001552288849909544,
+        "spread_bps": 1.552288849909544,
+        "market_id": "37"
+      },
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "MSFT",
+      "hl": "xyz:MSFT",
+      "risex": "MSFT/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 8676931.943710005,
+      "openInterest_coins": 36489.61,
+      "openInterest_usd": 17276005.8545,
+      "markPx": 473.45,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "hl_tob": {
+        "bid": 473.45,
+        "ask": 473.49,
+        "mid": 473.47,
+        "spread_frac": 8.448264937592765e-05,
+        "spread_bps": 0.8448264937592764,
+        "book_time_ms": 1796252900541
+      },
+      "rx_tob": {
+        "bid": 474.19,
+        "ask": 474.24,
+        "mid": 474.21500000000003,
+        "spread_frac": 0.00010543740708330897,
+        "spread_bps": 1.0543740708330898,
+        "market_id": "62"
+      },
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "MU",
+      "hl": "xyz:MU",
+      "risex": "MU/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 98424025.07930002,
+      "openInterest_coins": 219214.636,
+      "openInterest_usd": 156554324.44575998,
+      "markPx": 714.16,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "hl_tob": {
+        "bid": 714.28,
+        "ask": 714.33,
+        "mid": 714.3050000000001,
+        "spread_frac": 6.999811005112411e-05,
+        "spread_bps": 0.6999811005112412,
+        "book_time_ms": 1796252901077
+      },
+      "rx_tob": {
+        "bid": 715.2,
+        "ask": 715.36,
+        "mid": 715.28,
+        "spread_frac": 0.0002236886254333522,
+        "spread_bps": 2.236886254333522,
+        "market_id": "25"
+      },
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "SKHYNIX",
+      "hl": "xyz:SKHX",
+      "risex": "SKHYNIX/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 317267209.80612963,
+      "openInterest_coins": 212707.964,
+      "openInterest_usd": 205161085.43728,
+      "markPx": 964.52,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "hl_tob": {
+        "bid": 963.74,
+        "ask": 963.75,
+        "mid": 963.745,
+        "spread_frac": 1.037618872211104e-05,
+        "spread_bps": 0.1037618872211104,
+        "book_time_ms": 1796252903771
+      },
+      "rx_tob": {
+        "bid": 965.73,
+        "ask": 965.92,
+        "mid": 965.825,
+        "spread_frac": 0.00019672300882658957,
+        "spread_bps": 1.9672300882658957,
+        "market_id": "35"
+      },
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "SNDK",
+      "hl": "xyz:SNDK",
+      "risex": "SNDK/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 93986039.342804,
+      "openInterest_coins": 487622.008,
+      "openInterest_usd": 43104322.641176,
+      "markPx": 88.397,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "hl_tob": {
+        "bid": 88.393,
+        "ask": 88.403,
+        "mid": 88.398,
+        "spread_frac": 0.00011312473132882097,
+        "spread_bps": 1.1312473132882097,
+        "book_time_ms": 1796252904305
+      },
+      "rx_tob": {
+        "bid": 88.485,
+        "ask": 88.508,
+        "mid": 88.4965,
+        "spread_frac": 0.00025989728407333775,
+        "spread_bps": 2.5989728407333774,
+        "market_id": "58"
+      },
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "SPCX",
+      "hl": "xyz:SPCX",
+      "risex": "SPCX/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 44481068.45270001,
+      "openInterest_coins": 938463.6,
+      "openInterest_usd": 130268132.316,
+      "markPx": 138.81,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "hl_tob": {
+        "bid": 138.83,
+        "ask": 138.84,
+        "mid": 138.835,
+        "spread_frac": 7.202794684330971e-05,
+        "spread_bps": 0.7202794684330971,
+        "book_time_ms": 1796252905404
+      },
+      "rx_tob": {
+        "bid": 139.03,
+        "ask": 139.07,
+        "mid": 139.05,
+        "spread_frac": 0.00028766630708372553,
+        "spread_bps": 2.8766630708372554,
+        "market_id": "22"
+      },
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "SPY",
+      "hl": "xyz:SP500",
+      "risex": "SPY/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 255924274.2568999,
+      "openInterest_coins": 66795.146,
+      "openInterest_usd": 493248755.63699996,
+      "markPx": 7384.5,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "hl_tob": {
+        "bid": 7384.4,
+        "ask": 7384.5,
+        "mid": 7384.45,
+        "spread_frac": 1.3541969950417945e-05,
+        "spread_bps": 0.13541969950417945,
+        "book_time_ms": 1796252905404
+      },
+      "rx_tob": {
+        "bid": 738.23,
+        "ask": 738.24,
+        "mid": 738.235,
+        "spread_frac": 1.3545822129797293e-05,
+        "spread_bps": 0.13545822129797291,
+        "market_id": "27"
+      },
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "TSLA",
+      "hl": "xyz:TSLA",
+      "risex": "TSLA/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 23777785.783760004,
+      "openInterest_coins": 141908.216,
+      "openInterest_usd": 60132187.44784,
+      "markPx": 423.74,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "hl_tob": {
+        "bid": 423.74,
+        "ask": 423.76,
+        "mid": 423.75,
+        "spread_frac": 4.7197640117951174e-05,
+        "spread_bps": 0.47197640117951173,
+        "book_time_ms": 1796252905955
+      },
+      "rx_tob": {
+        "bid": 424.27,
+        "ask": 424.36,
+        "mid": 424.315,
+        "spread_frac": 0.00021210657176869033,
+        "spread_bps": 2.1210657176869034,
+        "market_id": "32"
+      },
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "canonical": "XAG",
+      "hl": "xyz:SILVER",
+      "risex": "XAG/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 115372246.3665001,
+      "openInterest_coins": 3173511.9400000004,
+      "openInterest_usd": 141300619.1285,
+      "markPx": 44.525,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "hl_tob": {
+        "bid": 44.527,
+        "ask": 44.528,
+        "mid": 44.5275,
+        "spread_frac": 2.245803155348199e-05,
+        "spread_bps": 0.22458031553481989,
+        "book_time_ms": 1796252906481
+      },
+      "rx_tob": {
+        "bid": 44.5812,
+        "ask": 44.5856,
+        "mid": 44.5834,
+        "spread_frac": 9.869144120898925e-05,
+        "spread_bps": 0.9869144120898925,
+        "market_id": "18"
+      },
+      "passed": true,
+      "reasons": []
+    }
+  ],
+  "excluded": [
+    {
+      "canonical": "AMD",
+      "hl": "xyz:AMD",
+      "risex": "AMD/USDC",
+      "growthMode": "enabled",
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 15507051.474489998,
+      "openInterest_coins": 42527.618,
+      "openInterest_usd": 19329652.93336,
+      "markPx": 454.52,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "hl_tob": {
+        "bid": 454.59,
+        "ask": 454.65,
+        "mid": 454.62,
+        "spread_frac": 0.00013197835554969485,
+        "spread_bps": 1.3197835554969484,
+        "book_time_ms": 1796252894074
+      },
+      "rx_tob": {
+        "bid": 454.97,
+        "ask": 455.02,
+        "mid": 454.995,
+        "spread_frac": 0.0001098913174869054,
+        "spread_bps": 1.098913174869054,
+        "market_id": "55"
+      },
+      "passed": false,
+      "reasons": [
+        "marginMode=noCross (isolated-only)"
+      ]
+    },
+    {
+      "canonical": "ARM",
+      "hl": "xyz:ARM",
+      "risex": "ARM/USDC",
+      "growthMode": "enabled",
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 2057852.5550999995,
+      "openInterest_coins": 11364.42,
+      "openInterest_usd": 1954680.24,
+      "markPx": 172.0,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "hl_tob": {
+        "bid": 171.85,
+        "ask": 171.93,
+        "mid": 171.89,
+        "spread_frac": 0.0004654139275118536,
+        "spread_bps": 4.654139275118536,
+        "book_time_ms": 1796252895149
+      },
+      "rx_tob": {
+        "bid": 172.09,
+        "ask": 172.13,
+        "mid": 172.11,
+        "spread_frac": 0.0002324095055487307,
+        "spread_bps": 2.324095055487307,
+        "market_id": "51"
+      },
+      "passed": false,
+      "reasons": [
+        "marginMode=noCross (isolated-only)",
+        "HL spread=4.654 bps >= 3 ((ask-bid)/mid; bid=171.85 ask=171.93)"
+      ]
+    },
+    {
+      "canonical": "CRWV",
+      "hl": "xyz:CRWV",
+      "risex": "CRWV/USDC",
+      "growthMode": "enabled",
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 10971315.124350002,
+      "openInterest_coins": 146561.38,
+      "openInterest_usd": 7539557.07134,
+      "markPx": 51.443,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "hl_tob": {
+        "bid": 51.448,
+        "ask": 51.457,
+        "mid": 51.4525,
+        "spread_frac": 0.00017491861425587369,
+        "spread_bps": 1.749186142558737,
+        "book_time_ms": 1796252896741
+      },
+      "rx_tob": {
+        "bid": 51.5,
+        "ask": 51.52,
+        "mid": 51.510000000000005,
+        "spread_frac": 0.0003882741215298607,
+        "spread_bps": 3.882741215298607,
+        "market_id": "45"
+      },
+      "passed": false,
+      "reasons": [
+        "marginMode=noCross (isolated-only)"
+      ]
+    },
+    {
+      "canonical": "EWZ",
+      "hl": "xyz:EWZ",
+      "risex": "EWZ/USDC",
+      "growthMode": "enabled",
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 689980.0598500002,
+      "openInterest_coins": 137974.98,
+      "openInterest_usd": 4441276.631220001,
+      "markPx": 32.189,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "hl_tob": {
+        "bid": 32.174,
+        "ask": 32.179,
+        "mid": 32.176500000000004,
+        "spread_frac": 0.00015539291097548078,
+        "spread_bps": 1.5539291097548078,
+        "book_time_ms": 1796252897282
+      },
+      "rx_tob": {
+        "bid": 32.24,
+        "ask": 32.25,
+        "mid": 32.245000000000005,
+        "spread_frac": 0.00031012560086828993,
+        "spread_bps": 3.101256008682899,
+        "market_id": "47"
+      },
+      "passed": false,
+      "reasons": [
+        "marginMode=noCross (isolated-only)"
+      ]
+    },
+    {
+      "canonical": "HIMS",
+      "hl": "xyz:HIMS",
+      "risex": "HIMS/USDC",
+      "growthMode": "enabled",
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 301209.6839999999,
+      "openInterest_coins": 86790.96,
+      "openInterest_usd": 1314449.0892,
+      "markPx": 15.145,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "hl_tob": {
+        "bid": 15.131,
+        "ask": 15.152,
+        "mid": 15.1415,
+        "spread_frac": 0.0013869167519729893,
+        "spread_bps": 13.869167519729892,
+        "book_time_ms": 1796252898365
+      },
+      "rx_tob": {
+        "bid": 15.134,
+        "ask": 15.14,
+        "mid": 15.137,
+        "spread_frac": 0.00039637973178306316,
+        "spread_bps": 3.9637973178306316,
+        "market_id": "53"
+      },
+      "passed": false,
+      "reasons": [
+        "marginMode=noCross (isolated-only)",
+        "HL spread=13.869 bps >= 3 ((ask-bid)/mid; bid=15.131 ask=15.152)"
+      ]
+    },
+    {
+      "canonical": "HOOD",
+      "hl": "xyz:HOOD",
+      "risex": "HOOD/USDC",
+      "growthMode": "enabled",
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 2939554.8868360007,
+      "openInterest_coins": 86368.858,
+      "openInterest_usd": 6487510.399812,
+      "markPx": 75.114,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "hl_tob": {
+        "bid": 75.094,
+        "ask": 75.122,
+        "mid": 75.108,
+        "spread_frac": 0.0003727965063642461,
+        "spread_bps": 3.7279650636424613,
+        "book_time_ms": 1796252898365
+      },
+      "rx_tob": {
+        "bid": 75.18,
+        "ask": 75.2,
+        "mid": 75.19,
+        "spread_frac": 0.00026599281819385587,
+        "spread_bps": 2.6599281819385587,
+        "market_id": "34"
+      },
+      "passed": false,
+      "reasons": [
+        "marginMode=noCross (isolated-only)",
+        "HL spread=3.728 bps >= 3 ((ask-bid)/mid; bid=75.094 ask=75.122)"
+      ]
+    },
+    {
+      "canonical": "KORU",
+      "hl": "xyz:KORU",
+      "risex": "KORU/USDC",
+      "growthMode": "enabled",
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 21720841.68978001,
+      "openInterest_coins": 1288352.4000000001,
+      "openInterest_usd": 9801012.04776,
+      "markPx": 7.6074,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "hl_tob": {
+        "bid": 7.6084,
+        "ask": 7.6096,
+        "mid": 7.609,
+        "spread_frac": 0.00015770797739528926,
+        "spread_bps": 1.5770797739528926,
+        "book_time_ms": 1796252899454
+      },
+      "rx_tob": {
+        "bid": 7.619,
+        "ask": 7.623,
+        "mid": 7.621,
+        "spread_frac": 0.0005248655032148599,
+        "spread_bps": 5.248655032148599,
+        "market_id": "30"
+      },
+      "passed": false,
+      "reasons": [
+        "marginMode=noCross (isolated-only)",
+        "RX spread=5.249 bps >= 4 ((ask-bid)/mid; bid=7.619 ask=7.623)"
+      ]
+    },
+    {
+      "canonical": "LLY",
+      "hl": "xyz:LLY",
+      "risex": "LLY/USDC",
+      "growthMode": "enabled",
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 2123067.405099999,
+      "openInterest_coins": 4046.8584,
+      "openInterest_usd": 5719020.29088,
+      "markPx": 1413.2,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "hl_tob": {
+        "bid": 1412.9,
+        "ask": 1413.4,
+        "mid": 1413.15,
+        "spread_frac": 0.0003538194813006404,
+        "spread_bps": 3.5381948130064043,
+        "book_time_ms": 1796252899454
+      },
+      "rx_tob": {
+        "bid": 1414.59,
+        "ask": 1414.72,
+        "mid": 1414.655,
+        "spread_frac": 9.189519706225838e-05,
+        "spread_bps": 0.9189519706225838,
+        "market_id": "48"
+      },
+      "passed": false,
+      "reasons": [
+        "marginMode=noCross (isolated-only)",
+        "HL spread=3.538 bps >= 3 ((ask-bid)/mid; bid=1412.9 ask=1413.4)"
+      ]
+    },
+    {
+      "canonical": "MSTR",
+      "hl": "xyz:MSTR",
+      "risex": "MSTR/USDC",
+      "growthMode": null,
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 6860043.709698002,
+      "openInterest_coins": 297061.672,
+      "openInterest_usd": 24659386.454392,
+      "markPx": 83.011,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "hl_tob": {
+        "bid": 83.025,
+        "ask": 83.029,
+        "mid": 83.027,
+        "spread_frac": 4.817709901587047e-05,
+        "spread_bps": 0.4817709901587047,
+        "book_time_ms": 1796252901077
+      },
+      "rx_tob": {
+        "bid": 83.16,
+        "ask": 83.2,
+        "mid": 83.18,
+        "spread_frac": 0.0004808848280837491,
+        "spread_bps": 4.808848280837491,
+        "market_id": "29"
+      },
+      "passed": false,
+      "reasons": [
+        "growthMode=None (need 'enabled')",
+        "marginMode=noCross (isolated-only)",
+        "RX spread=4.809 bps >= 4 ((ask-bid)/mid; bid=83.16 ask=83.2)"
+      ]
+    },
+    {
+      "canonical": "NBIS",
+      "hl": "xyz:NBIS",
+      "risex": "NBIS/USDC",
+      "growthMode": "enabled",
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 28335115.399550002,
+      "openInterest_coins": 703823.2599999999,
+      "openInterest_usd": 71001690.4688,
+      "markPx": 100.88,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "hl_tob": {
+        "bid": 100.89,
+        "ask": 100.91,
+        "mid": 100.9,
+        "spread_frac": 0.0001982160555004561,
+        "spread_bps": 1.982160555004561,
+        "book_time_ms": 1796252901624
+      },
+      "rx_tob": {
+        "bid": 100.94,
+        "ask": 100.97,
+        "mid": 100.955,
+        "spread_frac": 0.00029716210192661224,
+        "spread_bps": 2.9716210192661223,
+        "market_id": "61"
+      },
+      "passed": false,
+      "reasons": [
+        "marginMode=noCross (isolated-only)"
+      ]
+    },
+    {
+      "canonical": "NVDA",
+      "hl": "xyz:NVDA",
+      "risex": "NVDA/USDC",
+      "growthMode": "enabled",
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 189780446.84011006,
+      "openInterest_coins": 2165603.5479999986,
+      "openInterest_usd": 326702951.25127983,
+      "markPx": 150.86,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "hl_tob": {
+        "bid": 150.82,
+        "ask": 150.83,
+        "mid": 150.825,
+        "spread_frac": 6.630200563579862e-05,
+        "spread_bps": 0.6630200563579862,
+        "book_time_ms": 1796252902162
+      },
+      "rx_tob": {
+        "bid": 151.04,
+        "ask": 151.11,
+        "mid": 151.075,
+        "spread_frac": 0.000463346020188791,
+        "spread_bps": 4.63346020188791,
+        "market_id": "36"
+      },
+      "passed": false,
+      "reasons": [
+        "RX spread=4.633 bps >= 4 ((ask-bid)/mid; bid=151.04 ask=151.11)"
+      ]
+    },
+    {
+      "canonical": "ORCL",
+      "hl": "xyz:ORCL",
+      "risex": "ORCL/USDC",
+      "growthMode": "enabled",
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 10364750.671280002,
+      "openInterest_coins": 216919.224,
+      "openInterest_usd": 23058513.5112,
+      "markPx": 106.3,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "hl_tob": {
+        "bid": 106.32,
+        "ask": 106.33,
+        "mid": 106.32499999999999,
+        "spread_frac": 9.405125793562301e-05,
+        "spread_bps": 0.9405125793562301,
+        "book_time_ms": 1796252902699
+      },
+      "rx_tob": {
+        "bid": 106.35,
+        "ask": 106.39,
+        "mid": 106.37,
+        "spread_frac": 0.0003760458775971256,
+        "spread_bps": 3.760458775971256,
+        "market_id": "63"
+      },
+      "passed": false,
+      "reasons": [
+        "marginMode=noCross (isolated-only)"
+      ]
+    },
+    {
+      "canonical": "PLTR",
+      "hl": "xyz:PLTR",
+      "risex": "PLTR/USDC",
+      "growthMode": "enabled",
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 2245965.1390100005,
+      "openInterest_coins": 36269.538,
+      "openInterest_usd": 6584371.92852,
+      "markPx": 181.54,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "hl_tob": {
+        "bid": 181.52,
+        "ask": 181.55,
+        "mid": 181.53500000000003,
+        "spread_frac": 0.00016525738838241182,
+        "spread_bps": 1.6525738838241182,
+        "book_time_ms": 1796252903234
+      },
+      "rx_tob": {
+        "bid": 181.69,
+        "ask": 181.74,
+        "mid": 181.715,
+        "spread_frac": 0.00027515615111582074,
+        "spread_bps": 2.7515615111582075,
+        "market_id": "64"
+      },
+      "passed": false,
+      "reasons": [
+        "marginMode=noCross (isolated-only)"
+      ]
+    },
+    {
+      "canonical": "QCOM",
+      "hl": "xyz:QCOM",
+      "risex": "QCOM/USDC",
+      "growthMode": "enabled",
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 3949248.0651000002,
+      "openInterest_coins": 34464.5,
+      "openInterest_usd": 5720417.71,
+      "markPx": 165.98,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "hl_tob": {
+        "bid": 165.91,
+        "ask": 165.99,
+        "mid": 165.95,
+        "spread_frac": 0.00048207291352824654,
+        "spread_bps": 4.820729135282465,
+        "book_time_ms": 1796252903234
+      },
+      "rx_tob": {
+        "bid": 166.69,
+        "ask": 166.72,
+        "mid": 166.70499999999998,
+        "spread_frac": 0.00017995860951981727,
+        "spread_bps": 1.7995860951981726,
+        "market_id": "50"
+      },
+      "passed": false,
+      "reasons": [
+        "marginMode=noCross (isolated-only)",
+        "HL spread=4.821 bps >= 3 ((ask-bid)/mid; bid=165.91 ask=165.99)"
+      ]
+    },
+    {
+      "canonical": "SOXL",
+      "hl": "xyz:SOXL",
+      "risex": "SOXL/USDC",
+      "growthMode": "enabled",
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 183814991.03583017,
+      "openInterest_coins": 900771.6799999999,
+      "openInterest_usd": 37128007.10624,
+      "markPx": 41.218,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "hl_tob": {
+        "bid": 41.2,
+        "ask": 41.201,
+        "mid": 41.200500000000005,
+        "spread_frac": 2.427155010249073e-05,
+        "spread_bps": 0.2427155010249073,
+        "book_time_ms": 1796252904892
+      },
+      "rx_tob": {
+        "bid": 41.27,
+        "ask": 41.3,
+        "mid": 41.285,
+        "spread_frac": 0.0007266561705218369,
+        "spread_bps": 7.266561705218369,
+        "market_id": "39"
+      },
+      "passed": false,
+      "reasons": [
+        "marginMode=noCross (isolated-only)",
+        "RX spread=7.267 bps >= 4 ((ask-bid)/mid; bid=41.27 ask=41.3)"
+      ]
+    },
+    {
+      "canonical": "TTWO",
+      "hl": "xyz:TTWO",
+      "risex": "TTWO/USDC",
+      "growthMode": "enabled",
+      "marginMode": "noCross",
+      "onlyIsolated": true,
+      "dayNtlVlm_usd": 2065348.9707,
+      "openInterest_coins": 4742.42,
+      "openInterest_usd": 1131731.1088,
+      "markPx": 238.64,
+      "cross_reason": "marginMode=noCross (isolated-only)",
+      "hl_tob": {
+        "bid": 238.58,
+        "ask": 238.77,
+        "mid": 238.675,
+        "spread_frac": 0.0007960615900282716,
+        "spread_bps": 7.960615900282716,
+        "book_time_ms": 1796252906481
+      },
+      "rx_tob": {
+        "bid": 238.83,
+        "ask": 238.85,
+        "mid": 238.84,
+        "spread_frac": 8.373806732532997e-05,
+        "spread_bps": 0.8373806732532997,
+        "market_id": "52"
+      },
+      "passed": false,
+      "reasons": [
+        "marginMode=noCross (isolated-only)",
+        "HL spread=7.961 bps >= 3 ((ask-bid)/mid; bid=238.58 ask=238.77)"
+      ]
+    },
+    {
+      "canonical": "XAU",
+      "hl": "xyz:GOLD",
+      "risex": "XAU/USDC",
+      "growthMode": null,
+      "marginMode": null,
+      "onlyIsolated": null,
+      "dayNtlVlm_usd": 55710041.421749994,
+      "openInterest_coins": 66502.6396,
+      "openInterest_usd": 243486114.36747998,
+      "markPx": 3661.3,
+      "cross_reason": "marginMode=None, onlyIsolated=False",
+      "hl_tob": {
+        "bid": 3661.9,
+        "ask": 3662.0,
+        "mid": 3661.95,
+        "spread_frac": 2.730785510449598e-05,
+        "spread_bps": 0.2730785510449598,
+        "book_time_ms": 1796252907012
+      },
+      "rx_tob": {
+        "bid": 3667.67,
+        "ask": 3667.69,
+        "mid": 3667.6800000000003,
+        "spread_frac": 5.453038433009916e-06,
+        "spread_bps": 0.054530384330099164,
+        "market_id": "17"
+      },
+      "passed": false,
+      "reasons": [
+        "growthMode=None (need 'enabled')"
+      ]
+    }
+  ],
+  "qqq": "Excluded \u2014 no valid HL 1:1 map (Phase 0 \u00a73.5)",
+  "io_dex": "Not used \u2014 filter is xyz-only"
+}
