@@ -105,3 +105,10 @@ require basis_frac >= 0.0015   # 15 bps; short more expensive than long
 ```
 
 CLOSE/FLATTEN unchanged (strategy soft-exit / risk still apply).
+
+### Risk caps (`xyz_risk_caps_filtered.yaml`)
+
+Same as entry-basis stack plus Risk Guard (strategy §6.1–6.2):
+
+- **Concentration (always):** `notional ≤ 40% × MaxPortfolioNotional` (`starting_equity × max_leverage` unless overridden).
+- **Per-venue |NetDir|/Gross ≤ 40%:** enforced **only when open positions ≥ 4** (`venue_balance_min_positions`).
